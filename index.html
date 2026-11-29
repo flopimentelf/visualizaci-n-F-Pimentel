@@ -378,7 +378,9 @@
     }
 
     /* ======================================================
-       TRANSICIÓN DELICADA Y CONTINUA (SIN REBOTES NI CORTES)
+       ANIMACIONES DE PIEZAS:
+       - CICLO CONTINUO EN PORTADA (FORMANDO BALDOSAS NUEVAS)
+       - ENSAMBLAJE DEFINIDO EN EL RESTO DE PÁGINAS
        ====================================================== */
     @keyframes flyIndividualShapeDelicate {
       0% {
@@ -397,7 +399,37 @@
     .svg-shape-fly {
       transform-box: fill-box;
       transform-origin: center;
-      animation: flyIndividualShapeDelicate 3.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: flyIndividualShapeDelicate 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+
+    @keyframes flyShapeContinuousLoop {
+      0% {
+        opacity: 0;
+        transform: translate(var(--fx, 320px), var(--fy, -200px)) rotate(var(--frot, -28deg)) scale(0.38);
+      }
+      26% {
+        opacity: 1;
+        transform: translate(0px, 0px) rotate(0deg) scale(1);
+      }
+      66% {
+        opacity: 1;
+        transform: translate(0px, 0px) rotate(0deg) scale(1);
+      }
+      92% {
+        opacity: 0;
+        transform: translate(var(--fx2, -290px), var(--fy2, 210px)) rotate(var(--frot2, 26deg)) scale(0.4);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--fx, 320px), var(--fy, -200px)) rotate(var(--frot, -28deg)) scale(0.38);
+      }
+    }
+
+    .svg-shape-loop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: flyShapeContinuousLoop 6.4s cubic-bezier(0.22, 1, 0.36, 1) both;
       will-change: transform, opacity;
     }
 
@@ -415,7 +447,7 @@
     .tile-base-rect {
       transform-box: fill-box;
       transform-origin: center;
-      animation: baseTileMaterialize 3.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: baseTileMaterialize 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes fadeSlideUpDelicate {
@@ -431,7 +463,7 @@
 
     .reveal-text {
       opacity: 0;
-      animation: fadeSlideUpDelicate 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUpDelicate 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* ======================================================
@@ -1447,22 +1479,22 @@
   </aside>
 
   <main id="app">
-    <!-- PASO 1: PRESENTACIÓN DE GRAN ESCALA + ABOUT SOBRE LA INVESTIGACIÓN Y LA RUTA DE 4 CALLES -->
+    <!-- PASO 1: PRESENTACIÓN DE GRAN ESCALA + PIEZAS EN MOVIMIENTO CONTINUO FORMANDO BALDOSAS NUEVAS -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar-wrap">
         <div class="unified-pillar" id="unified-pillar"></div>
-        <span class="pillar-caption reveal-text" style="animation-delay: 2.2s;">8 Baldosas · Ruta de 4 calles por país</span>
+        <span class="pillar-caption reveal-text" style="animation-delay: 1.4s;">8 Baldosas dinámicas · Formando combinaciones en vivo</span>
       </div>
 
       <div class="intro-content">
-        <span class="kicker reveal-text" style="animation-delay: 2.15s;">Investigación Urbana Comparada · Valparaíso &amp; Buenos Aires</span>
-        <h1 class="hero-title reveal-text" style="animation-delay: 2.35s;">TRANSITAVILIDAD</h1>
+        <span class="kicker reveal-text" style="animation-delay: 1.3s;">Investigación Urbana Comparada · Valparaíso &amp; Buenos Aires</span>
+        <h1 class="hero-title reveal-text" style="animation-delay: 1.5s;">TRANSITAVILIDAD</h1>
 
-        <div class="about-grid reveal-text" style="animation-delay: 2.55s;">
+        <div class="about-grid reveal-text" style="animation-delay: 1.7s;">
           <div class="about-card">
             <span class="about-card-title">Una ruta de 4 calles por país</span>
             <p>
-              Las <strong>8 calles estudiadas</strong> corresponden a <strong>4 calles de una misma ruta en Valparaíso (Chile)</strong> (Blanco, Serrano, Cochrane y Errázuriz) y <strong>4 calles de una misma ruta en Buenos Aires (Argentina)</strong> (Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo). Evaluamos <strong>cuál de las 4 calles prefieren las personas</strong> al caminar.
+              Las <strong>8 calles estudiadas</strong> corresponden a <strong>4 calles de una misma ruta en Valparaíso (Chile)</strong> (Serrano, Cochrane, Blanco y Errázuriz) y <strong>4 calles de una misma ruta en Buenos Aires (Argentina)</strong> (Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo). Evaluamos <strong>cuál de las 4 calles prefieren las personas</strong> al caminar.
             </p>
           </div>
           <div class="about-card">
@@ -1473,27 +1505,27 @@
           </div>
         </div>
 
-        <div class="route-preference-strip reveal-text" style="animation-delay: 2.75s;">
-          <strong>Preferencia en cada ruta:</strong> En la ruta de Valparaíso (Blanco → Serrano → Cochrane → Errázuriz), las personas prefieren <strong>Serrano</strong> (14 de 25 personas). En la ruta de Buenos Aires (Av. Colón → Azopardo → Av. Huergo → Av. Alicia Moreau de Justo), prefieren <strong>Av. Alicia Moreau de Justo</strong> (15 de 25 personas).
+        <div class="route-preference-strip reveal-text" style="animation-delay: 1.9s;">
+          <strong>Preferencia en cada ruta:</strong> En la ruta de Valparaíso (Serrano → Cochrane → Blanco → Errázuriz), las personas prefieren <strong>Serrano</strong> (14 de 25 personas). En la ruta de Buenos Aires (Av. Colón → Azopardo → Av. Huergo → Av. Alicia Moreau de Justo), prefieren <strong>Av. Alicia Moreau de Justo</strong> (15 de 25 personas).
         </div>
 
-        <div class="legend-inline reveal-text" style="animation-delay: 2.9s;">
+        <div class="legend-inline reveal-text" style="animation-delay: 2.05s;">
           <span class="legend-item"><span class="legend-dot" style="background:#17469E;"></span> <strong>1/5</strong> = Nodo puntual (corte, hoyo o pausa aislada)</span>
           <span class="legend-item"><span class="legend-pill" style="background:#17469E;"></span> <strong>2/5 – 5/5</strong> = Tramo continuo encajado en la retícula 3×3</span>
         </div>
 
-        <p class="nav-hint-note reveal-text" style="animation-delay: 3.05s;">
-          Pulsa <strong>Siguiente →</strong> para entrar al recorrido; a partir de la segunda página podrás seleccionar libremente países, calles y etapas.
+        <p class="nav-hint-note reveal-text" style="animation-delay: 2.2s;">
+          En esta portada las piezas se recombinan continuamente; al pulsar <strong>Siguiente →</strong> hacia Chile y Argentina, cada baldosa queda definida con sus datos reales.
         </p>
       </div>
     </section>
 
-    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA SELECCIONABLES -->
+    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA DEFINIDOS Y SELECCIONABLES -->
     <section class="view view-countries" id="view-2">
       <div class="country-panel" onclick="openCountryStreets('CHILE')">
         <div class="country-grid-4" id="country-grid-chile"></div>
         <h2 class="country-title">CHILE</h2>
-        <p class="country-sub">Ruta Valparaíso · Blanco, Serrano, Cochrane y Errázuriz</p>
+        <p class="country-sub">Ruta Valparaíso · Serrano, Cochrane, Blanco y Errázuriz</p>
         <span class="country-pref-pill">★ Preferida: Serrano (14/25 personas) · Clic para abrir ruta</span>
       </div>
 
@@ -1586,9 +1618,9 @@
       <div class="compare-arena" id="compare-arena-side">
         <div class="compare-card">
           <select class="compare-select" id="select-chile" onchange="renderComparison()">
-            <option value="1">Baldosa Serrano (Valparaíso — Preferida · 14/25)</option>
-            <option value="2">Baldosa Cochrane (Valparaíso · 6/25)</option>
-            <option value="0">Baldosa Blanco (Valparaíso · 3/25)</option>
+            <option value="0">Baldosa Serrano (Valparaíso — Preferida · 14/25)</option>
+            <option value="1">Baldosa Cochrane (Valparaíso · 6/25)</option>
+            <option value="2">Baldosa Blanco (Valparaíso · 3/25)</option>
             <option value="3">Baldosa Errázuriz (Valparaíso — Menos preferida · 2/25)</option>
           </select>
           <div class="compare-tile-box" id="compare-tile-cl"></div>
@@ -1676,19 +1708,19 @@
         step: 'PÁGINA 01 DE 06 · PORTADA E INVESTIGACIÓN',
         title: '8 calles: una ruta de 4 calles en cada país',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Las 8 baldosas del estudio, organizadas en su orden real de recorrido: <strong>Chile (Blanco, Serrano, Cochrane, Errázuriz)</strong> y <strong>Argentina (Av. Colón, Azopardo, Av. Huergo, Av. Alicia Moreau de Justo)</strong>.',
-          '<strong>Preferencia peatonal:</strong> En cada ruta evaluamos 25 personas para saber cuál calle prefieren caminar: <strong>Serrano</strong> lidera en Valparaíso (14/25) y <strong>Av. Alicia Moreau de Justo</strong> en Buenos Aires (15/25).'
+          '<strong>¿Qué estás viendo?</strong> Las piezas modulares de las 8 calles recombinándose constantemente para formar nuevas configuraciones visuales en portada.',
+          '<strong>Preferencia peatonal:</strong> Al pasar a Chile y Argentina, las baldosas quedan definidas en su orden de ruta: <strong>Serrano, Cochrane, Blanco y Errázuriz</strong> en Valparaíso; y <strong>Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo</strong> en Buenos Aires.'
         ],
-        box: 'Pulsa "Siguiente →" para avanzar. A partir de la página 2 también podrás hacer clic directamente en cualquier país, calle o etapa.'
+        box: 'Pulsa "Siguiente →" para fijar las 8 baldosas y comparar las rutas de Chile y Argentina.'
       },
       2: {
         step: 'PÁGINA 02 DE 06 · RUTA CHILE VS. RUTA ARGENTINA',
-        title: 'Dos rutas urbanas de 4 calles y sus favoritas',
+        title: 'Dos rutas urbanas de 4 calles ya definidas',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> A la izquierda, las 4 baldosas de la ruta en Valparaíso (Blanco, Serrano, Cochrane, Errázuriz); a la derecha, las 4 baldosas de la ruta en Buenos Aires (Av. Colón, Azopardo, Av. Huergo, Av. Alicia Moreau de Justo).',
+          '<strong>¿Qué estás viendo?</strong> A la izquierda, las 4 baldosas definidas de la ruta en Valparaíso (Serrano, Cochrane, Blanco y Errázuriz); a la derecha, las 4 baldosas definidas de la ruta en Buenos Aires (Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo).',
           '<strong>Interacción:</strong> Haz clic directamente sobre el bloque de <strong>CHILE</strong> o de <strong>ARGENTINA</strong> (o usa las píldoras inferiores) para explorar las calles de esa ruta.'
         ],
-        box: 'Cada bloque muestra las 4 calles en su orden de recorrido dentro de la ciudad.'
+        box: 'Cada bloque muestra las 4 calles fijas con su densidad real de transitabilidad.'
       },
       3: {
         step: 'PÁGINA 03 DE 06 · LAS 4 CALLES DE LA RUTA',
@@ -1728,58 +1760,14 @@
       }
     };
 
-    // ORDEN EXACTO DE RUTA Y ENLACES DE STREET VIEW VERIFICADOS
+    // ORDEN CORREGIDO:
+    // CHILE: 1) SERRANO, 2) COCHRANE, 3) BLANCO, 4) ERRÁZURIZ
+    // ARGENTINA: 1) AV. COLÓN, 2) AZOPARDO, 3) AV. HUERGO, 4) AV. ALICIA MOREAU DE JUSTO
     const STREETS_DATA = [
-      // --- CHILE: 1) BLANCO, 2) SERRANO, 3) COCHRANE, 4) ERRÁZURIZ ---
-      {
-        id: 'blanco',
-        name: 'Blanco',
-        tileTitle: 'Baldosa Blanco · Tramo 01 de la ruta',
-        country: 'CHILE',
-        city: 'Valparaíso',
-        rankLabel: '3ª preferencia en la ruta · 3 de 25 personas la eligieron',
-        tier: 'medium',
-        preferenceRank: 3,
-        peopleCount: 3,
-        peopleTotal: 25,
-        streetViewUrl: 'https://maps.app.goo.gl/cZUd2sDM6ShNTMep8',
-        verdict: 'En el eje San Martín–Blanco–Cochrane la vereda es ancha, pero la baldosa se corta por 3 a 4 cambios bruscos de material (baldosa, adoquín, asfalto), rejillas de alcantarillado y falta de pintura visible en pasos cebra.',
-        factors: [
-          {
-            label: 'Continuidad de paso',
-            score: 3,
-            color: '#1CB5FF',
-            note: 'Interrupciones puntuales (3/5) en cruces vehiculares y pasos cebra.'
-          },
-          {
-            label: 'Estado del pavimento',
-            score: 3,
-            color: '#E86A00',
-            note: 'Materialidad mixta (3/5) con encuentros entre baldosa amarilla, adoquín y asfalto.'
-          },
-          {
-            label: 'Estabilidad y relieve',
-            score: 2,
-            color: '#8A4B08',
-            note: 'Tapas y rejillas generan desniveles moderados (2/5).'
-          },
-          {
-            label: 'Ritmo de marcha',
-            score: 1,
-            color: '#5E0606',
-            note: 'Pausas obligadas al esperar cruce de micros y autos (1/5).'
-          }
-        ],
-        soilMetrics: [
-          { label: 'Materialidad', value: 'Baldosa + Adoquín + Asfalto' },
-          { label: 'Cambios de material', value: '4 cambios registrados' },
-          { label: 'Atención al suelo', value: 'Frecuente (4/5)' }
-        ]
-      },
       {
         id: 'serrano',
         name: 'Serrano',
-        tileTitle: 'Baldosa Serrano · Tramo 02 (Preferida de la ruta)',
+        tileTitle: 'Baldosa Serrano · Tramo 01 (Preferida de la ruta)',
         country: 'CHILE',
         city: 'Valparaíso',
         rankLabel: '★ Calle preferida en Valparaíso · 14 de 25 personas la eligieron',
@@ -1824,7 +1812,7 @@
       {
         id: 'cochrane',
         name: 'Cochrane',
-        tileTitle: 'Baldosa Cochrane · Tramo 03 de la ruta',
+        tileTitle: 'Baldosa Cochrane · Tramo 02 de la ruta',
         country: 'CHILE',
         city: 'Valparaíso',
         rankLabel: '2ª preferencia en la ruta · 6 de 25 personas la eligieron',
@@ -1864,6 +1852,51 @@
           { label: 'Materialidad', value: 'Baldosa / Hormigón' },
           { label: 'Pausas / Desvíos', value: '5 desvíos por carteles' },
           { label: 'Ancho efectivo', value: '3 personas lado a lado' }
+        ]
+      },
+      {
+        id: 'blanco',
+        name: 'Blanco',
+        tileTitle: 'Baldosa Blanco · Tramo 03 de la ruta',
+        country: 'CHILE',
+        city: 'Valparaíso',
+        rankLabel: '3ª preferencia en la ruta · 3 de 25 personas la eligieron',
+        tier: 'medium',
+        preferenceRank: 3,
+        peopleCount: 3,
+        peopleTotal: 25,
+        streetViewUrl: 'https://maps.app.goo.gl/cZUd2sDM6ShNTMep8',
+        verdict: 'En el eje San Martín–Blanco–Cochrane la vereda es ancha, pero la baldosa se corta por 3 a 4 cambios bruscos de material (baldosa, adoquín, asfalto), rejillas de alcantarillado y falta de pintura visible en pasos cebra.',
+        factors: [
+          {
+            label: 'Continuidad de paso',
+            score: 3,
+            color: '#1CB5FF',
+            note: 'Interrupciones puntuales (3/5) en cruces vehiculares y pasos cebra.'
+          },
+          {
+            label: 'Estado del pavimento',
+            score: 3,
+            color: '#E86A00',
+            note: 'Materialidad mixta (3/5) con encuentros entre baldosa amarilla, adoquín y asfalto.'
+          },
+          {
+            label: 'Estabilidad y relieve',
+            score: 2,
+            color: '#8A4B08',
+            note: 'Tapas y rejillas generan desniveles moderados (2/5).'
+          },
+          {
+            label: 'Ritmo de marcha',
+            score: 1,
+            color: '#5E0606',
+            note: 'Pausas obligadas al esperar cruce de micros y autos (1/5).'
+          }
+        ],
+        soilMetrics: [
+          { label: 'Materialidad', value: 'Baldosa + Adoquín + Asfalto' },
+          { label: 'Cambios de material', value: '4 cambios registrados' },
+          { label: 'Atención al suelo', value: 'Frecuente (4/5)' }
         ]
       },
       {
@@ -1911,8 +1944,6 @@
           { label: 'Atención al suelo', value: 'Casi constante (5/5)' }
         ]
       },
-
-      // --- ARGENTINA: 1) AV. COLÓN, 2) AZOPARDO, 3) AV. HUERGO, 4) AV. ALICIA MOREAU DE JUSTO ---
       {
         id: 'av-colon',
         name: 'Av. Colón',
@@ -2095,7 +2126,6 @@
       }
     ];
 
-    // Paleta geométrica de 25 siluetas modulares (5x5) inspirada en la imagen de referencia
     const PEOPLE_SILHOUETTE_PALETTE = [
       { head: '#0a0a0a', body: '#1264b8' },
       { head: '#5a230b', body: '#8da9c4' },
@@ -2130,11 +2160,13 @@
 
     let currentView = 1;
     let selectedCountry = 'CHILE';
-    let selectedStreetIdx = 1; // Serrano por defecto en Chile
+    let selectedStreetIdx = 0; // Serrano (índice 0)
     let currentSortMode = 'route';
     let clipCounter = 0;
     let walkAnimFrame = null;
     let isWalking = false;
+    let introMutationInterval = null;
+    let introCycleCounter = 0;
 
     const STEP_NAMES = {
       1: '01 · Ruta de 8 Baldosas',
@@ -2150,8 +2182,7 @@
        ====================================================== */
     function buildPeopleMosaicSVG(activeCount, totalCount = 25, isMini = false) {
       const cols = 5;
-      const rows = 5;
-      const cell = 40; // viewBox 200x200
+      const cell = 40;
       let shapes = '';
 
       for (let idx = 0; idx < totalCount; idx++) {
@@ -2187,7 +2218,7 @@
     }
 
     function updatePeopleHUD(streetIdx) {
-      const street = STREETS_DATA[streetIdx] || STREETS_DATA[1];
+      const street = STREETS_DATA[streetIdx] || STREETS_DATA[0];
       const hudPill = document.getElementById('people-hud-pill');
       const shouldShow = currentView === 3 || currentView === 4;
 
@@ -2287,36 +2318,46 @@
     /* ======================================================
        GENERADOR DE BALDOSAS DENSAS EN RETÍCULA 3x3 + RAYOS X
        ====================================================== */
-    function getIndividualFlightVector(seedIndex, animate) {
-      if (!animate) {
-        return { fx: '0px', fy: '0px', frot: '0deg', delay: '0s', animClass: '' };
+    function getIndividualFlightVector(seedIndex, animateMode) {
+      if (!animateMode) {
+        return { fx: '0px', fy: '0px', frot: '0deg', fx2: '0px', fy2: '0px', frot2: '0deg', delay: '0s', animClass: '' };
       }
       const angle = (seedIndex * 137.508) % 360;
       const rad = (angle * Math.PI) / 180;
-      const dist = 250 + ((seedIndex * 61) % 260);
+      const dist = 240 + ((seedIndex * 61) % 240);
       const fx = Math.round(Math.cos(rad) * dist);
       const fy = Math.round(Math.sin(rad) * dist);
-      const rot = ((seedIndex % 2 === 0 ? 1 : -1) * (14 + ((seedIndex * 11) % 24)));
-      const delay = ((seedIndex % 16) * 0.055).toFixed(2);
+      const rot = ((seedIndex % 2 === 0 ? 1 : -1) * (16 + ((seedIndex * 11) % 24)));
+
+      const angleOut = ((seedIndex + 3) * 137.508) % 360;
+      const radOut = (angleOut * Math.PI) / 180;
+      const fx2 = Math.round(Math.cos(radOut) * dist);
+      const fy2 = Math.round(Math.sin(radOut) * dist);
+      const rot2 = -rot;
+
+      const delay = ((seedIndex % 14) * 0.045).toFixed(2);
       return {
         fx: `${fx}px`,
         fy: `${fy}px`,
         frot: `${rot}deg`,
+        fx2: `${fx2}px`,
+        fy2: `${fy2}px`,
+        frot2: `${rot2}deg`,
         delay: `${delay}s`,
-        animClass: 'svg-shape-fly'
+        animClass: animateMode === 'loop' ? 'svg-shape-loop' : 'svg-shape-fly'
       };
     }
 
-    function buildParametricTileSVG(street, streetIndex = 0, animatePieces = false, includeInteractiveExtras = false) {
+    function buildParametricTileSVG(street, streetIndex = 0, animateMode = false, includeInteractiveExtras = false) {
       const f = street.factors;
       let shapeCounter = streetIndex * 7 + 1;
       clipCounter += 1;
       const clipId = `tile-clip-${street.id}-${clipCounter}`;
 
       const wrapShape = (svgPrimitive) => {
-        const v = getIndividualFlightVector(shapeCounter++, animatePieces);
-        if (!animatePieces) return svgPrimitive;
-        return `<g class="${v.animClass}" style="--fx:${v.fx}; --fy:${v.fy}; --frot:${v.frot}; animation-delay:${v.delay};">${svgPrimitive}</g>`;
+        const v = getIndividualFlightVector(shapeCounter++, animateMode);
+        if (!animateMode) return svgPrimitive;
+        return `<g class="${v.animClass}" style="--fx:${v.fx}; --fy:${v.fy}; --frot:${v.frot}; --fx2:${v.fx2}; --fy2:${v.fy2}; --frot2:${v.frot2}; animation-delay:${v.delay};">${svgPrimitive}</g>`;
       };
 
       const renderLayerShape = (idx, score, color) => {
@@ -2427,8 +2468,8 @@
       ` : '';
 
       const baseOpacity = street.tier === 'low' ? '0.98' : '0.84';
-      const baseClass = animatePieces ? 'tile-base-rect' : '';
-      const clipAttr = animatePieces ? '' : `clip-path="url(#${clipId})"`;
+      const baseClass = animateMode === 'once' ? 'tile-base-rect' : '';
+      const clipAttr = animateMode ? '' : `clip-path="url(#${clipId})"`;
 
       return `
         <svg viewBox="0 0 200 200" aria-label="Baldosa de ${street.name}">
@@ -2448,17 +2489,17 @@
       `;
     }
 
-    function createTileNode(streetIndex, onClick = null, animatePieces = false, enable3D = true) {
-      const street = STREETS_DATA[streetIndex];
+    function createTileNode(streetIndex, onClick = null, animateMode = false, enable3D = true, customStreetObj = null) {
+      const street = customStreetObj || STREETS_DATA[streetIndex];
       const div = document.createElement('div');
-      div.className = 'tile-unit' + (animatePieces ? '' : ' is-settled') + (onClick ? ' is-selectable' : '');
+      div.className = 'tile-unit' + (animateMode ? '' : ' is-settled') + (onClick ? ' is-selectable' : '');
       div.title = `${street.name} (${street.city})`;
-      div.innerHTML = buildParametricTileSVG(street, streetIndex, animatePieces, false);
+      div.innerHTML = buildParametricTileSVG(street, streetIndex, animateMode, false);
 
-      if (animatePieces) {
+      if (animateMode === 'once') {
         setTimeout(() => {
           div.classList.add('is-settled');
-        }, 4100);
+        }, 3100);
       }
 
       if (enable3D) {
@@ -2474,34 +2515,84 @@
       return div;
     }
 
-    function initIntroAndCountries() {
-      const pillar = document.getElementById('unified-pillar');
-      pillar.innerHTML = '';
+    /* ======================================================
+       CICLO CONTINUO DE BALDOSAS NUEVAS EN PORTADA (SOLO VISTA 1)
+       ====================================================== */
+    function stopIntroContinuousLoop() {
+      if (introMutationInterval) {
+        clearInterval(introMutationInterval);
+        introMutationInterval = null;
+      }
+    }
 
-      STREETS_DATA.forEach((_, idx) => {
-        pillar.appendChild(createTileNode(idx, null, true, true));
+    function buildMutatedVariantForIntro(slotIndex, cycle) {
+      const baseStreet = STREETS_DATA[slotIndex % STREETS_DATA.length];
+      if (cycle === 0) return baseStreet;
+
+      const mutatedFactors = baseStreet.factors.map((f, fIdx) => {
+        const donorStreet = STREETS_DATA[(slotIndex + cycle + fIdx * 2) % STREETS_DATA.length];
+        const donorFactor = donorStreet.factors[fIdx];
+        const newScore = ((f.score + cycle + fIdx) % 5) + 1;
+        return {
+          ...f,
+          score: newScore,
+          color: donorFactor.color
+        };
       });
 
+      return {
+        ...baseStreet,
+        id: `${baseStreet.id}-loop-${cycle}`,
+        factors: mutatedFactors
+      };
+    }
+
+    function renderIntroMutatingCycle() {
+      const pillar = document.getElementById('unified-pillar');
+      if (!pillar) return;
+      pillar.innerHTML = '';
+
+      for (let idx = 0; idx < 8; idx++) {
+        const variant = buildMutatedVariantForIntro(idx, introCycleCounter);
+        pillar.appendChild(createTileNode(idx + introCycleCounter * 8, null, 'loop', true, variant));
+      }
+      introCycleCounter += 1;
+    }
+
+    function startIntroContinuousLoop() {
+      stopIntroContinuousLoop();
+      introCycleCounter = 0;
+      renderIntroMutatingCycle();
+      introMutationInterval = setInterval(() => {
+        if (currentView !== 1) {
+          stopIntroContinuousLoop();
+          return;
+        }
+        renderIntroMutatingCycle();
+      }, 6500);
+    }
+
+    function initDefinedCountriesAndSynthesis() {
       const gridCl = document.getElementById('country-grid-chile');
       const gridAr = document.getElementById('country-grid-argentina');
       gridCl.innerHTML = '';
       gridAr.innerHTML = '';
 
       [0, 1, 2, 3].forEach((idx) => {
-        gridCl.appendChild(createTileNode(idx, null, true, true));
+        gridCl.appendChild(createTileNode(idx, null, 'once', true));
       });
       [4, 5, 6, 7].forEach((idx) => {
-        gridAr.appendChild(createTileNode(idx, null, true, true));
+        gridAr.appendChild(createTileNode(idx, null, 'once', true));
       });
 
-      document.getElementById('synth-tile-1').innerHTML = buildParametricTileSVG(STREETS_DATA[1], 1, false);
+      document.getElementById('synth-tile-1').innerHTML = buildParametricTileSVG(STREETS_DATA[0], 0, false);
       document.getElementById('synth-tile-2').innerHTML = buildParametricTileSVG(STREETS_DATA[3], 3, false);
       document.getElementById('synth-tile-3').innerHTML = buildParametricTileSVG(STREETS_DATA[7], 7, false);
     }
 
     function openCountryStreets(country) {
       selectedCountry = country;
-      selectedStreetIdx = country === 'CHILE' ? 1 : 7;
+      selectedStreetIdx = country === 'CHILE' ? 0 : 7;
       goToView(3);
     }
 
@@ -2579,14 +2670,14 @@
 
       const indices = country === 'CHILE' ? [0, 1, 2, 3] : [4, 5, 6, 7];
       if (!indices.includes(selectedStreetIdx)) {
-        selectedStreetIdx = country === 'CHILE' ? 1 : 7;
+        selectedStreetIdx = country === 'CHILE' ? 0 : 7;
       }
 
-      renderStreetsCards(true);
+      renderStreetsCards('once');
       updatePeopleHUD(selectedStreetIdx);
     }
 
-    function renderStreetsCards(animateEntry = true) {
+    function renderStreetsCards(animateMode = 'once') {
       const indices = getSortedIndicesForCountry(selectedCountry, currentSortMode);
       const container = document.getElementById('streets-grid-container');
       container.innerHTML = '';
@@ -2606,7 +2697,7 @@
           updatePeopleHUD(streetIdx);
         };
 
-        const tile = createTileNode(streetIdx, handleSelectTile, animateEntry, true);
+        const tile = createTileNode(streetIdx, handleSelectTile, animateMode, true);
 
         const tag = document.createElement('div');
         tag.className = 'street-tile-tag';
@@ -2909,16 +3000,23 @@
       const pillsContainer = document.getElementById('step-pills-container');
       pillsContainer.classList.toggle('is-locked', num === 1);
 
-      if (num === 1 || num === 2) {
-        initIntroAndCountries();
-      } else if (num === 3) {
-        selectCountryInPlace(selectedCountry);
-      } else if (num === 4) {
-        populateBreakdown(selectedStreetIdx);
-      } else if (num === 5) {
-        document.getElementById('compare-arena-side').style.display = 'grid';
-        document.getElementById('ghost-fusion-stage').classList.remove('is-visible');
-        renderComparison();
+      if (num === 1) {
+        startIntroContinuousLoop();
+      } else {
+        stopIntroContinuousLoop();
+        if (num === 2) {
+          initDefinedCountriesAndSynthesis();
+        } else if (num === 3) {
+          selectCountryInPlace(selectedCountry);
+        } else if (num === 4) {
+          populateBreakdown(selectedStreetIdx);
+        } else if (num === 5) {
+          document.getElementById('compare-arena-side').style.display = 'grid';
+          document.getElementById('ghost-fusion-stage').classList.remove('is-visible');
+          renderComparison();
+        } else if (num === 6) {
+          initDefinedCountriesAndSynthesis();
+        }
       }
 
       document.querySelectorAll('.view').forEach((v, idx) => {
@@ -2945,7 +3043,8 @@
       goToView(currentView - 1);
     }
 
-    initIntroAndCountries();
+    startIntroContinuousLoop();
+    initDefinedCountriesAndSynthesis();
     renderComparison();
     updatePeopleHUD(selectedStreetIdx);
     updateAboutDrawerContent(1);
