@@ -12,6 +12,8 @@
       --bg: #ffffff;
       --ink: #0a0a0a;
       --muted: #555555;
+      --card-bg: #f8f8f9;
+      --border-soft: #ebebed;
     }
 
     * {
@@ -40,7 +42,7 @@
     }
 
     /* ======================================================
-       BALDOSAS VECTORIALES NÍTIDAS (CERO PIXELADO, CERO BORDE)
+       BALDOSAS VECTORIALES CENTRADAS Y CONTENIDAS
        ====================================================== */
     .tile-unit {
       position: relative;
@@ -49,8 +51,16 @@
       border: none;
       box-shadow: none;
       cursor: pointer;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tile-unit.is-settled {
+      overflow: hidden;
+      border-radius: 19%;
     }
 
     .tile-unit:hover {
@@ -64,6 +74,10 @@
       display: block;
       shape-rendering: geometricPrecision;
       overflow: visible;
+    }
+
+    .tile-unit.is-settled svg {
+      overflow: hidden;
     }
 
     /* ======================================================
@@ -86,18 +100,17 @@
     .svg-shape-fly {
       transform-box: fill-box;
       transform-origin: center;
-      animation: flyIndividualShapeDelicate 3.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: flyIndividualShapeDelicate 3.6s cubic-bezier(0.22, 1, 0.36, 1) both;
       will-change: transform, opacity;
     }
 
-    /* La base cuadrada de la baldosa emerge suavemente mientras se posan las piezas */
     @keyframes baseTileMaterialize {
       0%, 42% {
         opacity: 0;
         transform: scale(0.95);
       }
       100% {
-        opacity: var(--base-op, 0.58);
+        opacity: var(--base-op, 0.65);
         transform: scale(1);
       }
     }
@@ -105,7 +118,7 @@
     .tile-base-rect {
       transform-box: fill-box;
       transform-origin: center;
-      animation: baseTileMaterialize 3.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: baseTileMaterialize 3.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes fadeSlideUpDelicate {
@@ -121,7 +134,7 @@
 
     .reveal-text {
       opacity: 0;
-      animation: fadeSlideUpDelicate 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUpDelicate 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* ======================================================
@@ -139,15 +152,17 @@
 
     .view.active.view-intro {
       display: grid !important;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: minmax(260px, 38vh) minmax(0, 740px);
+      justify-content: center;
       align-items: center;
-      gap: 5vw;
+      gap: 4.5vw;
     }
 
     .view.active.view-countries {
       display: grid !important;
       grid-template-columns: 1fr 2px 1fr;
       align-items: center;
+      justify-items: center;
       width: 100%;
     }
 
@@ -163,7 +178,10 @@
       display: grid !important;
       grid-template-columns: 0.92fr 1.28fr;
       align-items: center;
+      justify-content: center;
       gap: 4vw;
+      max-width: 1380px;
+      margin: 0 auto;
     }
 
     .view.active.view-compare {
@@ -182,20 +200,36 @@
       gap: 3.8vh;
     }
 
-    /* --- VISTA 1: CONJUNTO UNIFICADO TOTAL DE BALDOSAS --- */
+    /* --- VISTA 1: CONJUNTO UNIFICADO CENTRADO + ABOUT INVESTIGACIÓN --- */
+    .unified-pillar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
     .unified-pillar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(4, 1fr);
-      gap: 0px;
-      height: 82vh;
-      aspect-ratio: 2 / 4;
+      gap: 6px;
+      height: 74vh;
+      width: 37vh;
+      padding: 8px;
+      border-radius: 26px;
+      background: #fafafa;
+      border: 1px solid #eeeeee;
       overflow: visible;
     }
 
-    .unified-pillar .tile-unit {
-      border-radius: 0;
-      margin: -0.5px;
+    .pillar-caption {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
     }
 
     .intro-content {
@@ -203,12 +237,12 @@
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      max-width: 650px;
-      gap: 1.15rem;
+      width: 100%;
+      gap: 0.95rem;
     }
 
     .kicker {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -216,21 +250,46 @@
     }
 
     .hero-title {
-      font-size: clamp(2.2rem, 4.5vw, 4.5rem);
+      font-size: clamp(2.1rem, 4.1vw, 4rem);
       font-weight: 900;
       letter-spacing: -0.035em;
       line-height: 0.98;
       text-transform: uppercase;
     }
 
-    .hero-about {
-      font-size: clamp(0.9rem, 1.14vw, 1.06rem);
-      line-height: 1.6;
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      width: 100%;
+    }
+
+    .about-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .about-card-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #17469E;
+    }
+
+    .about-card p {
+      font-size: clamp(0.8rem, 0.96vw, 0.9rem);
+      line-height: 1.52;
       font-weight: 500;
       color: #222;
     }
 
-    .hero-about strong {
+    .about-card strong {
       font-weight: 700;
       color: #000;
     }
@@ -238,19 +297,20 @@
     .legend-inline {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem 1.2rem;
-      font-size: 0.77rem;
+      gap: 0.65rem 1.15rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: #333;
-      background: #f8f8f8;
-      padding: 0.75rem 1rem;
+      background: #f4f4f6;
+      padding: 0.7rem 1rem;
       border-radius: 14px;
+      width: 100%;
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
 
     .legend-dot {
@@ -266,14 +326,14 @@
     }
 
     .btn-primary {
-      margin-top: 0.3rem;
-      padding: 0.88rem 1.9rem;
+      margin-top: 0.2rem;
+      padding: 0.85rem 1.8rem;
       background: #0a0a0a;
       color: #ffffff;
       border: none;
       border-radius: 999px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -291,14 +351,14 @@
     }
 
     .btn-outline {
-      margin-top: 0.3rem;
-      padding: 0.82rem 1.45rem;
+      margin-top: 0.2rem;
+      padding: 0.8rem 1.4rem;
       background: #ffffff;
       color: #0a0a0a;
       border: 1.5px solid #0a0a0a;
       border-radius: 999px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -341,14 +401,14 @@
     .country-grid-4 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0px;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 28px;
+      background: #fafafa;
+      border: 1px solid #eeeeee;
       width: min(33vw, 45vh);
       aspect-ratio: 1 / 1;
       overflow: visible;
-    }
-
-    .country-grid-4 .tile-unit {
-      margin: -0.5px;
     }
 
     .country-title {
@@ -363,6 +423,7 @@
       font-weight: 600;
       color: var(--muted);
       margin-top: -1vh;
+      text-align: center;
     }
 
     /* --- VISTA 3: SEPARACIÓN POR CALLES DEL PAÍS ESCOGIDO --- */
@@ -397,9 +458,10 @@
     .streets-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 2.6vw;
+      gap: 2.4vw;
       width: 100%;
-      max-width: 1320px;
+      max-width: 1280px;
+      justify-items: center;
     }
 
     .street-item {
@@ -408,6 +470,8 @@
       align-items: center;
       gap: 1.1vh;
       cursor: pointer;
+      width: 100%;
+      max-width: 275px;
     }
 
     .street-item .tile-unit {
@@ -476,10 +540,10 @@
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
-    .exploded-stage.is-exploded .layer-0 { transform: translate(-22px, -22px); }
-    .exploded-stage.is-exploded .layer-1 { transform: translate(20px, -14px); }
-    .exploded-stage.is-exploded .layer-2 { transform: translate(-16px, 20px); }
-    .exploded-stage.is-exploded .layer-3 { transform: translate(22px, 22px); }
+    .exploded-stage.is-exploded .layer-0 { transform: translate(-18px, -18px); }
+    .exploded-stage.is-exploded .layer-1 { transform: translate(16px, -12px); }
+    .exploded-stage.is-exploded .layer-2 { transform: translate(-14px, 16px); }
+    .exploded-stage.is-exploded .layer-3 { transform: translate(18px, 18px); }
 
     .breakdown-info {
       display: flex;
@@ -794,15 +858,18 @@
       width: 34px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .view.active.view-intro,
       .view.active.view-breakdown {
         grid-template-columns: 1fr;
         overflow-y: auto;
       }
       .unified-pillar {
-        height: 44vh;
-        margin: 0 auto;
+        height: 40vh;
+        width: 20vh;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
       }
       .view.active.view-countries {
         grid-template-columns: 1fr;
@@ -826,22 +893,39 @@
 <body>
 
   <main id="app">
-    <!-- PASO 1: PRESENTACIÓN + CONTEXTO (FIGURAS INDIVIDUALES FLUYENDO CON DELICADEZA) -->
+    <!-- PASO 1: PRESENTACIÓN CENTRADA + ABOUT SOBRE LA INVESTIGACIÓN Y COMPOSICIÓN -->
     <section class="view view-intro active" id="view-1">
-      <div class="unified-pillar" id="unified-pillar"></div>
+      <div class="unified-pillar-wrap">
+        <div class="unified-pillar" id="unified-pillar"></div>
+        <span class="pillar-caption reveal-text" style="animation-delay: 2.2s;">Conjunto de 8 baldosas · Haz clic en cualquiera</span>
+      </div>
+
       <div class="intro-content">
-        <span class="kicker reveal-text" style="animation-delay: 2.3s;">Conjunto Total · 8 Baldosas de Transitabilidad (Valparaíso &amp; Buenos Aires)</span>
-        <h1 class="hero-title reveal-text" style="animation-delay: 2.55s;">TRANSITAVILIDAD</h1>
-        <p class="hero-about reveal-text" style="animation-delay: 2.8s;">
-          De todos los motivos por los que las personas filtran sus rutas, este estudio se enfoca exclusivamente en la <strong>transitabilidad</strong>. Analizamos 4 calles similares en <strong>Valparaíso (Chile)</strong> y 4 en <strong>Buenos Aires (Argentina)</strong> observando la materialidad del suelo y cómo se desplaza la gente. Cada calle se traduce en una <strong>baldosa interactiva</strong> formada por sus 4 características físicas: <strong>estado del pavimento, continuidad de paso, estabilidad/relieve y ritmo de marcha</strong>.
-        </p>
-        <div class="legend-inline reveal-text" style="animation-delay: 3.05s;">
-          <span class="legend-item"><span class="legend-dot" style="background:#17469E;"></span> 1/5 = Pelotilla (condición puntual / rota)</span>
-          <span class="legend-item"><span class="legend-pill" style="background:#17469E;"></span> 2/5 – 5/5 = Línea continua</span>
-          <span class="legend-item">Baldosa completa y densa = Calle favorita</span>
+        <span class="kicker reveal-text" style="animation-delay: 2.15s;">Investigación Urbana Comparada · Valparaíso &amp; Buenos Aires</span>
+        <h1 class="hero-title reveal-text" style="animation-delay: 2.35s;">TRANSITAVILIDAD</h1>
+
+        <div class="about-grid reveal-text" style="animation-delay: 2.55s;">
+          <div class="about-card">
+            <span class="about-card-title">Sobre la investigación</span>
+            <p>
+              Estudio comparativo sobre la <strong>materialidad del suelo y la condición propioceptiva del desplazamiento peatonal</strong> en dos ciudades puerto: <strong>Valparaíso (Chile)</strong> y <strong>Buenos Aires (Argentina)</strong>. Mediante fichas cuantitativas de terreno y conteos de flujo, evaluamos 4 calles equivalentes por ciudad para entender cómo el pavimento influye en la elección de ruta.
+            </p>
+          </div>
+          <div class="about-card">
+            <span class="about-card-title">¿Cómo se compone cada baldosa?</span>
+            <p>
+              Cada calle se traduce en una <strong>baldosa modular de 4 capas translúcidas</strong> que representan sus indicadores físicos: <strong>1) Continuidad de paso</strong>, <strong>2) Estado del pavimento</strong>, <strong>3) Estabilidad y relieve</strong> y <strong>4) Ritmo de marcha</strong>. Una baldosa densa y completa refleja una ruta fluida y favorita; una fragmentada revela obstáculos o deterioro.
+            </p>
+          </div>
         </div>
-        <div class="reveal-text" style="animation-delay: 3.3s; display:flex; gap:0.8rem; flex-wrap:wrap;">
-          <button class="btn-primary" onclick="goToView(2)">Ver resultados de transitabilidad</button>
+
+        <div class="legend-inline reveal-text" style="animation-delay: 2.8s;">
+          <span class="legend-item"><span class="legend-dot" style="background:#17469E;"></span> <strong>1/5</strong> = Pelotilla aislada (corte, hoyo o pausa puntual)</span>
+          <span class="legend-item"><span class="legend-pill" style="background:#17469E;"></span> <strong>2/5 – 5/5</strong> = Cápsula continua (fluidez y regularidad)</span>
+        </div>
+
+        <div class="reveal-text" style="animation-delay: 3.05s; display:flex; gap:0.8rem; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="goToView(2)">Explorar baldosas por país</button>
           <button class="btn-outline" onclick="goToView(5)">Comparar Chile vs Argentina</button>
         </div>
       </div>
@@ -1329,6 +1413,7 @@
     let currentView = 1;
     let selectedCountry = 'CHILE';
     let selectedStreetIdx = 0;
+    let clipCounter = 0;
 
     const STEP_NAMES = {
       1: '01 · Conjunto de 8 Baldosas',
@@ -1339,21 +1424,17 @@
       6: '06 · Síntesis de Resultados'
     };
 
-    /**
-     * Genera trayectorias armónicas y delicadas para cada figura individual,
-     * con rotaciones suaves y retardos escalonados para un ensamblaje fluido.
-     */
     function getIndividualFlightVector(seedIndex, animate) {
       if (!animate) {
         return { fx: '0px', fy: '0px', frot: '0deg', delay: '0s', animClass: '' };
       }
       const angle = (seedIndex * 137.508) % 360;
       const rad = (angle * Math.PI) / 180;
-      const dist = 260 + ((seedIndex * 61) % 280);
+      const dist = 250 + ((seedIndex * 61) % 260);
       const fx = Math.round(Math.cos(rad) * dist);
       const fy = Math.round(Math.sin(rad) * dist);
-      const rot = ((seedIndex % 2 === 0 ? 1 : -1) * (16 + ((seedIndex * 11) % 28)));
-      const delay = ((seedIndex % 18) * 0.065).toFixed(2);
+      const rot = ((seedIndex % 2 === 0 ? 1 : -1) * (14 + ((seedIndex * 11) % 24)));
+      const delay = ((seedIndex % 16) * 0.06).toFixed(2);
       return {
         fx: `${fx}px`,
         fy: `${fy}px`,
@@ -1363,9 +1444,15 @@
       };
     }
 
+    /**
+     * Todas las coordenadas están centradas y contenidas dentro del margen seguro [14..186]
+     * del lienzo 200x200 para que ninguna pieza quede fuera del contorno de la baldosa.
+     */
     function buildParametricTileSVG(street, streetIndex = 0, animatePieces = false) {
       const f = street.factors;
       let shapeCounter = streetIndex * 7 + 1;
+      clipCounter += 1;
+      const clipId = `tile-clip-${street.id}-${clipCounter}`;
 
       const wrapShape = (svgPrimitive) => {
         const v = getIndividualFlightVector(shapeCounter++, animatePieces);
@@ -1377,58 +1464,58 @@
         if (idx === 0) {
           if (score === 5) {
             return (
-              wrapShape(`<rect x="66" y="10" width="68" height="180" rx="34" fill="${color}" />`) +
-              wrapShape(`<rect x="10" y="66" width="180" height="68" rx="34" fill="${color}" />`)
+              wrapShape(`<rect x="68" y="14" width="64" height="172" rx="32" fill="${color}" />`) +
+              wrapShape(`<rect x="14" y="68" width="172" height="64" rx="32" fill="${color}" />`)
             );
           }
           if (score >= 3) {
-            const len = 66 + score * 22;
-            return wrapShape(`<rect x="68" y="${100 - len / 2}" width="64" height="${len}" rx="32" fill="${color}" />`);
+            const len = 64 + score * 20;
+            return wrapShape(`<rect x="70" y="${100 - len / 2}" width="60" height="${len}" rx="30" fill="${color}" />`);
           }
           if (score === 2) {
-            return wrapShape(`<rect x="14" y="128" width="108" height="58" rx="29" fill="${color}" />`);
+            return wrapShape(`<rect x="16" y="128" width="104" height="54" rx="27" fill="${color}" />`);
           }
-          return wrapShape(`<circle cx="46" cy="46" r="27" fill="${color}" />`);
+          return wrapShape(`<circle cx="48" cy="48" r="25" fill="${color}" />`);
         }
 
         if (idx === 1) {
           if (score >= 4) {
             return (
-              wrapShape(`<rect x="10" y="12" width="180" height="62" rx="31" fill="${color}" />`) +
-              wrapShape(`<rect x="128" y="12" width="62" height="130" rx="31" fill="${color}" />`)
+              wrapShape(`<rect x="14" y="16" width="172" height="58" rx="29" fill="${color}" />`) +
+              wrapShape(`<rect x="128" y="16" width="58" height="122" rx="29" fill="${color}" />`)
             );
           }
           if (score >= 2) {
-            const w = 52 + score * 26;
-            return wrapShape(`<rect x="14" y="14" width="${w}" height="56" rx="28" fill="${color}" />`);
+            const w = 50 + score * 24;
+            return wrapShape(`<rect x="16" y="16" width="${w}" height="52" rx="26" fill="${color}" />`);
           }
-          return wrapShape(`<circle cx="154" cy="46" r="27" fill="${color}" />`);
+          return `<circle cx="152" cy="48" r="25" fill="${color}" />`;
         }
 
         if (idx === 2) {
           if (score >= 4) {
             return (
-              wrapShape(`<rect x="10" y="126" width="180" height="62" rx="31" fill="${color}" />`) +
-              wrapShape(`<rect x="10" y="68" width="62" height="120" rx="31" fill="${color}" />`)
+              wrapShape(`<rect x="14" y="126" width="172" height="58" rx="29" fill="${color}" />`) +
+              wrapShape(`<rect x="14" y="66" width="58" height="118" rx="29" fill="${color}" />`)
             );
           }
           if (score >= 2) {
-            const w = 52 + score * 26;
-            return wrapShape(`<rect x="${186 - w}" y="130" width="${w}" height="56" rx="28" fill="${color}" />`);
+            const w = 50 + score * 24;
+            return wrapShape(`<rect x="${184 - w}" y="132" width="${w}" height="52" rx="26" fill="${color}" />`);
           }
-          return wrapShape(`<circle cx="46" cy="154" r="26" fill="${color}" />`);
+          return wrapShape(`<circle cx="48" cy="152" r="24" fill="${color}" />`);
         }
 
         if (score >= 3) {
           return (
-            wrapShape(`<circle cx="100" cy="100" r="34" fill="${color}" />`) +
-            wrapShape(`<circle cx="154" cy="154" r="30" fill="${color}" />`)
+            wrapShape(`<circle cx="100" cy="100" r="32" fill="${color}" />`) +
+            wrapShape(`<circle cx="152" cy="152" r="27" fill="${color}" />`)
           );
         }
         if (score === 2) {
-          return wrapShape(`<rect x="70" y="72" width="114" height="56" rx="28" fill="${color}" />`);
+          return wrapShape(`<rect x="72" y="74" width="110" height="52" rx="26" fill="${color}" />`);
         }
-        return wrapShape(`<circle cx="154" cy="154" r="26" fill="${color}" />`);
+        return wrapShape(`<circle cx="152" cy="152" r="24" fill="${color}" />`);
       };
 
       const layersMarkup = f.map((factor, idx) => {
@@ -1441,13 +1528,21 @@
         `;
       }).join('');
 
-      const baseOpacity = street.tier === 'low' ? '0.92' : '0.58';
+      const baseOpacity = street.tier === 'low' ? '0.95' : '0.68';
       const baseClass = animatePieces ? 'tile-base-rect' : '';
+      const clipAttr = animatePieces ? '' : `clip-path="url(#${clipId})"`;
 
       return `
         <svg viewBox="0 0 200 200" aria-label="Baldosa de ${street.name}">
-          <rect class="${baseClass}" x="2" y="2" width="196" height="196" rx="38" fill="#f5f5f7" opacity="${baseOpacity}" style="--base-op:${baseOpacity};" />
-          ${layersMarkup}
+          <defs>
+            <clipPath id="${clipId}">
+              <rect x="4" y="4" width="192" height="192" rx="36" />
+            </clipPath>
+          </defs>
+          <rect class="${baseClass}" x="4" y="4" width="192" height="192" rx="36" fill="#f3f3f6" stroke="#e4e4e8" stroke-width="1.5" opacity="${baseOpacity}" style="--base-op:${baseOpacity};" />
+          <g ${clipAttr}>
+            ${layersMarkup}
+          </g>
         </svg>
       `;
     }
@@ -1455,9 +1550,16 @@
     function createTileNode(streetIndex, onClick, animatePieces = false) {
       const street = STREETS_DATA[streetIndex];
       const div = document.createElement('div');
-      div.className = 'tile-unit';
+      div.className = 'tile-unit' + (animatePieces ? '' : ' is-settled');
       div.title = `Explorar baldosa de ${street.name} (${street.city})`;
       div.innerHTML = buildParametricTileSVG(street, streetIndex, animatePieces);
+
+      if (animatePieces) {
+        setTimeout(() => {
+          div.classList.add('is-settled');
+        }, 4300);
+      }
+
       div.addEventListener('click', (e) => {
         e.stopPropagation();
         onClick(streetIndex);
