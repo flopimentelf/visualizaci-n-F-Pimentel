@@ -3,29 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRANSITABILIDAD — Baldosas Interactivas · Chile y Argentina</title>
+  <title>TRANSITAVILIDAD — Chile y Argentina</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FFFFFF;
-      --ink: #0E1110;
-      --ink-muted: #5A625E;
-      --line: rgba(14, 17, 16, 0.14);
-      --line-strong: rgba(14, 17, 16, 0.32);
+      --ink: #0B0D0E;
+      --ink-muted: #5A6065;
+      --line: #111315;
+      --line-soft: rgba(11, 13, 14, 0.14);
 
-      /* Paleta de baldosas: verde oscuro, negro, verde bosque, verde medio y menta */
-      --t-deep: #072917;
-      --t-dark: #0E4D2C;
-      --t-mid: #1B6E41;
-      --t-bright: #2E8F58;
-      --t-pale: #74B88E;
-      --t-black: #0E1110;
+      /* Paleta cromática del PDF: azul cobalto, rojo carmesí, magenta, naranja, ámbar, violeta, rosado, burdeo */
+      --c-blue: #1D4ED8;
+      --c-cobalt: #2563EB;
+      --c-sky: #38BDF8;
+      --c-red: #DC2626;
+      --c-crimson: #991B1B;
+      --c-magenta: #EC4899;
+      --c-hotpink: #F43F5E;
+      --c-rose: #F9A8D4;
+      --c-orange: #EA580C;
+      --c-amber: #FACC15;
+      --c-violet: #6D28D9;
+      --c-burgundy: #581523;
 
       --font: 'Montserrat', sans-serif;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
     }
 
     * {
@@ -43,18 +48,17 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ==================== BARRA SUPERIOR MINIMALISTA ==================== */
+    /* ==================== BARRA SUPERIOR ==================== */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line-soft);
     }
 
     .topbar-inner {
-      max-width: 1360px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 14px 28px;
       display: flex;
@@ -64,24 +68,24 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      font-size: 12px;
+    .brand-title {
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--ink);
       cursor: pointer;
     }
 
-    .step-indicator {
-      font-size: 10.5px;
+    .step-meta {
+      font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
 
-    .nav-actions {
+    .nav-group {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -91,9 +95,9 @@
     .btn {
       appearance: none;
       font-family: var(--font);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       padding: 10px 18px;
       border: 1.5px solid var(--ink);
@@ -105,17 +109,13 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.25s var(--ease-spring), background 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+      transition: transform 0.22s var(--ease-out), background 0.2s var(--ease-out), color 0.2s var(--ease-out);
     }
 
     .btn:hover:not(:disabled) {
-      transform: translateY(-2px);
       background: var(--ink);
       color: var(--bg);
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(0.97);
+      transform: translateY(-1px);
     }
 
     .btn:disabled {
@@ -123,24 +123,22 @@
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: var(--t-dark);
-      border-color: var(--t-dark);
+    .btn-solid {
+      background: var(--ink);
       color: var(--bg);
     }
 
-    .btn-primary:hover:not(:disabled) {
-      background: var(--t-deep);
-      border-color: var(--t-deep);
+    .btn-solid:hover:not(:disabled) {
+      background: #272B2E;
       color: var(--bg);
     }
 
-    /* ==================== ESCENAS TRANSFORMABLES (NO LANDING) ==================== */
+    /* ==================== ESCENAS TRANSFORMABLES ==================== */
     .stage {
-      max-width: 1360px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 36px 28px 72px;
-      min-height: calc(100vh - 62px);
+      min-height: calc(100vh - 58px);
       display: flex;
       align-items: center;
     }
@@ -154,18 +152,17 @@
       display: block;
     }
 
-    /* Animación de baldosas creciendo y achicando al posicionarse */
-    @keyframes tileSettle {
+    @keyframes tileGrowShrink {
       0% {
         opacity: 0;
-        transform: scale(0.45);
+        transform: scale(0.35);
       }
       45% {
         opacity: 1;
-        transform: scale(1.13);
+        transform: scale(1.14);
       }
-      72% {
-        transform: scale(0.94);
+      74% {
+        transform: scale(0.93);
       }
       100% {
         opacity: 1;
@@ -173,7 +170,7 @@
       }
     }
 
-    @keyframes infoFadeIn {
+    @keyframes infoEnter {
       0% {
         opacity: 0;
         transform: translateY(14px);
@@ -184,134 +181,122 @@
       }
     }
 
-    .tile-anim {
-      animation: tileSettle 0.85s var(--ease-out) both;
+    .anim-tile {
+      animation: tileGrowShrink 0.88s var(--ease-out) both;
       transform-origin: center center;
     }
 
-    .info-anim {
-      animation: infoFadeIn 0.65s var(--ease-out) both;
+    .anim-info {
+      animation: infoEnter 0.65s var(--ease-out) both;
     }
 
-    /* ==================== ESCENA 1: PRESENTACIÓN (BALDOSA ÚNICA VERTICAL + INFO) ==================== */
-    .intro-layout {
+    /* ==================== PÁG 1-2: BALDOSA ÚNICA VERTICAL + TRANSITAVILIDAD / ABOUT ==================== */
+    .intro-split {
       display: grid;
-      grid-template-columns: minmax(130px, 190px) minmax(0, 1fr);
-      gap: 48px;
+      grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+      gap: 54px;
       align-items: center;
     }
 
-    .unified-tile-wrap {
+    .vertical-tile-box {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
     }
 
-    .unified-svg {
+    .vertical-tile-svg {
       width: 100%;
-      max-width: 185px;
+      max-width: 190px;
       height: auto;
       display: block;
-      overflow: visible;
     }
 
-    .intro-content {
-      max-width: 680px;
-    }
-
-    .kicker {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--t-dark);
-      margin-bottom: 10px;
-    }
-
-    .display-title {
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.02;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 20px;
-    }
-
-    .lead-text {
-      font-size: 15px;
-      font-weight: 400;
-      line-height: 1.72;
-      color: var(--ink);
-      margin-bottom: 14px;
-    }
-
-    .sub-text {
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.68;
-      color: var(--ink-muted);
-      margin-bottom: 28px;
-    }
-
-    .scene-footer-bar {
-      margin-top: 32px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    /* ==================== ESCENA 2: CHILE (4) Y ARGENTINA (4) ==================== */
-    .split-countries {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px;
-    }
-
-    .country-panel {
-      border: 1px solid var(--line);
-      padding: 28px;
-      background: var(--bg);
-    }
-
-    .country-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      margin-bottom: 22px;
-      border-bottom: 1.5px solid var(--ink);
-    }
-
-    .country-name {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .country-city {
-      font-size: 11px;
-      font-weight: 600;
+    .caption-micro {
+      font-size: 9.5px;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-muted);
+      text-align: center;
     }
 
-    .tiles-4-grid {
+    .title-mega {
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.04;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .about-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: lowercase;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .body-copy {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--ink);
+      max-width: 62ch;
+      margin-bottom: 14px;
+    }
+
+    .body-copy-muted {
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      max-width: 62ch;
+      margin-bottom: 28px;
+    }
+
+    /* ==================== PÁG 3: CHILE (4) | ARGENTINA (4) CON LÍNEA DIVISORIA CENTRAL ==================== */
+    .country-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .divider-vertical {
+      width: 2px;
+      height: 100%;
+      min-height: 460px;
+      background: var(--ink);
+    }
+
+    .country-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .country-h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .grid-2x2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .mini-tile-card {
-      border: 1px solid var(--line);
+    .tile-frame {
+      border: 1px solid var(--line-soft);
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -320,73 +305,66 @@
       background: var(--bg);
     }
 
-    .mini-tile-card svg {
+    .tile-frame svg {
       width: 100%;
-      max-width: 132px;
+      max-width: 145px;
       height: auto;
       display: block;
     }
 
-    .mini-tile-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
+    .scene-nav-row {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    /* ==================== ESCENA 3: SEPARACIÓN POR CALLES ==================== */
-    .streets-stage-grid {
+    /* ==================== PÁG 4-5: CALLES POR PAÍS CON NOMBRES ==================== */
+    .streets-4-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 22px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
-    .street-tile-btn {
+    .street-card {
       appearance: none;
       background: var(--bg);
-      border: 1px solid var(--line);
-      padding: 20px 16px;
+      border: 1px solid var(--line-soft);
+      padding: 18px 14px;
       cursor: pointer;
-      text-align: center;
       font-family: var(--font);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      transition: transform 0.25s var(--ease-spring), border-color 0.2s var(--ease-out), box-shadow 0.25s var(--ease-out);
+      gap: 10px;
+      transition: transform 0.25s var(--ease-out), border-color 0.2s var(--ease-out);
     }
 
-    .street-tile-btn:hover {
+    .street-card:hover {
       transform: translateY(-4px);
-      border-color: var(--t-dark);
-      box-shadow: 0 10px 24px rgba(7, 41, 23, 0.08);
+      border-color: var(--ink);
     }
 
-    .street-tile-btn svg {
+    .street-card svg {
       width: 100%;
-      max-width: 164px;
+      max-width: 168px;
       height: auto;
       display: block;
     }
 
-    .street-btn-name {
-      font-size: 12.5px;
+    .street-card-name {
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--ink);
     }
 
-    .street-btn-meta {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .badge-tag {
+    .pill-rank {
       font-size: 9px;
       font-weight: 800;
       letter-spacing: 0.14em;
@@ -395,110 +373,108 @@
       border: 1px solid var(--ink);
     }
 
-    .badge-fav {
-      background: var(--t-dark);
-      border-color: var(--t-dark);
+    .pill-rank.fav {
+      background: var(--ink);
       color: var(--bg);
     }
 
-    .badge-less {
-      background: var(--bg);
+    .pill-rank.low {
       color: var(--ink-muted);
-      border-color: var(--line-strong);
+      border-color: var(--line-soft);
     }
 
-    /* ==================== ESCENA 4: DESGLOSE DE CALLE SELECCIONADA ==================== */
-    .detail-layout {
+    /* ==================== PÁG 6-7: DESGLOSE DE BALDOSA + ESTILO PÍLDORAS/NÚMEROS DEL PDF ==================== */
+    .detail-grid {
       display: grid;
-      grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
-      gap: 44px;
+      grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+      gap: 48px;
       align-items: start;
     }
 
-    .detail-tile-box {
-      border: 1px solid var(--line);
+    .detail-left {
+      border: 1px solid var(--line-soft);
       padding: 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      background: var(--bg);
     }
 
-    .detail-tile-box svg {
+    .detail-left svg {
       width: 100%;
-      max-width: 260px;
+      max-width: 240px;
       height: auto;
       display: block;
     }
 
-    .layers-breakdown {
+    .pill-scale-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 16px;
       margin-top: 14px;
     }
 
-    .layer-row {
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 10px;
-    }
-
-    .layer-head {
+    .pill-scale-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      margin-bottom: 5px;
+      justify-content: space-between;
+      gap: 18px;
     }
 
-    .layer-name {
+    .pill-scale-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pill-scale-label {
+      font-size: 11px;
       font-weight: 700;
-      color: var(--ink);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
     }
 
-    .layer-val {
+    .capsule-bar {
+      height: 36px;
+      border-radius: 999px;
+      transition: width 0.55s var(--ease-out);
+      min-width: 36px;
+    }
+
+    .score-fraction {
+      font-size: 1.55rem;
       font-weight: 800;
-      color: var(--t-dark);
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      min-width: 58px;
+      text-align: right;
     }
 
-    .layer-meter {
-      height: 5px;
-      background: rgba(14, 17, 16, 0.08);
-      overflow: hidden;
-    }
-
-    .layer-fill {
-      height: 100%;
-      background: var(--t-dark);
-      transition: width 0.5s var(--ease-out);
-    }
-
-    .reason-box {
-      margin-top: 20px;
+    .pref-note {
+      margin-top: 22px;
       padding: 16px 18px;
-      border-left: 3px solid var(--t-dark);
-      background: rgba(14, 77, 44, 0.03);
+      border-left: 2.5px solid var(--ink);
       font-size: 13px;
-      line-height: 1.65;
+      line-height: 1.68;
       color: var(--ink);
     }
 
-    /* ==================== ESCENA 5: COMPARACIÓN ARGENTINA vs CHILE + STREET VIEW ==================== */
-    .compare-layout {
+    /* ==================== COMPARACIÓN ARGENTINA vs CHILE ==================== */
+    .compare-cols {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 28px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
-    .compare-col {
-      border: 1px solid var(--line);
+    .compare-box {
+      border: 1px solid var(--line-soft);
       padding: 24px;
-      background: var(--bg);
     }
 
-    .compare-col select {
+    .compare-box select {
       width: 100%;
       padding: 10px 12px;
       font-family: var(--font);
@@ -510,42 +486,48 @@
       margin-bottom: 18px;
     }
 
-    .compare-tile-center {
+    .compare-svg-wrap {
       display: flex;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .compare-tile-center svg {
+    .compare-svg-wrap svg {
       width: 180px;
       height: auto;
       display: block;
     }
 
-    .stat-line {
+    .compare-row {
       display: flex;
       justify-content: space-between;
       padding: 8px 0;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--line-soft);
       font-size: 12px;
     }
 
     @media (max-width: 960px) {
-      .intro-layout,
-      .split-countries,
-      .detail-layout,
-      .compare-layout {
+      .intro-split,
+      .country-columns,
+      .detail-grid,
+      .compare-cols {
         grid-template-columns: 1fr;
       }
 
-      .streets-stage-grid {
+      .divider-vertical {
+        width: 100%;
+        height: 2px;
+        min-height: 2px;
+      }
+
+      .streets-4-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 560px) {
-      .streets-stage-grid,
-      .tiles-4-grid {
+      .streets-4-grid,
+      .grid-2x2 {
         grid-template-columns: 1fr;
       }
     }
@@ -555,133 +537,121 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div style="display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;">
-        <span id="brandHome" class="brand">TRANSITABILIDAD</span>
-        <span id="stepLabel" class="step-indicator">01 · Presentación</span>
+        <span id="homeLogo" class="brand-title">TRANSITAVILIDAD</span>
+        <span id="stepText" class="step-meta">01 · Presentación</span>
       </div>
 
-      <div class="nav-actions">
-        <button id="prevBtn" class="btn" type="button" disabled>← Volver</button>
-        <button id="nextBtn" class="btn btn-primary" type="button">Siguiente →</button>
-        <button id="goCompareBtn" class="btn" type="button">Comparar</button>
+      <div class="nav-group">
+        <button id="backBtn" class="btn" type="button" disabled>← Volver</button>
+        <button id="nextBtn" class="btn btn-solid" type="button">Siguiente →</button>
+        <button id="compareBtn" class="btn" type="button">Comparar</button>
       </div>
     </div>
   </header>
 
   <main class="stage">
-    <!-- ESCENA 1: PRESENTACIÓN (BALDOSA ÚNICA VERTICAL + INFO + VER RESULTADOS) -->
+    <!-- ESCENA 1: BALDOSA ÚNICA VERTICAL + TRANSITAVILIDAD / ABOUT + VER RESULTADOS -->
     <section id="scene-1" class="scene is-active" aria-label="Presentación">
-      <div class="intro-layout">
-        <div class="unified-tile-wrap tile-anim">
-          <svg id="unifiedTileSvg" class="unified-svg" viewBox="0 0 180 540" role="img" aria-label="Baldosa unificada vertical"></svg>
-          <span class="mini-tile-label">8 Baldosas · Trama Unificada</span>
+      <div class="intro-split">
+        <div class="vertical-tile-box anim-tile">
+          <svg id="verticalUnifiedSvg" class="vertical-tile-svg" viewBox="0 0 180 560" role="img" aria-label="Baldosa unificada vertical"></svg>
+          <span class="caption-micro">8 Baldosas · Trama Unificada</span>
         </div>
 
-        <div class="intro-content info-anim">
-          <div class="kicker">Baldosas Interactivas · Transitabilidad</div>
-          <h1 class="display-title">Transitabilidad</h1>
-          <p class="lead-text">
-            Las personas en cualquier parte del mundo filtran sus rutas por distintos motivos como seguridad, luminosidad, actividad urbana y <strong>transitabilidad</strong>. Analizamos las preferencias en dos ciudades puerto: <strong>Valparaíso (Chile)</strong> y <strong>Buenos Aires (Argentina)</strong>, tomando 4 calles y rutas similares en cada una.
+        <div class="anim-info">
+          <div class="about-label">about</div>
+          <h1 class="title-mega">TRANSITAVILIDAD</h1>
+          <p class="body-copy">
+            Las personas en cualquier parte del mundo filtran sus rutas por distintos motivos como seguridad, luminosidad, actividad urbana y <strong>TRANSITAVILIDAD</strong>. Se analizaron las preferencias en dos partes del mundo: <strong>Chile</strong> y <strong>Argentina</strong> (Valparaíso y Buenos Aires), dos ciudades puerto, tomando 4 calles y rutas similares en cada una.
           </p>
-          <p class="sub-text">
-            Como una calle se compone de baldosas, cada baldosa representa las características físicas y peatonales de su tramo: estado del pavimento, desniveles, obstáculos, continuidad, flujo peatonal y preferencia de las personas.
+          <p class="body-copy-muted">
+            Como la calle se compone de baldosas, cada baldosa interactiva se forma desde las características de cada calle: estado de las baldosas, composición, continuidad, flujo y preferencia de las personas.
           </p>
 
-          <button id="verResultadosBtn" class="btn btn-primary" type="button">
+          <button id="verResultadosBtn" class="btn btn-solid" type="button">
             Ver resultados →
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ESCENA 2: CHILE (4 BALDOSAS) Y ARGENTINA (4 BALDOSAS) -->
+    <!-- ESCENA 2: CHILE (4) | ARGENTINA (4) -->
     <section id="scene-2" class="scene" aria-label="Chile y Argentina">
-      <div class="section-head info-anim" style="margin-bottom:24px;">
-        <div>
-          <div class="kicker">Separación Territorial</div>
-          <h2 style="font-size:1.75rem; font-weight:800; letter-spacing:-0.02em; text-transform:uppercase;">
-            Chile y Argentina
-          </h2>
-        </div>
-        <span class="step-indicator">8 baldosas separadas en 4 por ciudad</span>
-      </div>
-
-      <div class="split-countries">
-        <!-- CHILE -->
-        <div class="country-panel tile-anim">
-          <div class="country-header">
-            <span class="country-name">Chile</span>
-            <span class="country-city">Valparaíso · 4 Calles</span>
+      <div class="country-columns">
+        <div class="anim-tile">
+          <div class="country-block-head">
+            <h2 class="country-h2">CHILE</h2>
+            <span class="step-meta">Valparaíso · 4 Calles</span>
           </div>
-          <div id="chileTilesGrid" class="tiles-4-grid"></div>
-          <button id="chooseChileBtn" class="btn btn-primary" style="width:100%;" type="button">
-            Explorar calles de Chile →
+          <div id="chile4Grid" class="grid-2x2"></div>
+          <button id="openChileStreets" class="btn btn-solid" style="width:100%;" type="button">
+            Ver calles de Chile →
           </button>
         </div>
 
-        <!-- ARGENTINA -->
-        <div class="country-panel tile-anim">
-          <div class="country-header">
-            <span class="country-name">Argentina</span>
-            <span class="country-city">Buenos Aires · 4 Calles</span>
+        <div class="divider-vertical" aria-hidden="true"></div>
+
+        <div class="anim-tile">
+          <div class="country-block-head">
+            <h2 class="country-h2">ARGENTINA</h2>
+            <span class="step-meta">Buenos Aires · 4 Calles</span>
           </div>
-          <div id="argentinaTilesGrid" class="tiles-4-grid"></div>
-          <button id="chooseArgentinaBtn" class="btn btn-primary" style="width:100%;" type="button">
-            Explorar calles de Argentina →
+          <div id="arg4Grid" class="grid-2x2"></div>
+          <button id="openArgStreets" class="btn btn-solid" style="width:100%;" type="button">
+            Ver calles de Argentina →
           </button>
         </div>
       </div>
 
-      <div class="scene-footer-bar info-anim">
-        <button class="btn" data-back="1" type="button">← Volver</button>
-        <button id="goCompareFrom2" class="btn" type="button">Comparar Argentina y Chile</button>
+      <div class="scene-nav-row anim-info">
+        <button class="btn" data-go="1" type="button">← Volver</button>
+        <button class="btn" data-go="5" type="button">Comparar Argentina y Chile</button>
       </div>
     </section>
 
     <!-- ESCENA 3: SEPARACIÓN POR CALLES CON SUS NOMBRES -->
-    <section id="scene-3" class="scene" aria-label="Calles del país elegido">
-      <div class="section-head info-anim" style="margin-bottom:20px;">
+    <section id="scene-3" class="scene" aria-label="Calles">
+      <div class="country-block-head anim-info">
         <div>
-          <div id="streetsKicker" class="kicker">Calles</div>
-          <h2 id="streetsHeading" style="font-size:1.75rem; font-weight:800; letter-spacing:-0.02em; text-transform:uppercase;">
-            Selecciona una baldosa
-          </h2>
+          <div id="streetsCountrySub" class="about-label" style="margin-bottom:4px;">chile</div>
+          <h2 id="streetsCountryTitle" class="country-h2">Serrano · Cochrane · Blanco · Errazuriz</h2>
         </div>
-        <span class="step-indicator">Haz clic en una calle para desglosar su baldosa</span>
+        <span class="step-meta">Elige una calle para desglosar su baldosa</span>
       </div>
 
-      <div id="streetsCardsGrid" class="streets-stage-grid"></div>
+      <div id="streetsCards4" class="streets-4-grid"></div>
 
-      <div class="scene-footer-bar info-anim">
-        <button class="btn" data-back="2" type="button">← Volver</button>
-        <button id="switchCountryBtn" class="btn" type="button">Cambiar país</button>
+      <div class="scene-nav-row anim-info">
+        <button class="btn" data-go="2" type="button">← Volver</button>
+        <button id="toggleCountryBtn" class="btn" type="button">Cambiar a Argentina</button>
       </div>
     </section>
 
     <!-- ESCENA 4: DESGLOSE DE LA BALDOSA SELECCIONADA -->
     <section id="scene-4" class="scene" aria-label="Desglose de calle">
-      <div class="detail-layout">
-        <div class="detail-tile-box tile-anim">
-          <div id="detailBadgeWrap"></div>
-          <svg id="detailTileSvg" viewBox="0 0 220 220" role="img" aria-label="Baldosa desglosada"></svg>
-          <div id="detailStreetTitle" style="font-size:1.25rem; font-weight:800; text-align:center;"></div>
-          <div id="detailStreetCity" class="country-city"></div>
-          <a id="streetViewLink" class="btn" href="#" target="_blank" rel="noopener noreferrer" style="width:100%; margin-top:6px;">
-            Ver en Google Street View ↗
+      <div class="detail-grid">
+        <div class="detail-left anim-tile">
+          <div id="detailBadge"></div>
+          <svg id="detailTileSvg" viewBox="0 0 220 220"></svg>
+          <div id="detailName" style="font-size:1.25rem; font-weight:800; text-align:center;"></div>
+          <div id="detailPlace" class="step-meta"></div>
+          <a id="detailStreetView" class="btn" href="#" target="_blank" rel="noopener noreferrer" style="width:100%; margin-top:6px;">
+            Google Street View ↗
           </a>
         </div>
 
-        <div class="info-anim">
-          <div class="kicker">Composición de la Baldosa y Preferencia</div>
-          <h2 id="detailHeadline" style="font-size:1.6rem; font-weight:800; text-transform:uppercase; margin-bottom:6px;"></h2>
-          <p id="detailSummary" class="sub-text" style="margin-bottom:14px;"></p>
+        <div class="anim-info">
+          <div class="about-label">composición de baldosa</div>
+          <h2 id="detailHeading" class="country-h2" style="margin-bottom:8px;"></h2>
+          <p id="detailDesc" class="body-copy-muted" style="margin-bottom:14px;"></p>
 
-          <div id="layersBreakdown" class="layers-breakdown"></div>
+          <div id="pillMetricsList" class="pill-scale-list"></div>
 
-          <div id="preferenceReason" class="reason-box"></div>
+          <div id="detailWhy" class="pref-note"></div>
 
-          <div class="scene-footer-bar">
-            <button class="btn" data-back="3" type="button">← Volver a calles</button>
-            <button id="goCompareFrom4" class="btn btn-primary" type="button">Comparar calles →</button>
+          <div class="scene-nav-row">
+            <button class="btn" data-go="3" type="button">← Volver a calles</button>
+            <button class="btn btn-solid" data-go="5" type="button">Comparar calles →</button>
           </div>
         </div>
       </div>
@@ -689,82 +659,62 @@
 
     <!-- ESCENA 5: COMPARACIÓN ARGENTINA vs CHILE + STREET VIEW -->
     <section id="scene-5" class="scene" aria-label="Comparación">
-      <div class="section-head info-anim" style="margin-bottom:18px;">
+      <div class="country-block-head anim-info">
         <div>
-          <div class="kicker">Comparativa Directa</div>
-          <h2 style="font-size:1.75rem; font-weight:800; letter-spacing:-0.02em; text-transform:uppercase;">
-            Chile vs. Argentina
-          </h2>
+          <div class="about-label" style="margin-bottom:4px;">comparativa</div>
+          <h2 class="country-h2">CHILE vs. ARGENTINA</h2>
         </div>
-        <span class="step-indicator">Contraste de capas, preferencia y Street View</span>
+        <span class="step-meta">Contraste directo y Google Street View</span>
       </div>
 
-      <div class="compare-layout">
-        <div class="compare-col tile-anim">
-          <div class="kicker">Calle de Chile (Valparaíso)</div>
-          <select id="selectChileCmp" aria-label="Seleccionar calle de Chile"></select>
-          <div class="compare-tile-center"><svg id="cmpChileSvg" viewBox="0 0 200 200"></svg></div>
-          <div id="cmpChileStats"></div>
-          <a id="cmpChileSv" class="btn" href="#" target="_blank" rel="noopener noreferrer" style="width:100%; margin-top:16px;">
-            Abrir en Google Street View ↗
+      <div class="compare-cols">
+        <div class="compare-box anim-tile">
+          <div class="about-label">chile · valparaíso</div>
+          <select id="cmpChileSelect"></select>
+          <div class="compare-svg-wrap"><svg id="cmpChileTileSvg" viewBox="0 0 200 200"></svg></div>
+          <div id="cmpChileRows"></div>
+          <a id="cmpChileSvLink" class="btn" href="#" target="_blank" rel="noopener noreferrer" style="width:100%; margin-top:16px;">
+            Ver en Google Street View ↗
           </a>
         </div>
 
-        <div class="compare-col tile-anim">
-          <div class="kicker">Calle de Argentina (Buenos Aires)</div>
-          <select id="selectArgCmp" aria-label="Seleccionar calle de Argentina"></select>
-          <div class="compare-tile-center"><svg id="cmpArgSvg" viewBox="0 0 200 200"></svg></div>
-          <div id="cmpArgStats"></div>
-          <a id="cmpArgSv" class="btn" href="#" target="_blank" rel="noopener noreferrer" style="width:100%; margin-top:16px;">
-            Abrir en Google Street View ↗
+        <div class="compare-box anim-tile">
+          <div class="about-label">argentina · buenos aires</div>
+          <select id="cmpArgSelect"></select>
+          <div class="compare-svg-wrap"><svg id="cmpArgTileSvg" viewBox="0 0 200 200"></svg></div>
+          <div id="cmpArgRows"></div>
+          <a id="cmpArgSvLink" class="btn" href="#" target="_blank" rel="noopener noreferrer" style="width:100%; margin-top:16px;">
+            Ver en Google Street View ↗
           </a>
         </div>
       </div>
 
-      <div class="scene-footer-bar info-anim">
-        <button class="btn" data-back="2" type="button">← Volver a países</button>
-        <button class="btn" data-back="1" type="button">Inicio</button>
+      <div class="scene-nav-row anim-info">
+        <button class="btn" data-go="2" type="button">← Volver a Chile / Argentina</button>
+        <button class="btn" data-go="1" type="button">Inicio</button>
       </div>
     </section>
   </main>
 
   <script>
-    const STREETS_DATA = [
+    const DATA = [
       {
         id: "serrano",
         name: "Serrano",
         country: "Chile",
         city: "Valparaíso",
-        statusTag: "favorite",
-        layersCount: 5,
-        preferencePct: 68,
-        summary: "Baldosa más completa y con más capas en Valparaíso: buen estado de superficie peatonal, continuidad hacia el borde portuario y alta valoración de quienes recorren el plan.",
-        reason: "La gente la prefiere por su continuidad peatonal, mejor conservación relativa de baldosas y conexión directa con espacios activos y de flujo constante.",
-        streetViewUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0369,-71.6295",
-        features: [
-          { name: "Estado de baldosas", score: 5, tone: "#072917" },
-          { name: "Continuidad de ruta", score: 4, tone: "#0E4D2C" },
-          { name: "Baja obstrucción", score: 4, tone: "#1B6E41" },
-          { name: "Flujo peatonal", score: 4, tone: "#2E8F58" },
-          { name: "Estabilidad de paso", score: 4, tone: "#74B88E" }
-        ]
-      },
-      {
-        id: "errazuriz",
-        name: "Errázuriz",
-        country: "Chile",
-        city: "Valparaíso",
-        statusTag: "normal",
-        layersCount: 4,
-        preferencePct: 49,
-        summary: "Eje longitudinal plano con tramos amplios y alternancia entre áreas despejadas y zonas con desgaste de acera.",
-        reason: "Se elige cuando se busca avance lineal sin pendiente pronunciada, aunque presenta tramos con desgaste irregular.",
-        streetViewUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0358,-71.6258",
-        features: [
-          { name: "Estado de baldosas", score: 3, tone: "#0E4D2C" },
-          { name: "Continuidad de ruta", score: 4, tone: "#1B6E41" },
-          { name: "Baja obstrucción", score: 3, tone: "#2E8F58" },
-          { name: "Flujo peatonal", score: 3, tone: "#74B88E" }
+        rankType: "favorite",
+        layers: 5,
+        prefPct: 68,
+        svUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0369,-71.6295",
+        desc: "Baldosa más completa y con más capas en Chile: buen estado de baldosas, continuidad peatonal hacia el borde puerto y alta preferencia.",
+        why: "Es la favorita por tener más capas favorables, mejor conservación de baldosas y continuidad en la caminata.",
+        palette: ["#1D4ED8", "#7C3AED", "#38BDF8", "#EC4899"],
+        scores: [
+          { label: "Estado baldosa", val: 5, color: "#1D4ED8" },
+          { label: "Continuidad", val: 4, color: "#DC2626" },
+          { label: "Composición", val: 4, color: "#6D28D9" },
+          { label: "Preferencia", val: 4, color: "#8B5CF6" }
         ]
       },
       {
@@ -772,16 +722,18 @@
         name: "Cochrane",
         country: "Chile",
         city: "Valparaíso",
-        statusTag: "normal",
-        layersCount: 3,
-        preferencePct: 28,
-        summary: "Tramo con presencia de obstáculos puntuales, veredas irregulares y menor fluidez continua.",
-        reason: "Menos preferida para caminatas largas por interrupciones en el recorrido y baldosas con mayor desgaste.",
-        streetViewUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0384,-71.6267",
-        features: [
-          { name: "Estado de baldosas", score: 2, tone: "#0E1110" },
-          { name: "Continuidad de ruta", score: 2, tone: "#1B6E41" },
-          { name: "Baja obstrucción", score: 2, tone: "#74B88E" }
+        rankType: "mid",
+        layers: 3,
+        prefPct: 31,
+        svUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0384,-71.6267",
+        desc: "Baldosa de composición intermedia con tramos de desgaste y presencia de obstáculos puntuales.",
+        why: "Menor preferencia que Serrano por tramos irregulares en el piso y cortes en la fluidez peatonal.",
+        palette: ["#2563EB", "#EA580C", "#FACC15", "#991B1B"],
+        scores: [
+          { label: "Estado baldosa", val: 2, color: "#1D4ED8" },
+          { label: "Continuidad", val: 3, color: "#DC2626" },
+          { label: "Composición", val: 2, color: "#6D28D9" },
+          { label: "Preferencia", val: 2, color: "#8B5CF6" }
         ]
       },
       {
@@ -789,15 +741,37 @@
         name: "Blanco",
         country: "Chile",
         city: "Valparaíso",
-        statusTag: "less",
-        layersCount: 2,
-        preferencePct: 19,
-        summary: "Baldosa con menos capas y menor completitud en el registro: mayores irregularidades y tramos de menor confort peatonal.",
-        reason: "Es la menos preferida en su grupo por tener menos capas favorables y mayor presencia de irregularidades en el piso.",
-        streetViewUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0397,-71.6252",
-        features: [
-          { name: "Estado de baldosas", score: 2, tone: "#0E1110" },
-          { name: "Continuidad de ruta", score: 2, tone: "#2E8F58" }
+        rankType: "less",
+        layers: 2,
+        prefPct: 19,
+        svUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0397,-71.6252",
+        desc: "Baldosa menos completa y con menos capas: mayor desgaste en la superficie y menor confort en el recorrido.",
+        why: "Menos preferida por presentar menos capas favorables y mayor irregularidad en las baldosas.",
+        palette: ["#DC2626", "#EC4899", "#991B1B", "#F43F5E"],
+        scores: [
+          { label: "Estado baldosa", val: 2, color: "#1D4ED8" },
+          { label: "Continuidad", val: 2, color: "#DC2626" },
+          { label: "Composición", val: 1, color: "#6D28D9" },
+          { label: "Preferencia", val: 1, color: "#8B5CF6" }
+        ]
+      },
+      {
+        id: "errazuriz",
+        name: "Errazuriz",
+        country: "Chile",
+        city: "Valparaíso",
+        rankType: "mid",
+        layers: 4,
+        prefPct: 48,
+        svUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0358,-71.6258",
+        desc: "Eje plano con tramos amplios y alternancia entre zonas despejadas y desgaste de vereda.",
+        why: "Apreciada por su trazado plano, aunque con tramos que requieren mayor atención en el piso.",
+        palette: ["#EA580C", "#38BDF8", "#991B1B", "#FACC15"],
+        scores: [
+          { label: "Estado baldosa", val: 3, color: "#1D4ED8" },
+          { label: "Continuidad", val: 4, color: "#DC2626" },
+          { label: "Composición", val: 3, color: "#6D28D9" },
+          { label: "Preferencia", val: 3, color: "#8B5CF6" }
         ]
       },
       {
@@ -805,36 +779,18 @@
         name: "Av. Paseo Colón",
         country: "Argentina",
         city: "Buenos Aires",
-        statusTag: "favorite",
-        layersCount: 5,
-        preferencePct: 64,
-        summary: "Baldosa más completa y con más capas en Buenos Aires: amplia escala urbana, buena lectura peatonal y continuidad en su recorrido.",
-        reason: "Preferida por la amplitud de sus veredas, continuidad en el trazado y mejor composición general de capas.",
-        streetViewUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6146,-58.3688",
-        features: [
-          { name: "Estado de baldosas", score: 4, tone: "#072917" },
-          { name: "Continuidad de ruta", score: 5, tone: "#0E4D2C" },
-          { name: "Baja obstrucción", score: 3, tone: "#1B6E41" },
-          { name: "Flujo peatonal", score: 4, tone: "#2E8F58" },
-          { name: "Estabilidad de paso", score: 4, tone: "#74B88E" }
-        ]
-      },
-      {
-        id: "alicia-moreau",
-        name: "Av. Alicia Moreau de Justo",
-        country: "Argentina",
-        city: "Buenos Aires",
-        statusTag: "normal",
-        layersCount: 4,
-        preferencePct: 55,
-        summary: "Paseo amplio y ordenado con buena transitabilidad y circulación peatonal despejada.",
-        reason: "Destaca por su amplitud y comodidad para caminar, aunque con menor densidad de capas de borde que Paseo Colón.",
-        streetViewUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6119,-58.3654",
-        features: [
-          { name: "Estado de baldosas", score: 4, tone: "#0E4D2C" },
-          { name: "Continuidad de ruta", score: 4, tone: "#1B6E41" },
-          { name: "Baja obstrucción", score: 4, tone: "#2E8F58" },
-          { name: "Flujo peatonal", score: 3, tone: "#74B88E" }
+        rankType: "favorite",
+        layers: 5,
+        prefPct: 65,
+        svUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6146,-58.3688",
+        desc: "Baldosa más completa y con más capas en Argentina: amplia escala peatonal, continuidad y lectura clara.",
+        why: "Preferida por la amplitud de sus veredas, continuidad de ruta y mayor riqueza de capas.",
+        palette: ["#F9A8D4", "#38BDF8", "#EC4899", "#991B1B"],
+        scores: [
+          { label: "Estado baldosa", val: 4, color: "#1D4ED8" },
+          { label: "Continuidad", val: 5, color: "#DC2626" },
+          { label: "Composición", val: 4, color: "#6D28D9" },
+          { label: "Preferencia", val: 4, color: "#8B5CF6" }
         ]
       },
       {
@@ -842,116 +798,116 @@
         name: "Azopardo",
         country: "Argentina",
         city: "Buenos Aires",
-        statusTag: "normal",
-        layersCount: 3,
-        preferencePct: 34,
-        summary: "Calle de tránsito mixto con tramos funcionales y otros con mayor fricción vehicular y de borde.",
-        reason: "Elección intermedia: funcional en ciertos tramos, pero menos atractiva para el paseo continuo.",
-        streetViewUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6114,-58.3712",
-        features: [
-          { name: "Estado de baldosas", score: 3, tone: "#0E1110" },
-          { name: "Continuidad de ruta", score: 3, tone: "#1B6E41" },
-          { name: "Flujo peatonal", score: 2, tone: "#74B88E" }
+        rankType: "mid",
+        layers: 3,
+        prefPct: 34,
+        svUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6114,-58.3712",
+        desc: "Corredor con presencia de tránsito vehicular y tramos de baldosa con variabilidad.",
+        why: "Preferencia intermedia por el contraste entre tramos despejados y zonas de mayor presión vial.",
+        palette: ["#2563EB", "#EA580C", "#FACC15", "#DC2626"],
+        scores: [
+          { label: "Estado baldosa", val: 3, color: "#1D4ED8" },
+          { label: "Continuidad", val: 3, color: "#DC2626" },
+          { label: "Composición", val: 2, color: "#6D28D9" },
+          { label: "Preferencia", val: 2, color: "#8B5CF6" }
         ]
       },
       {
         id: "huergo",
-        name: "Av. Ing. Huergo",
+        name: "Av. Huergo",
         country: "Argentina",
         city: "Buenos Aires",
-        statusTag: "less",
-        layersCount: 2,
-        preferencePct: 21,
-        summary: "Baldosa con menos capas y menor completitud: corredor con mayor presión vial y tramos menos continuos para el peatón.",
-        reason: "Menos preferida por presentar menos capas favorables y mayor contraste entre calzada y borde peatonal.",
-        streetViewUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6132,-58.3702",
-        features: [
-          { name: "Estado de baldosas", score: 2, tone: "#0E1110" },
-          { name: "Continuidad de ruta", score: 2, tone: "#2E8F58" }
+        rankType: "less",
+        layers: 2,
+        prefPct: 21,
+        svUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6132,-58.3702",
+        desc: "Baldosa menos completa y con menos capas: fuerte influencia vehicular y menor continuidad peatonal.",
+        why: "Menos preferida por tener menos capas favorables y mayor interrupción en el borde peatonal.",
+        palette: ["#EC4899", "#2563EB", "#DC2626", "#F43F5E"],
+        scores: [
+          { label: "Estado baldosa", val: 2, color: "#1D4ED8" },
+          { label: "Continuidad", val: 2, color: "#DC2626" },
+          { label: "Composición", val: 1, color: "#6D28D9" },
+          { label: "Preferencia", val: 1, color: "#8B5CF6" }
+        ]
+      },
+      {
+        id: "alicia-moreau",
+        name: "Av. Alicia Moreau",
+        country: "Argentina",
+        city: "Buenos Aires",
+        rankType: "mid",
+        layers: 4,
+        prefPct: 54,
+        svUrl: "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6119,-58.3654",
+        desc: "Paseo amplio con buena transitabilidad y circulación peatonal despejada.",
+        why: "Bien valorada por su amplitud y tramos ordenados de paseo.",
+        palette: ["#6D28D9", "#EC4899", "#2563EB", "#F9A8D4"],
+        scores: [
+          { label: "Estado baldosa", val: 4, color: "#1D4ED8" },
+          { label: "Continuidad", val: 4, color: "#DC2626" },
+          { label: "Composición", val: 3, color: "#6D28D9" },
+          { label: "Preferencia", val: 4, color: "#8B5CF6" }
         ]
       }
     ];
 
     const state = {
       scene: 1,
-      selectedCountry: "Chile",
-      selectedStreetId: "serrano",
-      cmpChileId: "serrano",
-      cmpArgId: "paseo-colon"
+      country: "Chile",
+      streetId: "serrano",
+      cmpChile: "serrano",
+      cmpArg: "paseo-colon"
     };
 
-    /* ==================== DIBUJO DE BALDOSAS GEOMÉTRICAS (ESTILO MAQUETA) ==================== */
-    function renderSingleTileSvg(svgEl, street, size = 180) {
-      const pad = 14;
-      const box = size - pad * 2;
-      const layers = street.features.slice(0, street.layersCount);
-      const baseTone = street.country === "Chile" ? "#0E4D2C" : "#0E1110";
+    /* ==================== DIBUJO DE BALDOSA ORGÁNICA-GEOMÉTRICA (ESTILO PDF) ==================== */
+    function drawPdfTile(svg, item, size = 180) {
+      const p = item.palette;
+      const r = size * 0.22;
+      const pad = 12;
+      const inner = size - pad * 2;
 
-      let shapes = `
-        <rect x="${pad}" y="${pad}" width="${box}" height="${box}" rx="22"
-              fill="#FFFFFF" stroke="${baseTone}" stroke-width="2" />
+      svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+      svg.innerHTML = `
+        <rect x="${pad}" y="${pad}" width="${inner}" height="${inner}" rx="${r}" fill="#FFFFFF" stroke="rgba(11,13,14,0.12)" stroke-width="1.5" />
+        <rect x="${pad}" y="${pad}" width="${inner * 0.62}" height="${inner * 0.62}" rx="${r * 1.15}" fill="${p[0]}" fill-opacity="0.88" />
+        <circle cx="${size - pad - inner * 0.22}" cy="${pad + inner * 0.22}" r="${inner * 0.22}" fill="${p[1]}" fill-opacity="0.82" />
+        <rect x="${pad + inner * 0.25}" y="${size - pad - inner * 0.56}" width="${inner * 0.65}" height="${inner * 0.44}" rx="${r}" fill="${p[2]}" fill-opacity="0.84" />
+        <circle cx="${pad + inner * 0.22}" cy="${size - pad - inner * 0.22}" r="${inner * 0.19}" fill="${p[3]}" fill-opacity="0.9" />
       `;
-
-      layers.forEach((feat, idx) => {
-        const ratio = feat.score / 5;
-        const inset = pad + 8 + idx * 9;
-        const w = Math.max(36, (box - 16 - idx * 14) * (0.55 + ratio * 0.45));
-        const h = Math.max(36, (box - 16 - idx * 14) * (0.5 + ((idx + 1) / layers.length) * 0.5));
-        const x = idx % 2 === 0 ? inset : size - inset - w;
-        const y = idx < 2 ? inset : size - inset - h;
-        const r = Math.min(w, h) * 0.42;
-
-        shapes += `
-          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${r.toFixed(1)}"
-                fill="${feat.tone}" fill-opacity="${(0.22 + ratio * 0.58).toFixed(2)}"
-                stroke="#FFFFFF" stroke-width="2" />
-        `;
-      });
-
-      // Indicador circular según cantidad de capas
-      for (let c = 0; c < street.layersCount; c++) {
-        const cx = pad + 18 + c * 18;
-        const cy = size - pad - 12;
-        shapes += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${c % 2 === 0 ? "#072917" : "#2E8F58"}" />`;
-      }
-
-      svgEl.setAttribute("viewBox", `0 0 ${size} ${size}`);
-      svgEl.innerHTML = shapes;
     }
 
-    function renderUnifiedVerticalTile() {
-      const svg = document.getElementById("unifiedTileSvg");
+    function drawUnifiedVerticalTile() {
+      const svg = document.getElementById("verticalUnifiedSvg");
       const w = 180;
-      const h = 540;
-      const segH = h / STREETS_DATA.length;
+      const h = 560;
+      const step = (h - 24) / DATA.length;
 
-      let html = `<rect x="12" y="8" width="${w - 24}" height="${h - 16}" rx="28" fill="#FFFFFF" stroke="#0E1110" stroke-width="2" />`;
+      let out = `<rect x="14" y="10" width="${w - 28}" height="${h - 20}" rx="34" fill="#FFFFFF" stroke="#0B0D0E" stroke-width="1.5" />`;
 
-      STREETS_DATA.forEach((st, idx) => {
-        const y0 = 12 + idx * segH;
-        const sh = segH - 6;
-        const isChile = st.country === "Chile";
-        const mainColor = isChile ? (idx === 0 ? "#072917" : idx === 1 ? "#0E4D2C" : idx === 2 ? "#1B6E41" : "#2E8F58") : (idx === 4 ? "#0E1110" : idx === 5 ? "#1B6E41" : idx === 6 ? "#0E4D2C" : "#74B88E");
-        const pillW = 60 + st.layersCount * 15;
+      DATA.forEach((item, idx) => {
+        const y = 12 + idx * step;
+        const bh = step - 4;
+        const c1 = item.palette[0];
+        const c2 = item.palette[1];
+        const pillW = 56 + item.layers * 14;
         const pillX = idx % 2 === 0 ? 22 : w - 22 - pillW;
 
-        html += `
-          <rect x="20" y="${y0.toFixed(1)}" width="${w - 40}" height="${sh.toFixed(1)}" rx="16"
-                fill="${mainColor}" fill-opacity="0.14" stroke="${mainColor}" stroke-width="1.2" />
-          <rect x="${pillX}" y="${(y0 + 8).toFixed(1)}" width="${pillW}" height="${Math.max(22, sh - 16).toFixed(1)}" rx="18"
-                fill="${mainColor}" fill-opacity="0.78" />
-          <text x="${w / 2}" y="${(y0 + sh / 2 + 3).toFixed(1)}" text-anchor="middle"
-                font-family="Montserrat, sans-serif" font-size="8.5" font-weight="800" fill="#0E1110">
-            ${st.short || st.name}
+        out += `
+          <rect x="20" y="${y.toFixed(1)}" width="${w - 40}" height="${bh.toFixed(1)}" rx="18" fill="${c1}" fill-opacity="0.14" />
+          <rect x="${pillX}" y="${(y + 6).toFixed(1)}" width="${pillW}" height="${Math.max(20, bh - 12).toFixed(1)}" rx="18" fill="${c2}" fill-opacity="0.86" />
+          <text x="${w / 2}" y="${(y + bh / 2 + 3).toFixed(1)}" text-anchor="middle"
+                font-family="Montserrat, sans-serif" font-size="8" font-weight="800" fill="#0B0D0E">
+            ${item.name.toUpperCase()}
           </text>
         `;
       });
 
-      svg.innerHTML = html;
+      svg.innerHTML = out;
     }
 
     /* ==================== NAVEGACIÓN ENTRE ESCENAS ==================== */
-    const STEP_NAMES = {
+    const LABELS = {
       1: "01 · Presentación",
       2: "02 · Chile y Argentina",
       3: "03 · Calles",
@@ -959,219 +915,186 @@
       5: "05 · Comparar"
     };
 
-    function retriggerSceneAnimations(sceneEl) {
-      sceneEl.querySelectorAll(".tile-anim").forEach((el) => {
-        el.style.animation = "none";
-        void el.offsetWidth;
-        el.style.animation = "";
-      });
-      sceneEl.querySelectorAll(".info-anim").forEach((el) => {
-        el.style.animation = "none";
-        void el.offsetWidth;
-        el.style.animation = "";
+    function animateScene(el) {
+      el.querySelectorAll(".anim-tile, .anim-info").forEach((node) => {
+        node.style.animation = "none";
+        void node.offsetWidth;
+        node.style.animation = "";
       });
     }
 
-    function goToScene(num) {
-      state.scene = num;
-      document.querySelectorAll(".scene").forEach((sc) => sc.classList.remove("is-active"));
-      const target = document.getElementById(`scene-${num}`);
+    function goScene(n) {
+      state.scene = n;
+      document.querySelectorAll(".scene").forEach((s) => s.classList.remove("is-active"));
+      const target = document.getElementById(`scene-${n}`);
       target.classList.add("is-active");
-      retriggerSceneAnimations(target);
+      animateScene(target);
 
-      document.getElementById("stepLabel").textContent = STEP_NAMES[num] || "";
-      document.getElementById("prevBtn").disabled = num === 1;
-      document.getElementById("nextBtn").disabled = num === 5;
+      document.getElementById("stepText").textContent = LABELS[n] || "";
+      document.getElementById("backBtn").disabled = n === 1;
+      document.getElementById("nextBtn").disabled = n === 5;
 
-      renderSceneContent();
+      renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderCountryMiniGrids() {
-      const chileList = STREETS_DATA.filter((s) => s.country === "Chile");
-      const argList = STREETS_DATA.filter((s) => s.country === "Argentina");
+    function renderAll() {
+      drawUnifiedVerticalTile();
 
-      const cGrid = document.getElementById("chileTilesGrid");
-      cGrid.innerHTML = chileList.map((s) => `
-        <div class="mini-tile-card">
-          <svg id="mini-${s.id}"></svg>
-          <span class="mini-tile-label">${s.name}</span>
+      const chile = DATA.filter((d) => d.country === "Chile");
+      const arg = DATA.filter((d) => d.country === "Argentina");
+
+      document.getElementById("chile4Grid").innerHTML = chile.map((d) => `
+        <div class="tile-frame">
+          <svg id="g2-${d.id}"></svg>
+          <span class="caption-micro">${d.name}</span>
         </div>
       `).join("");
 
-      const aGrid = document.getElementById("argentinaTilesGrid");
-      aGrid.innerHTML = argList.map((s) => `
-        <div class="mini-tile-card">
-          <svg id="mini-${s.id}"></svg>
-          <span class="mini-tile-label">${s.name}</span>
+      document.getElementById("arg4Grid").innerHTML = arg.map((d) => `
+        <div class="tile-frame">
+          <svg id="g2-${d.id}"></svg>
+          <span class="caption-micro">${d.name}</span>
         </div>
       `).join("");
 
-      STREETS_DATA.forEach((s) => {
-        renderSingleTileSvg(document.getElementById(`mini-${s.id}`), s, 140);
-      });
-    }
+      DATA.forEach((d) => drawPdfTile(document.getElementById(`g2-${d.id}`), d, 150));
 
-    function renderStreetsScene() {
-      const list = STREETS_DATA.filter((s) => s.country === state.selectedCountry);
-      document.getElementById("streetsKicker").textContent = `${state.selectedCountry} · ${list[0].city}`;
-      document.getElementById("streetsHeading").textContent = `Calles de ${state.selectedCountry}`;
+      const activeList = DATA.filter((d) => d.country === state.country);
+      document.getElementById("streetsCountrySub").textContent = state.country.toLowerCase();
+      document.getElementById("streetsCountryTitle").textContent = activeList.map((d) => d.name).join(" · ");
+      document.getElementById("toggleCountryBtn").textContent = state.country === "Chile" ? "Cambiar a Argentina" : "Cambiar a Chile";
 
-      const grid = document.getElementById("streetsCardsGrid");
-      grid.innerHTML = list.map((s) => {
-        const badge = s.statusTag === "favorite"
-          ? `<span class="badge-tag badge-fav">Favorita · ${s.layersCount} capas</span>`
-          : s.statusTag === "less"
-          ? `<span class="badge-tag badge-less">Menos capas · ${s.layersCount}</span>`
-          : `<span class="badge-tag">${s.layersCount} capas</span>`;
+      document.getElementById("streetsCards4").innerHTML = activeList.map((d) => {
+        const badge = d.rankType === "favorite"
+          ? `<span class="pill-rank fav">Más completa · ${d.layers} capas</span>`
+          : d.rankType === "less"
+          ? `<span class="pill-rank low">Menos capas · ${d.layers}</span>`
+          : `<span class="pill-rank">${d.layers} capas</span>`;
 
         return `
-          <button type="button" class="street-tile-btn tile-anim" data-pick-street="${s.id}">
+          <button type="button" class="street-card anim-tile" data-pick="${d.id}">
             ${badge}
-            <svg id="pick-${s.id}"></svg>
-            <span class="street-btn-name">${s.name}</span>
-            <span class="street-btn-meta">${s.city} · Preferencia ${s.preferencePct}%</span>
+            <svg id="g3-${d.id}"></svg>
+            <span class="street-card-name">${d.name}</span>
+            <span class="step-meta">${d.city} · ${d.prefPct}%</span>
           </button>
         `;
       }).join("");
 
-      list.forEach((s) => {
-        renderSingleTileSvg(document.getElementById(`pick-${s.id}`), s, 170);
-      });
+      activeList.forEach((d) => drawPdfTile(document.getElementById(`g3-${d.id}`), d, 170));
 
-      grid.querySelectorAll("[data-pick-street]").forEach((btn) => {
+      document.querySelectorAll("[data-pick]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.selectedStreetId = btn.getAttribute("data-pick-street");
-          goToScene(4);
+          state.streetId = btn.getAttribute("data-pick");
+          goScene(4);
         });
       });
-    }
 
-    function renderDetailScene() {
-      const st = STREETS_DATA.find((s) => s.id === state.selectedStreetId) || STREETS_DATA[0];
-      renderSingleTileSvg(document.getElementById("detailTileSvg"), st, 220);
+      const cur = DATA.find((d) => d.id === state.streetId) || DATA[0];
+      drawPdfTile(document.getElementById("detailTileSvg"), cur, 220);
 
-      document.getElementById("detailBadgeWrap").innerHTML = st.statusTag === "favorite"
-        ? `<span class="badge-tag badge-fav">Baldosa Más Completa · Favorita (${st.layersCount} capas)</span>`
-        : st.statusTag === "less"
-        ? `<span class="badge-tag badge-less">Baldosa Menos Completa (${st.layersCount} capas)</span>`
-        : `<span class="badge-tag">${st.layersCount} capas activas</span>`;
+      document.getElementById("detailBadge").innerHTML = cur.rankType === "favorite"
+        ? `<span class="pill-rank fav">Baldosa Más Completa · Favorita</span>`
+        : cur.rankType === "less"
+        ? `<span class="pill-rank low">Baldosa Menos Completa</span>`
+        : `<span class="pill-rank">${cur.layers} capas</span>`;
 
-      document.getElementById("detailStreetTitle").textContent = st.name;
-      document.getElementById("detailStreetCity").textContent = `${st.city}, ${st.country}`;
-      document.getElementById("detailHeadline").textContent = `${st.name} · Preferencia ${st.preferencePct}%`;
-      document.getElementById("detailSummary").textContent = st.summary;
-      document.getElementById("streetViewLink").href = st.streetViewUrl;
+      document.getElementById("detailName").textContent = cur.name;
+      document.getElementById("detailPlace").textContent = `${cur.city}, ${cur.country}`;
+      document.getElementById("detailHeading").textContent = `${cur.name} · ${cur.prefPct}% Preferencia`;
+      document.getElementById("detailDesc").textContent = cur.desc;
+      document.getElementById("detailStreetView").href = cur.svUrl;
 
-      document.getElementById("layersBreakdown").innerHTML = st.features.map((f) => `
-        <div class="layer-row">
-          <div class="layer-head">
-            <span class="layer-name">${f.name}</span>
-            <span class="layer-val">${f.score}/5</span>
+      document.getElementById("pillMetricsList").innerHTML = cur.scores.map((sc) => {
+        const pct = (sc.val / 5) * 100;
+        return `
+          <div class="pill-scale-row">
+            <div class="pill-scale-left">
+              <span class="pill-scale-label">${sc.label}</span>
+              <div class="capsule-bar" style="width:${pct}%; background:${sc.color};"></div>
+            </div>
+            <div class="score-fraction">${sc.val}/5</div>
           </div>
-          <div class="layer-meter">
-            <div class="layer-fill" style="width:${(f.score / 5) * 100}%; background:${f.tone};"></div>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
-      document.getElementById("preferenceReason").innerHTML = `
-        <strong>¿Por qué la gente la prefiere o no?</strong><br />${st.reason}
-      `;
-    }
+      document.getElementById("detailWhy").innerHTML = `<strong>Preferencia peatonal:</strong> ${cur.why}`;
 
-    function renderCompareScene() {
-      const chileList = STREETS_DATA.filter((s) => s.country === "Chile");
-      const argList = STREETS_DATA.filter((s) => s.country === "Argentina");
+      const selC = document.getElementById("cmpChileSelect");
+      const selA = document.getElementById("cmpArgSelect");
+      selC.innerHTML = chile.map((d) => `<option value="${d.id}">${d.name} (${d.city})</option>`).join("");
+      selA.innerHTML = arg.map((d) => `<option value="${d.id}">${d.name} (${d.city})</option>`).join("");
+      selC.value = state.cmpChile;
+      selA.value = state.cmpArg;
 
-      const selC = document.getElementById("selectChileCmp");
-      const selA = document.getElementById("selectArgCmp");
+      const cItem = DATA.find((d) => d.id === state.cmpChile) || chile[0];
+      const aItem = DATA.find((d) => d.id === state.cmpArg) || arg[0];
 
-      selC.innerHTML = chileList.map((s) => `<option value="${s.id}">${s.name} (Valparaíso)</option>`).join("");
-      selA.innerHTML = argList.map((s) => `<option value="${s.id}">${s.name} (Buenos Aires)</option>`).join("");
+      drawPdfTile(document.getElementById("cmpChileTileSvg"), cItem, 200);
+      drawPdfTile(document.getElementById("cmpArgTileSvg"), aItem, 200);
 
-      selC.value = state.cmpChileId;
-      selA.value = state.cmpArgId;
-
-      const cStreet = STREETS_DATA.find((s) => s.id === state.cmpChileId) || chileList[0];
-      const aStreet = STREETS_DATA.find((s) => s.id === state.cmpArgId) || argList[0];
-
-      renderSingleTileSvg(document.getElementById("cmpChileSvg"), cStreet, 200);
-      renderSingleTileSvg(document.getElementById("cmpArgSvg"), aStreet, 200);
-
-      document.getElementById("cmpChileStats").innerHTML = `
-        <div class="stat-line"><span>Capas de baldosa</span><strong>${cStreet.layersCount}</strong></div>
-        <div class="stat-line"><span>Preferencia</span><strong>${cStreet.preferencePct}%</strong></div>
-        <div class="stat-line"><span>Condición</span><strong>${cStreet.statusTag === "favorite" ? "Más completa" : cStreet.statusTag === "less" ? "Menos completa" : "Intermedia"}</strong></div>
+      document.getElementById("cmpChileRows").innerHTML = `
+        <div class="compare-row"><span>Capas de baldosa</span><strong>${cItem.layers}</strong></div>
+        <div class="compare-row"><span>Preferencia</span><strong>${cItem.prefPct}%</strong></div>
+        <div class="compare-row"><span>Nivel</span><strong>${cItem.rankType === "favorite" ? "Más completa" : cItem.rankType === "less" ? "Menos completa" : "Intermedia"}</strong></div>
       `;
 
-      document.getElementById("cmpArgStats").innerHTML = `
-        <div class="stat-line"><span>Capas de baldosa</span><strong>${aStreet.layersCount}</strong></div>
-        <div class="stat-line"><span>Preferencia</span><strong>${aStreet.preferencePct}%</strong></div>
-        <div class="stat-line"><span>Condición</span><strong>${aStreet.statusTag === "favorite" ? "Más completa" : aStreet.statusTag === "less" ? "Menos completa" : "Intermedia"}</strong></div>
+      document.getElementById("cmpArgRows").innerHTML = `
+        <div class="compare-row"><span>Capas de baldosa</span><strong>${aItem.layers}</strong></div>
+        <div class="compare-row"><span>Preferencia</span><strong>${aItem.prefPct}%</strong></div>
+        <div class="compare-row"><span>Nivel</span><strong>${aItem.rankType === "favorite" ? "Más completa" : aItem.rankType === "less" ? "Menos completa" : "Intermedia"}</strong></div>
       `;
 
-      document.getElementById("cmpChileSv").href = cStreet.streetViewUrl;
-      document.getElementById("cmpArgSv").href = aStreet.streetViewUrl;
+      document.getElementById("cmpChileSvLink").href = cItem.svUrl;
+      document.getElementById("cmpArgSvLink").href = aItem.svUrl;
     }
 
-    function renderSceneContent() {
-      renderUnifiedVerticalTile();
-      renderCountryMiniGrids();
-      renderStreetsScene();
-      renderDetailScene();
-      renderCompareScene();
-    }
+    document.getElementById("homeLogo").addEventListener("click", () => goScene(1));
+    document.getElementById("verResultadosBtn").addEventListener("click", () => goScene(2));
+    document.getElementById("compareBtn").addEventListener("click", () => goScene(5));
 
-    /* ==================== EVENTOS ==================== */
-    document.getElementById("brandHome").addEventListener("click", () => goToScene(1));
-    document.getElementById("verResultadosBtn").addEventListener("click", () => goToScene(2));
-
-    document.getElementById("chooseChileBtn").addEventListener("click", () => {
-      state.selectedCountry = "Chile";
-      goToScene(3);
+    document.getElementById("openChileStreets").addEventListener("click", () => {
+      state.country = "Chile";
+      goScene(3);
     });
 
-    document.getElementById("chooseArgentinaBtn").addEventListener("click", () => {
-      state.selectedCountry = "Argentina";
-      goToScene(3);
+    document.getElementById("openArgStreets").addEventListener("click", () => {
+      state.country = "Argentina";
+      goScene(3);
     });
 
-    document.getElementById("switchCountryBtn").addEventListener("click", () => {
-      state.selectedCountry = state.selectedCountry === "Chile" ? "Argentina" : "Chile";
-      renderStreetsScene();
-      retriggerSceneAnimations(document.getElementById("scene-3"));
+    document.getElementById("toggleCountryBtn").addEventListener("click", () => {
+      state.country = state.country === "Chile" ? "Argentina" : "Chile";
+      renderAll();
+      animateScene(document.getElementById("scene-3"));
     });
 
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      if (state.scene > 1) goToScene(state.scene - 1);
+    document.getElementById("backBtn").addEventListener("click", () => {
+      if (state.scene > 1) goScene(state.scene - 1);
     });
 
     document.getElementById("nextBtn").addEventListener("click", () => {
-      if (state.scene < 5) goToScene(state.scene + 1);
+      if (state.scene < 5) goScene(state.scene + 1);
     });
 
-    document.getElementById("goCompareBtn").addEventListener("click", () => goToScene(5));
-    document.getElementById("goCompareFrom2").addEventListener("click", () => goToScene(5));
-    document.getElementById("goCompareFrom4").addEventListener("click", () => goToScene(5));
-
-    document.querySelectorAll("[data-back]").forEach((btn) => {
+    document.querySelectorAll("[data-go]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        goToScene(parseInt(btn.getAttribute("data-back"), 10));
+        goScene(parseInt(btn.getAttribute("data-go"), 10));
       });
     });
 
-    document.getElementById("selectChileCmp").addEventListener("change", (e) => {
-      state.cmpChileId = e.target.value;
-      renderCompareScene();
+    document.getElementById("cmpChileSelect").addEventListener("change", (e) => {
+      state.cmpChile = e.target.value;
+      renderAll();
     });
 
-    document.getElementById("selectArgCmp").addEventListener("change", (e) => {
-      state.cmpArgId = e.target.value;
-      renderCompareScene();
+    document.getElementById("cmpArgSelect").addEventListener("change", (e) => {
+      state.cmpArg = e.target.value;
+      renderAll();
     });
 
-    renderSceneContent();
+    renderAll();
   </script>
 </body>
 </html>
