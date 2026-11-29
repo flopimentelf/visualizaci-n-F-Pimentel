@@ -195,7 +195,7 @@
     }
 
     /* ======================================================
-       BALDOSAS VECTORIALES CON ENCAJE ORTOGONAL PERFECTO
+       BALDOSAS VECTORIALES CON MAYOR DENSIDAD Y ENCAJE 3x3
        ====================================================== */
     .tile-unit {
       position: relative;
@@ -242,10 +242,10 @@
     @keyframes flyIndividualShapeDelicate {
       0% {
         opacity: 0;
-        transform: translate(var(--fx, 320px), var(--fy, -200px)) rotate(var(--frot, -24deg)) scale(0.4);
+        transform: translate(var(--fx, 320px), var(--fy, -200px)) rotate(var(--frot, -24deg)) scale(0.42);
       }
       35% {
-        opacity: 0.92;
+        opacity: 0.94;
       }
       100% {
         opacity: 1;
@@ -256,17 +256,17 @@
     .svg-shape-fly {
       transform-box: fill-box;
       transform-origin: center;
-      animation: flyIndividualShapeDelicate 3.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: flyIndividualShapeDelicate 3.4s cubic-bezier(0.22, 1, 0.36, 1) both;
       will-change: transform, opacity;
     }
 
     @keyframes baseTileMaterialize {
-      0%, 42% {
+      0%, 40% {
         opacity: 0;
         transform: scale(0.95);
       }
       100% {
-        opacity: var(--base-op, 0.72);
+        opacity: var(--base-op, 0.85);
         transform: scale(1);
       }
     }
@@ -274,7 +274,7 @@
     .tile-base-rect {
       transform-box: fill-box;
       transform-origin: center;
-      animation: baseTileMaterialize 3.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: baseTileMaterialize 3.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes fadeSlideUpDelicate {
@@ -290,7 +290,7 @@
 
     .reveal-text {
       opacity: 0;
-      animation: fadeSlideUpDelicate 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUpDelicate 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* ======================================================
@@ -304,11 +304,12 @@
       display: none !important;
       padding: 4.5vh 5vw 10.5vh 5vw;
       background: #ffffff;
+      z-index: 10;
     }
 
     .view.active.view-intro {
       display: grid !important;
-      grid-template-columns: minmax(260px, 38vh) minmax(0, 720px);
+      grid-template-columns: minmax(260px, 38vh) minmax(0, 740px);
       justify-content: center;
       align-items: center;
       gap: 4.5vw;
@@ -327,7 +328,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2.8vh;
+      gap: 2.6vh;
     }
 
     .view.active.view-breakdown {
@@ -374,8 +375,8 @@
       width: 37vh;
       padding: 8px;
       border-radius: 26px;
-      background: #fafafa;
-      border: 1px solid #ececef;
+      background: #f6f6f8;
+      border: 1px solid #e6e6eb;
       overflow: visible;
     }
 
@@ -394,7 +395,7 @@
       align-items: flex-start;
       justify-content: center;
       width: 100%;
-      gap: 0.95rem;
+      gap: 0.9rem;
     }
 
     .kicker {
@@ -439,7 +440,7 @@
     }
 
     .about-card p {
-      font-size: clamp(0.8rem, 0.95vw, 0.89rem);
+      font-size: clamp(0.79rem, 0.94vw, 0.88rem);
       line-height: 1.52;
       font-weight: 500;
       color: #222;
@@ -450,15 +451,32 @@
       color: #000;
     }
 
+    .route-preference-strip {
+      width: 100%;
+      background: #f1f4fb;
+      border: 1px solid #d8e1f5;
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      font-size: 0.81rem;
+      line-height: 1.48;
+      color: #14264b;
+      font-weight: 500;
+    }
+
+    .route-preference-strip strong {
+      font-weight: 800;
+      color: #0d2149;
+    }
+
     .legend-inline {
       display: flex;
       flex-wrap: wrap;
       gap: 0.65rem 1.15rem;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: #333;
       background: #f4f4f6;
-      padding: 0.7rem 1rem;
+      padding: 0.68rem 1rem;
       border-radius: 14px;
       width: 100%;
     }
@@ -482,7 +500,7 @@
     }
 
     .nav-hint-note {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--muted);
     }
@@ -540,7 +558,7 @@
     /* --- VISTA 2: CONJUNTO CHILE | CONJUNTO ARGENTINA --- */
     .divider-line {
       width: 2px;
-      height: 72vh;
+      height: 70vh;
       background: #111111;
       justify-self: center;
     }
@@ -550,8 +568,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.8vh;
-      padding: 2vh;
+      gap: 1.4vh;
+      padding: 1.5vh 2vw;
+      max-width: 520px;
+      text-align: center;
     }
 
     .country-grid-4 {
@@ -560,26 +580,36 @@
       gap: 8px;
       padding: 10px;
       border-radius: 28px;
-      background: #fafafa;
-      border: 1px solid #ececef;
-      width: min(33vw, 44vh);
+      background: #f6f6f8;
+      border: 1px solid #e6e6eb;
+      width: min(31vw, 41vh);
       aspect-ratio: 1 / 1;
       overflow: visible;
     }
 
     .country-title {
-      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-size: clamp(1.75rem, 2.9vw, 2.65rem);
       font-weight: 900;
       letter-spacing: -0.02em;
       text-transform: uppercase;
     }
 
     .country-sub {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--muted);
-      margin-top: -0.8vh;
-      text-align: center;
+      margin-top: -0.6vh;
+      line-height: 1.45;
+    }
+
+    .country-pref-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #f1f4fb;
+      color: #17469E;
+      padding: 0.36rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #d8e1f5;
     }
 
     /* --- VISTA 3: SEPARACIÓN POR CALLES DEL PAÍS ESCOGIDO --- */
@@ -613,7 +643,7 @@
 
     .streets-header {
       text-align: center;
-      max-width: 780px;
+      max-width: 820px;
     }
 
     .streets-header .eyebrow {
@@ -626,17 +656,18 @@
     }
 
     .streets-header h2 {
-      font-size: clamp(1.65rem, 2.7vw, 2.5rem);
+      font-size: clamp(1.6rem, 2.6vw, 2.4rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -0.025em;
     }
 
     .streets-header p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: #333;
       margin-top: 0.3rem;
+      line-height: 1.45;
     }
 
     .streets-grid {
@@ -652,7 +683,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.9vh;
+      gap: 0.85vh;
       cursor: pointer;
       width: 100%;
       max-width: 265px;
@@ -979,7 +1010,7 @@
     }
 
     /* ======================================================
-       BARRA INFERIOR DE NAVEGACIÓN (ÚNICA VÍA DE AVANCE)
+       BARRA INFERIOR DE NAVEGACIÓN (ÚNICA VÍA DE AVANCE/RETORNO)
        ====================================================== */
     .wizard-nav {
       position: fixed;
@@ -991,9 +1022,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.96);
-      border-top: 1px solid #eeeeee;
-      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      border-top: 1px solid #e6e6ea;
+      z-index: 85;
     }
 
     .nav-btn {
@@ -1086,7 +1117,7 @@
 <body>
 
   <!-- BOTÓN PEQUEÑO EN LA ESQUINA SUPERIOR DERECHA PARA ABRIR EL ABOUT DE CADA PÁGINA -->
-  <button class="about-corner-btn" id="about-corner-btn" onclick="toggleAboutDrawer()" aria-expanded="false">
+  <button type="button" class="about-corner-btn" id="about-corner-btn" onclick="toggleAboutDrawer()" aria-expanded="false">
     <span>About</span>
   </button>
 
@@ -1096,23 +1127,23 @@
     <div class="about-drawer-top">
       <div class="about-drawer-header">
         <span class="about-drawer-step" id="about-step-tag">PÁGINA 01 DE 06</span>
-        <button class="about-close-btn" onclick="closeAboutDrawer()" aria-label="Cerrar About">✕</button>
+        <button type="button" class="about-close-btn" onclick="closeAboutDrawer()" aria-label="Cerrar About">✕</button>
       </div>
       <h3 class="about-drawer-title" id="about-title">Conjunto Total de Baldosas</h3>
       <div class="about-drawer-body" id="about-body"></div>
       <div class="about-drawer-box" id="about-box"></div>
     </div>
     <div class="about-drawer-footer">
-      TRANSITAVILIDAD · Estudio comparado de materialidad del suelo y desplazamiento peatonal (Valparaíso &amp; Buenos Aires).
+      TRANSITAVILIDAD · Estudio comparado de rutas de 4 calles y preferencia peatonal (Valparaíso &amp; Buenos Aires).
     </div>
   </aside>
 
   <main id="app">
-    <!-- PASO 1: PRESENTACIÓN CENTRADA + ABOUT SOBRE LA INVESTIGACIÓN Y COMPOSICIÓN -->
+    <!-- PASO 1: PRESENTACIÓN CENTRADA + ABOUT SOBRE LA INVESTIGACIÓN Y LA RUTA DE 4 CALLES -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar-wrap">
         <div class="unified-pillar" id="unified-pillar"></div>
-        <span class="pillar-caption reveal-text" style="animation-delay: 2.2s;">Conjunto de 8 baldosas · Valparaíso &amp; Buenos Aires</span>
+        <span class="pillar-caption reveal-text" style="animation-delay: 2.2s;">8 Baldosas · Ruta de 4 calles por país</span>
       </div>
 
       <div class="intro-content">
@@ -1121,26 +1152,30 @@
 
         <div class="about-grid reveal-text" style="animation-delay: 2.55s;">
           <div class="about-card">
-            <span class="about-card-title">Sobre la investigación</span>
+            <span class="about-card-title">Una ruta de 4 calles por país</span>
             <p>
-              Estudio comparativo sobre la <strong>materialidad del suelo y la condición propioceptiva del desplazamiento peatonal</strong> en dos ciudades puerto: <strong>Valparaíso (Chile)</strong> y <strong>Buenos Aires (Argentina)</strong>. Mediante fichas cuantitativas de terreno y conteos de flujo, evaluamos 4 calles equivalentes por ciudad.
+              Las <strong>8 calles estudiadas</strong> corresponden a <strong>4 calles de una misma ruta en Valparaíso (Chile)</strong> y <strong>4 calles de una misma ruta en Buenos Aires (Argentina)</strong>. En terreno evaluamos la materialidad del suelo y el desplazamiento peatonal para descubrir <strong>cuál de las 4 calles prefieren las personas</strong> al caminar.
             </p>
           </div>
           <div class="about-card">
             <span class="about-card-title">¿Cómo se compone cada baldosa?</span>
             <p>
-              Cada calle se traduce en una <strong>baldosa modular de 4 capas ortogonales encajadas</strong>: <strong>1) Continuidad de paso</strong>, <strong>2) Estado del pavimento</strong>, <strong>3) Estabilidad y relieve</strong> y <strong>4) Ritmo de marcha</strong>. Una baldosa densa y entrelazada refleja una ruta fluida; una fragmentada revela cortes o deterioro.
+              Cada calle se traduce en una <strong>baldosa modular densa de 4 capas ortogonales encajadas</strong>: <strong>1) Continuidad de paso</strong>, <strong>2) Estado del pavimento</strong>, <strong>3) Estabilidad y relieve</strong> y <strong>4) Ritmo de marcha</strong>. Mientras más densa y entrelazada es la baldosa, mayor es la preferencia peatonal.
             </p>
           </div>
         </div>
 
-        <div class="legend-inline reveal-text" style="animation-delay: 2.8s;">
+        <div class="route-preference-strip reveal-text" style="animation-delay: 2.75s;">
+          <strong>Preferencia en cada ruta:</strong> En la ruta de Valparaíso (Serrano, Cochrane, Blanco, Errázuriz), las personas prefieren <strong>Serrano</strong> por su pavimento estable y continuo. En la ruta de Buenos Aires (Av. Colón, Azopardo, Av. Huergo, Av. Alicia Moreau de Justo), prefieren <strong>Av. Alicia Moreau de Justo</strong>.
+        </div>
+
+        <div class="legend-inline reveal-text" style="animation-delay: 2.9s;">
           <span class="legend-item"><span class="legend-dot" style="background:#17469E;"></span> <strong>1/5</strong> = Nodo puntual (corte, hoyo o pausa aislada)</span>
-          <span class="legend-item"><span class="legend-pill" style="background:#17469E;"></span> <strong>2/5 – 5/5</strong> = Tramo continuo encajado en la retícula</span>
+          <span class="legend-item"><span class="legend-pill" style="background:#17469E;"></span> <strong>2/5 – 5/5</strong> = Tramo continuo encajado en la retícula 3×3</span>
         </div>
 
         <p class="nav-hint-note reveal-text" style="animation-delay: 3.05s;">
-          Utiliza los botones <strong>← Anterior</strong> y <strong>Siguiente →</strong> en la barra inferior para recorrer el estudio paso a paso, o abre <strong>About</strong> en la esquina superior derecha para leer el detalle de cada vista.
+          Usa únicamente los botones <strong>← Anterior</strong> y <strong>Siguiente →</strong> en la barra inferior para avanzar o volver entre páginas.
         </p>
       </div>
     </section>
@@ -1150,7 +1185,8 @@
       <div class="country-panel">
         <div class="country-grid-4" id="country-grid-chile"></div>
         <h2 class="country-title">CHILE</h2>
-        <p class="country-sub">Valparaíso · Conjunto de 4 baldosas (Serrano, Cochrane, Blanco, Errázuriz)</p>
+        <p class="country-sub">Ruta Valparaíso · 4 calles: Serrano, Cochrane, Blanco y Errázuriz</p>
+        <span class="country-pref-pill">★ Calle preferida de la ruta: Serrano</span>
       </div>
 
       <div class="divider-line"></div>
@@ -1158,20 +1194,21 @@
       <div class="country-panel">
         <div class="country-grid-4" id="country-grid-argentina"></div>
         <h2 class="country-title">ARGENTINA</h2>
-        <p class="country-sub">Buenos Aires · Conjunto de 4 baldosas (Av. Colón, Azopardo, Av. Huergo, Av. Alicia)</p>
+        <p class="country-sub">Ruta Buenos Aires · 4 calles: Av. Colón, Azopardo, Av. Huergo y Av. Alicia</p>
+        <span class="country-pref-pill">★ Calle preferida de la ruta: Av. Alicia Moreau de Justo</span>
       </div>
     </section>
 
     <!-- PASO 3: SEPARACIÓN POR CALLES DEL PAÍS ESCOGIDO -->
     <section class="view view-streets" id="view-3">
       <div class="country-switcher">
-        <button class="country-switch-btn active" id="switch-cl-btn" onclick="selectCountryInPlace('CHILE')">Chile · Valparaíso</button>
-        <button class="country-switch-btn" id="switch-ar-btn" onclick="selectCountryInPlace('ARGENTINA')">Argentina · Buenos Aires</button>
+        <button type="button" class="country-switch-btn active" id="switch-cl-btn" onclick="selectCountryInPlace('CHILE')">Ruta Chile · Valparaíso (4 calles)</button>
+        <button type="button" class="country-switch-btn" id="switch-ar-btn" onclick="selectCountryInPlace('ARGENTINA')">Ruta Argentina · Buenos Aires (4 calles)</button>
       </div>
       <div class="streets-header">
         <div class="eyebrow" id="streets-country-eyebrow">CHILE · VALPARAÍSO</div>
-        <h2>Selecciona la baldosa que deseas analizar en el siguiente paso</h2>
-        <p>Haz clic en una baldosa para marcarla como activa y luego pulsa <strong>Siguiente →</strong> para desglosar sus 4 capas.</p>
+        <h2>Las 4 calles que componen esta ruta y cuál prefieren las personas</h2>
+        <p>Selecciona una baldosa para marcarla y pulsa <strong>Siguiente →</strong> para desglosar sus 4 capas físicas.</p>
       </div>
       <div class="streets-grid" id="streets-grid-container"></div>
     </section>
@@ -1181,7 +1218,7 @@
       <div class="breakdown-visual">
         <span class="tile-caption-top" id="bd-tile-caption">Composición modular de la baldosa</span>
         <div class="exploded-stage is-exploded" id="exploded-stage"></div>
-        <button class="btn-outline" id="toggle-explode-btn" onclick="toggleExplode()">
+        <button type="button" class="btn-outline" id="toggle-explode-btn" onclick="toggleExplode()">
           Encajar capas de esta baldosa
         </button>
       </div>
@@ -1189,7 +1226,7 @@
       <div class="breakdown-info">
         <div class="street-meta-top">
           <span class="street-rank-badge" id="bd-country-badge">VALPARAÍSO, CHILE</span>
-          <span class="street-rank-badge" id="bd-rank-badge">★ Baldosa favorita</span>
+          <span class="street-rank-badge" id="bd-rank-badge">★ Calle preferida de la ruta</span>
         </div>
         <h2 class="breakdown-title" id="bd-street-name">Serrano</h2>
         <p class="preference-verdict" id="bd-verdict"></p>
@@ -1211,16 +1248,16 @@
     <!-- PASO 5: COMPARADOR ENTRE CHILE Y ARGENTINA -->
     <section class="view view-compare" id="view-5">
       <div class="compare-header">
-        <h2>Comparativa de Baldosas de Transitabilidad: Chile vs. Argentina</h2>
-        <p>Contrasta las características del pavimento y continuidad peatonal entre Valparaíso y Buenos Aires</p>
+        <h2>Comparativa entre Rutas: Chile vs. Argentina</h2>
+        <p>Contrasta cualquier calle de la ruta de Valparaíso con cualquier calle de la ruta de Buenos Aires</p>
       </div>
       <div class="compare-arena">
         <div class="compare-card">
           <select class="compare-select" id="select-chile" onchange="renderComparison()">
-            <option value="0">Baldosa Serrano (Valparaíso — Favorita)</option>
+            <option value="0">Baldosa Serrano (Valparaíso — Preferida)</option>
             <option value="1">Baldosa Cochrane (Valparaíso)</option>
             <option value="2">Baldosa Blanco (Valparaíso)</option>
-            <option value="3">Baldosa Errázuriz (Valparaíso — Menos favorita)</option>
+            <option value="3">Baldosa Errázuriz (Valparaíso — Menos preferida)</option>
           </select>
           <div class="compare-tile-box" id="compare-tile-cl"></div>
           <div class="compare-bars" id="compare-bars-cl"></div>
@@ -1231,10 +1268,10 @@
 
         <div class="compare-card">
           <select class="compare-select" id="select-arg" onchange="renderComparison()">
-            <option value="7">Baldosa Av. Alicia Moreau de Justo (Buenos Aires — Favorita)</option>
+            <option value="7">Baldosa Av. Alicia Moreau de Justo (Buenos Aires — Preferida)</option>
             <option value="4">Baldosa Av. Colón (Buenos Aires)</option>
             <option value="6">Baldosa Av. Huergo (Buenos Aires)</option>
-            <option value="5">Baldosa Azopardo (Buenos Aires — Menos favorita)</option>
+            <option value="5">Baldosa Azopardo (Buenos Aires — Menos preferida)</option>
           </select>
           <div class="compare-tile-box" id="compare-tile-ar"></div>
           <div class="compare-bars" id="compare-bars-ar"></div>
@@ -1247,14 +1284,14 @@
     <section class="view view-synthesis" id="view-6">
       <div class="streets-header">
         <div class="eyebrow">Lectura de Resultados</div>
-        <h2>Cómo la transitabilidad define la elección de calle</h2>
-        <p>Síntesis de las observaciones de suelo, continuidad y preferencia peatonal en ambas ciudades</p>
+        <h2>Cómo la transitabilidad define qué calle prefieren las personas</h2>
+        <p>Síntesis de las observaciones de suelo, continuidad y preferencia peatonal en ambas rutas urbanas</p>
       </div>
       <div class="synthesis-grid">
         <div class="stat-card">
           <div class="stat-tile-icon" id="synth-tile-1"></div>
           <div class="stat-number">59%</div>
-          <p class="stat-desc">De los peatones elige calles con <strong>baldosas regulares y paso continuo</strong> para mantener un ritmo constante sin esfuerzo.</p>
+          <p class="stat-desc">De los peatones prefiere dentro de la ruta las calles con <strong>baldosas regulares y paso continuo</strong> para mantener un ritmo constante.</p>
         </div>
         <div class="stat-card">
           <div class="stat-tile-icon" id="synth-tile-2"></div>
@@ -1264,7 +1301,7 @@
         <div class="stat-card">
           <div class="stat-tile-icon" id="synth-tile-3"></div>
           <div class="stat-number">39%</div>
-          <p class="stat-desc">Identifica el <strong>relieve plano y la estabilidad al pisar</strong> como el factor clave de confort al caminar.</p>
+          <p class="stat-desc">Identifica el <strong>relieve plano y la estabilidad al pisar</strong> como el factor clave para elegir una calle sobre otra.</p>
         </div>
       </div>
     </section>
@@ -1272,7 +1309,7 @@
 
   <!-- ÚNICA BARRA DE NAVEGACIÓN ENTRE PÁGINAS (ANTERIOR / SIGUIENTE) -->
   <footer class="wizard-nav">
-    <button class="nav-btn" id="btn-prev" onclick="prevView()" disabled>← Anterior</button>
+    <button type="button" class="nav-btn" id="btn-prev" onclick="prevView()" disabled>← Anterior</button>
     <div class="step-indicator">
       <span id="step-label">01 · Conjunto de 8 Baldosas</span>
       <div class="step-pills" aria-hidden="true">
@@ -1284,64 +1321,64 @@
         <div class="step-pill"></div>
       </div>
     </div>
-    <button class="nav-btn" id="btn-next" onclick="nextView()">Siguiente →</button>
+    <button type="button" class="nav-btn" id="btn-next" onclick="nextView()">Siguiente →</button>
   </footer>
 
   <script>
     const PAGE_ABOUT_CONTENT = {
       1: {
         step: 'PÁGINA 01 DE 06 · PORTADA E INVESTIGACIÓN',
-        title: 'El sistema de 8 baldosas de transitabilidad',
+        title: '8 calles: una ruta de 4 calles en cada país',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> El conjunto completo de las 8 calles estudiadas en Valparaíso (Chile) y Buenos Aires (Argentina). Cada pieza individual viaja hasta encajar en una retícula ortogonal de 3×3 nodos.',
-          '<strong>Cómo leer cada baldosa:</strong> Todas las baldosas comparten la misma matriz geométrica de 4 capas superpuestas (Continuidad, Pavimento, Estabilidad y Ritmo). Cuando una calle ofrece paso continuo y suelo parejo, sus trazos se extienden y se cruzan formando una trama densa; cuando hay deterioro o cortes, se contraen en nodos puntuales.'
+          '<strong>¿Qué estás viendo?</strong> Las 8 baldosas del estudio, organizadas como <strong>4 calles de una misma ruta en Valparaíso (Chile)</strong> y <strong>4 calles de una misma ruta en Buenos Aires (Argentina)</strong>.',
+          '<strong>Objetivo del estudio:</strong> Analizar la transitabilidad física de cada tramo para identificar <strong>cuál de las 4 calles prefieren las personas</strong>. Las baldosas más densas y entrelazadas corresponden a las calles preferidas (Serrano en Chile y Av. Alicia Moreau de Justo en Argentina).'
         ],
-        box: 'Metodología: Levantamiento mediante fichas cuantitativas de terreno, conteos peatonales y observación de fricciones físicas en el pavimento.'
+        box: 'Navegación: Usa "Siguiente →" para comparar ambas rutas por país, y "← Anterior" para regresar cuando quieras.'
       },
       2: {
-        step: 'PÁGINA 02 DE 06 · AGRUPACIÓN POR CIUDAD',
-        title: 'Valparaíso (Chile) frente a Buenos Aires (Argentina)',
+        step: 'PÁGINA 02 DE 06 · RUTA CHILE VS. RUTA ARGENTINA',
+        title: 'Dos rutas urbanas de 4 calles y sus favoritas',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Las 8 baldosas se separan en dos bloques territoriales de 4 calles cada uno para comparar la morfología urbana de ambas ciudades puerto.',
-          '<strong>Lectura comparada:</strong> En Valparaíso (izquierda) predominan contrastes marcados entre ejes comerciales renovados como Serrano y bordes portuarios deteriorados como Errázuriz. En Buenos Aires (derecha) destacan corredores de vereda ancha como Av. Alicia Moreau de Justo frente a vías de carga como Azopardo.'
+          '<strong>¿Qué estás viendo?</strong> A la izquierda, las 4 baldosas de la ruta estudiada en Valparaíso (Serrano, Cochrane, Blanco y Errázuriz); a la derecha, las 4 baldosas de la ruta en Buenos Aires (Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo).',
+          '<strong>Preferencia peatonal:</strong> Dentro de la ruta chilena las personas eligen mayoritariamente <strong>Serrano</strong> por su continuidad y estabilidad; dentro de la ruta argentina eligen <strong>Av. Alicia Moreau de Justo</strong> por su vereda nivelada y sin interrupciones.'
         ],
-        box: 'Usa el botón "Siguiente →" para separar las 4 baldosas de cada país y seleccionar una calle específica.'
+        box: 'Pulsa "← Anterior" para volver a la portada o "Siguiente →" para separar las 4 calles de cada ruta.'
       },
       3: {
-        step: 'PÁGINA 03 DE 06 · SELECCIÓN DE CALLE',
-        title: 'Exploración individual de las 4 baldosas',
+        step: 'PÁGINA 03 DE 06 · LAS 4 CALLES DE LA RUTA',
+        title: 'Comparación interna de las 4 calles de cada ruta',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Las 4 baldosas desplegadas individualmente según la ciudad seleccionada en el selector superior (Chile o Argentina).',
-          '<strong>Interacción:</strong> Haz clic sobre cualquiera de las 4 baldosas para dejarla seleccionada (marcada con borde negro) y luego pulsa <strong>Siguiente →</strong> para abrir su radiografía por capas en la página 4.'
+          '<strong>¿Qué estás viendo?</strong> Las 4 calles de la ruta seleccionada desplegadas lado a lado, ordenadas desde la calle preferida (densa y continua) hasta la menos preferida (fragmentada en nodos).',
+          '<strong>Interacción:</strong> Cambia entre la ruta de Chile y la de Argentina con el selector superior, haz clic en la baldosa que quieras analizar y pulsa <strong>Siguiente →</strong> para abrir su desglose.'
         ],
-        box: 'Consejo de lectura: Compara visualmente la baldosa marcada como "Favorita" frente a la "Fragmentada" antes de pasar al desglose.'
+        box: 'Observa el contraste de densidad entre la calle preferida de la ruta y la más fragmentada.'
       },
       4: {
         step: 'PÁGINA 04 DE 06 · DESGLOSE POR CAPAS',
-        title: 'Anatomía de los 4 indicadores físicos',
+        title: 'Anatomía densa de los 4 indicadores físicos',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> La baldosa seleccionada descompuesta en sus 4 capas independientes: <strong>1) Continuidad de paso</strong> (eje central), <strong>2) Estado del pavimento</strong> (escuadra superior), <strong>3) Estabilidad y relieve</strong> (escuadra inferior) y <strong>4) Ritmo de marcha</strong> (nodos diagonales).',
-          '<strong>Interacción:</strong> Usa el botón <em>"Encajar capas de esta baldosa"</em> para ver cómo las 4 piezas calzan exactamente en la retícula 3×3, o pasa el cursor sobre cada barra para aislar esa capa y leer el registro de campo.'
+          '<strong>¿Qué estás viendo?</strong> La baldosa seleccionada descompuesta en sus 4 capas encajadas: <strong>1) Continuidad de paso</strong> (eje central), <strong>2) Estado del pavimento</strong> (escuadra superior), <strong>3) Estabilidad y relieve</strong> (escuadra inferior) y <strong>4) Ritmo de marcha</strong> (nodos diagonales).',
+          '<strong>Interacción:</strong> Pulsa <em>"Encajar capas de esta baldosa"</em> para unir las 4 piezas sobre la retícula 3×3 o pasa el cursor sobre cada indicador para aislar su capa.'
         ],
-        box: 'Puedes abrir el enlace a Google Street View para verificar en terreno la materialidad real de la vereda analizada.'
+        box: 'Puedes abrir Google Street View para contrastar la baldosa con la vereda real.'
       },
       5: {
         step: 'PÁGINA 05 DE 06 · CONTRASTE BILATERAL',
-        title: 'Comparador directo Chile vs. Argentina',
+        title: 'Comparador directo entre ambas rutas',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Un duelo visual y cuantitativo entre cualquier calle de Valparaíso y cualquier calle de Buenos Aires.',
-          '<strong>Cómo usarlo:</strong> Cambia los menús desplegables superiores para enfrentar, por ejemplo, las dos calles favoritas entre sí (Serrano vs. Av. Alicia Moreau de Justo) o contrastar sus tramos más críticos (Errázuriz vs. Azopardo).'
+          '<strong>¿Qué estás viendo?</strong> Un contraste directo entre una calle de la ruta de Valparaíso y una calle de la ruta de Buenos Aires.',
+          '<strong>Cómo usarlo:</strong> Selecciona distintas combinaciones en los menús desplegables para comparar las calles preferidas de cada país o sus tramos con mayor fricción peatonal.'
         ],
-        box: 'Observa cómo las barras horizontales de cada lado traducen exactamente el largo de los trazos dentro de cada baldosa.'
+        box: 'Las barras horizontales reflejan exactamente el peso y la densidad de cada capa dentro de la baldosa.'
       },
       6: {
         step: 'PÁGINA 06 DE 06 · SÍNTESIS DE HALLAZGOS',
-        title: 'Conclusiones del estudio de transitabilidad',
+        title: 'Por qué las personas prefieren ciertas calles',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Los tres hallazgos cuantitativos principales obtenidos tras cruzar las observaciones de suelo con la preferencia de ruta de los peatones.',
-          '<strong>Hallazgo central:</strong> La continuidad del paso (59%) y la estabilidad del relieve (39%) pesan más que el ancho nominal de la vereda; bastan interrupciones puntuales (28%) para que las personas modifiquen su trayectoria.'
+          '<strong>¿Qué estás viendo?</strong> Los tres indicadores cuantitativos que explican la preferencia peatonal dentro de cada ruta de 4 calles.',
+          '<strong>Hallazgo central:</strong> La continuidad del paso (59%) y la estabilidad del relieve (39%) determinan qué calle eligen las personas al recorrer la ruta.'
         ],
-        box: 'Has llegado al final del recorrido. Puedes retroceder en cualquier momento con el botón "← Anterior".'
+        box: 'Puedes retroceder a cualquier vista anterior usando el botón "← Anterior".'
       }
     };
 
@@ -1349,13 +1386,13 @@
       {
         id: 'serrano',
         name: 'Serrano',
-        tileTitle: 'Baldosa Serrano · Completa y continua',
+        tileTitle: 'Baldosa Serrano · Calle preferida de la ruta',
         country: 'CHILE',
         city: 'Valparaíso',
-        rankLabel: '★ Baldosa favorita en Valparaíso · Tránsito continuo y estable',
+        rankLabel: '★ Calle preferida de la ruta en Valparaíso · Tránsito continuo y estable',
         tier: 'favorite',
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0384,-71.6295',
-        verdict: 'La baldosa más completa de Valparaíso: el tramo Cochrane–Serrano–Plaza Sotomayor presenta baldosas modulares estables (4/5), continuidad casi total (5/5) y un ritmo de marcha constante con muy bajo esfuerzo físico.',
+        verdict: 'Es la calle que las personas prefieren dentro de la ruta de Valparaíso: el tramo Cochrane–Serrano–Plaza Sotomayor presenta baldosas modulares estables (4/5), continuidad casi total (5/5) y un ritmo de marcha constante con muy bajo esfuerzo físico.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -1391,13 +1428,13 @@
       {
         id: 'cochrane',
         name: 'Cochrane',
-        tileTitle: 'Baldosa Cochrane · Lineal con desvíos puntuales',
+        tileTitle: 'Baldosa Cochrane · Segunda opción de la ruta',
         country: 'CHILE',
         city: 'Valparaíso',
-        rankLabel: 'Alta preferencia · Buen pavimento con interrupciones puntuales',
+        rankLabel: '2ª preferencia en la ruta · Buen pavimento con desvíos puntuales',
         tier: 'high',
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0398,-71.6282',
-        verdict: 'Muestra una baldosa larga y regular (estado 4/5 y continuidad 4/5 en el tramo Blanco–Cochrane), pero los peatones realizan desvíos puntuales al esquivar carteles de restaurantes y personas esperando locomoción.',
+        verdict: 'Segunda calle más elegida de la ruta chilena: muestra una baldosa larga y regular (estado 4/5 y continuidad 4/5 en el tramo Blanco–Cochrane), pero los peatones realizan desvíos puntuales al esquivar carteles y personas esperando locomoción.',
         factors: [
           {
             label: 'Estado del pavimento',
@@ -1433,10 +1470,10 @@
       {
         id: 'blanco',
         name: 'Blanco',
-        tileTitle: 'Baldosa Blanco · Mixta por cambios de material',
+        tileTitle: 'Baldosa Blanco · Tercera opción de la ruta',
         country: 'CHILE',
         city: 'Valparaíso',
-        rankLabel: 'Preferencia media · Encuentros mixtos entre baldosa, adoquín y asfalto',
+        rankLabel: '3ª preferencia en la ruta · Encuentros mixtos de material',
         tier: 'medium',
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0405,-71.6269',
         verdict: 'En el eje San Martín–Blanco–Cochrane la vereda es ancha, pero la baldosa se corta por 3 a 4 cambios bruscos de material (baldosa, adoquín, asfalto), rejillas de alcantarillado y falta de pintura visible en pasos cebra.',
@@ -1475,13 +1512,13 @@
       {
         id: 'errazuriz',
         name: 'Errázuriz',
-        tileTitle: 'Baldosa Errázuriz · Fragmentada por deterioro',
+        tileTitle: 'Baldosa Errázuriz · Menos preferida de la ruta',
         country: 'CHILE',
         city: 'Valparaíso',
-        rankLabel: 'Menos favorita · Suelo roto, tapas en desnivel y paso de bicicletas',
+        rankLabel: 'Menos preferida de la ruta · Suelo roto y tapas en desnivel',
         tier: 'low',
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0378,-71.6274',
-        verdict: 'La baldosa más incompleta de Valparaíso: en el tramo Muelle–Mercado Puerto por Errázuriz se registran baldosas rotas, tapas de alcantarillado obstruidas con relieves, paso de bicicletas por la vereda y alta dificultad global de tránsito.',
+        verdict: 'Es la calle menos elegida de la ruta de Valparaíso: en el tramo Muelle–Mercado Puerto por Errázuriz se registran baldosas rotas, tapas de alcantarillado obstruidas con relieves, paso de bicicletas por la vereda y alta dificultad de tránsito.',
         factors: [
           {
             label: 'Ritmo de marcha',
@@ -1517,13 +1554,13 @@
       {
         id: 'av-colon',
         name: 'Av. Colón',
-        tileTitle: 'Baldosa Av. Colón · Vereda ancha y continua',
+        tileTitle: 'Baldosa Av. Colón · Segunda opción de la ruta',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: 'Alta transitabilidad · 9 menciones positivas de desplazamiento',
+        rankLabel: '2ª preferencia en la ruta · 9 menciones positivas de desplazamiento',
         tier: 'high',
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6118,-58.3694',
-        verdict: 'En el conteo de fichas de Buenos Aires, Av. Colón destaca por su sólida transitabilidad física (9 fichas positivas): veredas amplias de baldosa regular que permiten un paso fluido y constante.',
+        verdict: 'Segunda calle más elegida de la ruta de Buenos Aires (9 fichas positivas en transitabilidad): veredas amplias de baldosa regular que permiten un paso fluido y constante.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -1559,13 +1596,13 @@
       {
         id: 'azopardo',
         name: 'Azopardo',
-        tileTitle: 'Baldosa Azopardo · Interrumpida y fragmentada',
+        tileTitle: 'Baldosa Azopardo · Menos preferida de la ruta',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: 'Menos favorita · Baja transitabilidad percibida (nodos dispersos)',
+        rankLabel: 'Menos preferida de la ruta · Interrumpida y fragmentada',
         tier: 'low',
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6145,-58.3679',
-        verdict: 'La baldosa más fragmentada de Buenos Aires: presenta interrupciones frecuentes por accesos de carga, desniveles en el pavimento y tramos con vereda estrecha o deteriorada que frenan el paso.',
+        verdict: 'Es la calle menos elegida de la ruta de Buenos Aires: presenta interrupciones frecuentes por accesos de carga, desniveles en el pavimento y tramos con vereda estrecha o deteriorada que frenan el paso.',
         factors: [
           {
             label: 'Estado del pavimento',
@@ -1601,10 +1638,10 @@
       {
         id: 'av-huergo',
         name: 'Av. Huergo',
-        tileTitle: 'Baldosa Av. Huergo · Tramo lineal con fricción',
+        tileTitle: 'Baldosa Av. Huergo · Tercera opción de la ruta',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: 'Preferencia intermedia · Vereda amplia pero con 7 fichas negativas',
+        rankLabel: '3ª preferencia en la ruta · Vereda amplia pero con 7 fichas negativas',
         tier: 'medium',
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6132,-58.3662',
         verdict: 'Tiene un corredor lineal largo (7 fichas positivas en transitabilidad), pero acumula 7 fichas negativas porque los cruces anchos y los desniveles hacia el bajo obligan a detener el ritmo de marcha.',
@@ -1643,13 +1680,13 @@
       {
         id: 'av-alicia',
         name: 'Av. Alicia Moreau de Justo',
-        tileTitle: 'Baldosa Av. Alicia · Completa y nivelada',
+        tileTitle: 'Baldosa Av. Alicia · Calle preferida de la ruta',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: '★ Baldosa favorita en Buenos Aires · Máxima continuidad y confort',
+        rankLabel: '★ Calle preferida de la ruta en Buenos Aires · Máxima continuidad',
         tier: 'favorite',
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6112,-58.3638',
-        verdict: 'La baldosa más completa de Buenos Aires: ofrece una superficie continua, nivelada y libre de obstáculos a lo largo del dique, permitiendo caminar en grupo con un ritmo fluido y sin esfuerzo.',
+        verdict: 'Es la calle que las personas prefieren dentro de la ruta de Buenos Aires: ofrece una superficie continua, nivelada y libre de obstáculos a lo largo del dique, permitiendo caminar con un ritmo fluido y sin esfuerzo.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -1690,12 +1727,12 @@
     let clipCounter = 0;
 
     const STEP_NAMES = {
-      1: '01 · Conjunto de 8 Baldosas',
-      2: '02 · Baldosas por País',
-      3: '03 · Elige una Baldosa',
+      1: '01 · Ruta de 8 Baldosas',
+      2: '02 · Ruta Chile vs Argentina',
+      3: '03 · 4 Calles de la Ruta',
       4: '04 · Desglose de Transitabilidad',
-      5: '05 · Comparar Baldosas',
-      6: '06 · Síntesis de Resultados'
+      5: '05 · Comparar Rutas',
+      6: '06 · Síntesis de Preferencia'
     };
 
     /* ======================================================
@@ -1732,9 +1769,8 @@
     }
 
     /* ======================================================
-       GENERADOR PARAMÉTRICO DE BALDOSAS EN RETÍCULA 3x3
-       Nodos exactos: 48, 100, 152 | Grosor uniforme: 44px (rx=22)
-       Cada capa calza geométricamente con las demás sin desbordes.
+       GENERADOR DE BALDOSAS DENSAS EN RETÍCULA 3x3
+       Nodos exactos: 48, 100, 152 | Grosor denso: 54px (rx=27)
        ====================================================== */
     function getIndividualFlightVector(seedIndex, animate) {
       if (!animate) {
@@ -1768,80 +1804,80 @@
         return `<g class="${v.animClass}" style="--fx:${v.fx}; --fy:${v.fy}; --frot:${v.frot}; animation-delay:${v.delay};">${svgPrimitive}</g>`;
       };
 
-      // Retícula ortogonal compartida:
-      // Centros de fila/columna = 48, 100, 152 | Grosor de pista = 44 (radio = 22)
-      // Bordes exteriores exactos = 26 y 174 (encajan dentro de la base 14..186)
+      // Retícula ortogonal densa:
+      // Centros de fila/columna = 48, 100, 152 | Grosor denso = 54px (radio = 27)
+      // Bordes exteriores exactos = 21 y 179 (encajan dentro de la base 12..188)
       const renderLayerShape = (idx, score, color) => {
-        // Capa 0: Ejes centrales (cruz o columna/fila alineada a nodos 48, 100, 152)
+        // Capa 0: Ejes centrales densos (cruz o columna/fila alineada a nodos 48, 100, 152)
         if (idx === 0) {
           if (score === 5) {
             return (
-              wrapShape(`<rect x="78" y="26" width="44" height="148" rx="22" fill="${color}" />`) +
-              wrapShape(`<rect x="26" y="78" width="148" height="44" rx="22" fill="${color}" />`)
+              wrapShape(`<rect x="73" y="21" width="54" height="158" rx="27" fill="${color}" />`) +
+              wrapShape(`<rect x="21" y="73" width="158" height="54" rx="27" fill="${color}" />`)
             );
           }
           if (score === 4) {
-            return wrapShape(`<rect x="78" y="26" width="44" height="148" rx="22" fill="${color}" />`);
+            return wrapShape(`<rect x="73" y="21" width="54" height="158" rx="27" fill="${color}" />`);
           }
           if (score === 3) {
-            return wrapShape(`<rect x="78" y="26" width="44" height="96" rx="22" fill="${color}" />`);
+            return wrapShape(`<rect x="73" y="21" width="54" height="106" rx="27" fill="${color}" />`);
           }
           if (score === 2) {
-            return wrapShape(`<rect x="26" y="130" width="96" height="44" rx="22" fill="${color}" />`);
+            return wrapShape(`<rect x="21" y="125" width="106" height="54" rx="27" fill="${color}" />`);
           }
-          return wrapShape(`<circle cx="48" cy="48" r="22" fill="${color}" />`);
+          return wrapShape(`<circle cx="48" cy="48" r="27" fill="${color}" />`);
         }
 
-        // Capa 1: Escuadra superior derecha (alineada a fila y=48 y columna x=152)
+        // Capa 1: Escuadra superior derecha densa
         if (idx === 1) {
           if (score >= 4) {
             return (
-              wrapShape(`<rect x="26" y="26" width="148" height="44" rx="22" fill="${color}" />`) +
-              wrapShape(`<rect x="130" y="26" width="44" height="96" rx="22" fill="${color}" />`)
+              wrapShape(`<rect x="21" y="21" width="158" height="54" rx="27" fill="${color}" />`) +
+              wrapShape(`<rect x="125" y="21" width="54" height="106" rx="27" fill="${color}" />`)
             );
           }
           if (score === 3) {
-            return wrapShape(`<rect x="26" y="26" width="148" height="44" rx="22" fill="${color}" />`);
+            return wrapShape(`<rect x="21" y="21" width="158" height="54" rx="27" fill="${color}" />`);
           }
           if (score === 2) {
-            return wrapShape(`<rect x="26" y="26" width="96" height="44" rx="22" fill="${color}" />`);
+            return wrapShape(`<rect x="21" y="21" width="106" height="54" rx="27" fill="${color}" />`);
           }
-          return wrapShape(`<circle cx="152" cy="48" r="22" fill="${color}" />`);
+          return wrapShape(`<circle cx="152" cy="48" r="27" fill="${color}" />`);
         }
 
-        // Capa 2: Escuadra inferior izquierda (alineada a fila y=152 y columna x=48)
+        // Capa 2: Escuadra inferior izquierda densa
         if (idx === 2) {
           if (score >= 4) {
             return (
-              wrapShape(`<rect x="26" y="130" width="148" height="44" rx="22" fill="${color}" />`) +
-              wrapShape(`<rect x="26" y="78" width="44" height="96" rx="22" fill="${color}" />`)
+              wrapShape(`<rect x="21" y="125" width="158" height="54" rx="27" fill="${color}" />`) +
+              wrapShape(`<rect x="21" y="73" width="54" height="106" rx="27" fill="${color}" />`)
             );
           }
           if (score === 3) {
-            return wrapShape(`<rect x="26" y="130" width="148" height="44" rx="22" fill="${color}" />`);
+            return wrapShape(`<rect x="21" y="125" width="158" height="54" rx="27" fill="${color}" />`);
           }
           if (score === 2) {
-            return wrapShape(`<rect x="78" y="130" width="96" height="44" rx="22" fill="${color}" />`);
+            return wrapShape(`<rect x="73" y="125" width="106" height="54" rx="27" fill="${color}" />`);
           }
-          return wrapShape(`<circle cx="48" cy="152" r="22" fill="${color}" />`);
+          return wrapShape(`<circle cx="48" cy="152" r="27" fill="${color}" />`);
         }
 
-        // Capa 3: Nodos de ritmo en diagonal (100,100) y (152,152)
+        // Capa 3: Nodos densos de ritmo en diagonal (100,100) y (152,152)
         if (score >= 3) {
           return (
-            wrapShape(`<circle cx="100" cy="100" r="22" fill="${color}" />`) +
-            wrapShape(`<circle cx="152" cy="152" r="22" fill="${color}" />`)
+            wrapShape(`<circle cx="100" cy="100" r="27" fill="${color}" />`) +
+            wrapShape(`<circle cx="152" cy="152" r="27" fill="${color}" />`)
           );
         }
         if (score === 2) {
-          return wrapShape(`<rect x="78" y="78" width="96" height="44" rx="22" fill="${color}" />`);
+          return wrapShape(`<rect x="73" y="73" width="106" height="54" rx="27" fill="${color}" />`);
         }
-        return wrapShape(`<circle cx="152" cy="152" r="22" fill="${color}" />`);
+        return wrapShape(`<circle cx="152" cy="152" r="27" fill="${color}" />`);
       };
 
       const layersMarkup = f.map((factor, idx) => {
         const blend = idx % 2 === 1 ? 'style="mix-blend-mode: multiply;"' : '';
-        const opacity = factor.score === 1 ? '0.96' : '0.86';
+        const opacity = factor.score === 1 ? '0.98' : '0.90';
         return `
           <g class="layer-group layer-${idx}" ${blend} opacity="${opacity}">
             ${renderLayerShape(idx, factor.score, factor.color)}
@@ -1849,7 +1885,16 @@
         `;
       }).join('');
 
-      const baseOpacity = street.tier === 'low' ? '0.96' : '0.72';
+      // Trama interna sutil de 9 nodos para dar mayor densidad táctil de baldosa
+      const modularCoreDots = `
+        <g opacity="0.22" fill="#9ea3b0">
+          <circle cx="48" cy="48" r="5" /><circle cx="100" cy="48" r="5" /><circle cx="152" cy="48" r="5" />
+          <circle cx="48" cy="100" r="5" /><circle cx="100" cy="100" r="5" /><circle cx="152" cy="100" r="5" />
+          <circle cx="48" cy="152" r="5" /><circle cx="100" cy="152" r="5" /><circle cx="152" cy="152" r="5" />
+        </g>
+      `;
+
+      const baseOpacity = street.tier === 'low' ? '0.98' : '0.84';
       const baseClass = animatePieces ? 'tile-base-rect' : '';
       const clipAttr = animatePieces ? '' : `clip-path="url(#${clipId})"`;
 
@@ -1857,11 +1902,12 @@
         <svg viewBox="0 0 200 200" aria-label="Baldosa de ${street.name}">
           <defs>
             <clipPath id="${clipId}">
-              <rect x="14" y="14" width="172" height="172" rx="34" />
+              <rect x="12" y="12" width="176" height="176" rx="34" />
             </clipPath>
           </defs>
-          <rect class="${baseClass}" x="14" y="14" width="172" height="172" rx="34" fill="#f3f3f6" stroke="#e2e2e7" stroke-width="1.5" opacity="${baseOpacity}" style="--base-op:${baseOpacity};" />
+          <rect class="${baseClass}" x="12" y="12" width="176" height="176" rx="34" fill="#ededf2" stroke="#d8d8e0" stroke-width="1.8" opacity="${baseOpacity}" style="--base-op:${baseOpacity};" />
           <g ${clipAttr}>
+            ${modularCoreDots}
             ${layersMarkup}
           </g>
         </svg>
@@ -1878,7 +1924,7 @@
       if (animatePieces) {
         setTimeout(() => {
           div.classList.add('is-settled');
-        }, 4200);
+        }, 4100);
       }
 
       if (onClick) {
@@ -1894,7 +1940,6 @@
       const pillar = document.getElementById('unified-pillar');
       pillar.innerHTML = '';
 
-      // En portada las baldosas son contemplativas: no cambian de página al hacer clic
       STREETS_DATA.forEach((_, idx) => {
         pillar.appendChild(createTileNode(idx, null, true));
       });
@@ -1916,7 +1961,6 @@
       document.getElementById('synth-tile-3').innerHTML = buildParametricTileSVG(STREETS_DATA[7], 7, false);
     }
 
-    /* Selección de país y baldosa dentro de la página 3 sin saltar de página */
     function selectCountryInPlace(country) {
       selectedCountry = country;
       document.getElementById('switch-cl-btn').classList.toggle('active', country === 'CHILE');
@@ -1924,8 +1968,8 @@
 
       const eyebrowEl = document.getElementById('streets-country-eyebrow');
       eyebrowEl.textContent = country === 'CHILE'
-        ? 'CHILE · VALPARAÍSO (4 BALDOSAS DE TRANSITABILIDAD)'
-        : 'ARGENTINA · BUENOS AIRES (4 BALDOSAS DE TRANSITABILIDAD)';
+        ? 'RUTA CHILE · VALPARAÍSO (PREFERIDA: SERRANO)'
+        : 'RUTA ARGENTINA · BUENOS AIRES (PREFERIDA: AV. ALICIA MOREAU DE JUSTO)';
 
       const indices = country === 'CHILE' ? [0, 1, 2, 3] : [4, 5, 6, 7];
       if (!indices.includes(selectedStreetIdx)) {
@@ -1952,7 +1996,7 @@
 
         const tag = document.createElement('div');
         tag.className = 'street-tile-tag';
-        tag.textContent = `Baldosa 0${i + 1}`;
+        tag.textContent = `Tramo 0${i + 1} de la ruta`;
 
         const label = document.createElement('div');
         label.className = 'street-label';
@@ -1961,10 +2005,10 @@
         const badge = document.createElement('span');
         badge.className = 'street-rank-badge';
         badge.textContent = street.tier === 'favorite'
-          ? '★ Baldosa favorita (Completa)'
+          ? '★ Preferida de la ruta'
           : street.tier === 'low'
-            ? 'Baldosa fragmentada (Menos favorita)'
-            : 'Baldosa intermedia';
+            ? 'Menos preferida (Fragmentada)'
+            : 'Opción intermedia de la ruta';
 
         card.appendChild(tile);
         card.appendChild(tag);
@@ -1981,7 +2025,7 @@
       selectedCountry = street.country;
 
       document.getElementById('bd-tile-caption').textContent = street.tileTitle;
-      document.getElementById('bd-country-badge').textContent = `${street.city.toUpperCase()}, ${street.country}`;
+      document.getElementById('bd-country-badge').textContent = `RUTA ${street.city.toUpperCase()}, ${street.country}`;
       document.getElementById('bd-rank-badge').textContent = street.rankLabel;
       document.getElementById('bd-street-name').textContent = `Baldosa · ${street.name}`;
       document.getElementById('bd-verdict').textContent = street.verdict;
@@ -2061,7 +2105,7 @@
 
     function clearHighlightLayer() {
       document.querySelectorAll('#exploded-stage .layer-group').forEach((g) => {
-        g.style.opacity = '0.88';
+        g.style.opacity = '0.92';
       });
     }
 
@@ -2121,8 +2165,8 @@
       });
 
       document.getElementById('step-label').textContent = STEP_NAMES[num];
-      document.getElementById('btn-prev').disabled = num === 1;
-      document.getElementById('btn-next').disabled = num === 6;
+      document.getElementById('btn-prev').disabled = num <= 1;
+      document.getElementById('btn-next').disabled = num >= 6;
 
       updateAboutDrawerContent(num);
     }
