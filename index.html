@@ -49,12 +49,12 @@
       border: none;
       box-shadow: none;
       cursor: pointer;
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: visible;
     }
 
     .tile-unit:hover {
-      transform: scale(1.045);
+      transform: scale(1.038);
       z-index: 10;
     }
 
@@ -67,24 +67,15 @@
     }
 
     /* ======================================================
-       COREOGRAFÍA INDIVIDUAL POR FIGURA DESDE TODA LA PANTALLA
+       TRANSICIÓN DELICADA Y CONTINUA (SIN REBOTES NI CORTES)
        ====================================================== */
-    @keyframes flyIndividualShape {
+    @keyframes flyIndividualShapeDelicate {
       0% {
         opacity: 0;
-        transform: translate(var(--fx, 350px), var(--fy, -220px)) rotate(var(--frot, -110deg)) scale(0.24);
+        transform: translate(var(--fx, 320px), var(--fy, -200px)) rotate(var(--frot, -28deg)) scale(0.38);
       }
-      18% {
-        opacity: 0.96;
-        transform: translate(calc(var(--fx, 350px) * 0.78), calc(var(--fy, -220px) * 0.78)) rotate(calc(var(--frot, -110deg) * 0.75)) scale(0.46);
-      }
-      58% {
-        opacity: 1;
-        transform: translate(calc(var(--fx, 350px) * 0.22), calc(var(--fy, -220px) * 0.22)) rotate(calc(var(--frot, -110deg) * 0.2)) scale(0.86);
-      }
-      84% {
-        opacity: 1;
-        transform: translate(0px, 0px) rotate(0deg) scale(1.03);
+      35% {
+        opacity: 0.92;
       }
       100% {
         opacity: 1;
@@ -95,15 +86,15 @@
     .svg-shape-fly {
       transform-box: fill-box;
       transform-origin: center;
-      animation: flyIndividualShape 3.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: flyIndividualShapeDelicate 3.8s cubic-bezier(0.22, 1, 0.36, 1) both;
       will-change: transform, opacity;
     }
 
-    /* La base cuadrada de la baldosa aparece suavemente cuando las figuras se ensamblan */
+    /* La base cuadrada de la baldosa emerge suavemente mientras se posan las piezas */
     @keyframes baseTileMaterialize {
-      0%, 55% {
+      0%, 42% {
         opacity: 0;
-        transform: scale(0.92);
+        transform: scale(0.95);
       }
       100% {
         opacity: var(--base-op, 0.58);
@@ -114,13 +105,13 @@
     .tile-base-rect {
       transform-box: fill-box;
       transform-origin: center;
-      animation: baseTileMaterialize 3.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: baseTileMaterialize 3.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    @keyframes fadeSlideUpSlow {
+    @keyframes fadeSlideUpDelicate {
       0% {
         opacity: 0;
-        transform: translateY(24px);
+        transform: translateY(18px);
       }
       100% {
         opacity: 1;
@@ -130,7 +121,7 @@
 
     .reveal-text {
       opacity: 0;
-      animation: fadeSlideUpSlow 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeSlideUpDelicate 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* ======================================================
@@ -291,7 +282,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      transition: transform 0.25s ease, background 0.25s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
     }
 
     .btn-primary:hover {
@@ -316,7 +307,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      transition: all 0.25s ease;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .btn-outline:hover {
@@ -340,7 +331,7 @@
       gap: 2vh;
       cursor: pointer;
       padding: 2vh;
-      transition: transform 0.35s ease;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .country-panel:hover {
@@ -482,7 +473,7 @@
     }
 
     .layer-group {
-      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
     .exploded-stage.is-exploded .layer-0 { transform: translate(-22px, -22px); }
@@ -544,7 +535,7 @@
       cursor: pointer;
       padding: 0.25rem 0.5rem;
       border-radius: 10px;
-      transition: background 0.2s ease;
+      transition: background 0.25s ease;
     }
 
     .factor-row:hover,
@@ -567,7 +558,7 @@
     .factor-shape {
       height: 22px;
       border-radius: 999px;
-      transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .factor-score {
@@ -760,7 +751,7 @@
       background: #fff;
       color: #111;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.25s ease;
     }
 
     .nav-btn:hover:not(:disabled) {
@@ -795,7 +786,7 @@
       border-radius: 999px;
       background: #e2e2e2;
       cursor: pointer;
-      transition: background 0.25s ease, width 0.25s ease;
+      transition: background 0.3s ease, width 0.3s ease;
     }
 
     .step-pill.active {
@@ -835,21 +826,21 @@
 <body>
 
   <main id="app">
-    <!-- PASO 1: PRESENTACIÓN + CONTEXTO (FIGURAS INDIVIDUALES VIAJANDO DESDE TODA LA PANTALLA) -->
+    <!-- PASO 1: PRESENTACIÓN + CONTEXTO (FIGURAS INDIVIDUALES FLUYENDO CON DELICADEZA) -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar" id="unified-pillar"></div>
       <div class="intro-content">
-        <span class="kicker reveal-text" style="animation-delay: 2.15s;">Conjunto Total · 8 Baldosas de Transitabilidad (Valparaíso &amp; Buenos Aires)</span>
-        <h1 class="hero-title reveal-text" style="animation-delay: 2.35s;">TRANSITAVILIDAD</h1>
-        <p class="hero-about reveal-text" style="animation-delay: 2.55s;">
+        <span class="kicker reveal-text" style="animation-delay: 2.3s;">Conjunto Total · 8 Baldosas de Transitabilidad (Valparaíso &amp; Buenos Aires)</span>
+        <h1 class="hero-title reveal-text" style="animation-delay: 2.55s;">TRANSITAVILIDAD</h1>
+        <p class="hero-about reveal-text" style="animation-delay: 2.8s;">
           De todos los motivos por los que las personas filtran sus rutas, este estudio se enfoca exclusivamente en la <strong>transitabilidad</strong>. Analizamos 4 calles similares en <strong>Valparaíso (Chile)</strong> y 4 en <strong>Buenos Aires (Argentina)</strong> observando la materialidad del suelo y cómo se desplaza la gente. Cada calle se traduce en una <strong>baldosa interactiva</strong> formada por sus 4 características físicas: <strong>estado del pavimento, continuidad de paso, estabilidad/relieve y ritmo de marcha</strong>.
         </p>
-        <div class="legend-inline reveal-text" style="animation-delay: 2.75s;">
+        <div class="legend-inline reveal-text" style="animation-delay: 3.05s;">
           <span class="legend-item"><span class="legend-dot" style="background:#17469E;"></span> 1/5 = Pelotilla (condición puntual / rota)</span>
           <span class="legend-item"><span class="legend-pill" style="background:#17469E;"></span> 2/5 – 5/5 = Línea continua</span>
           <span class="legend-item">Baldosa completa y densa = Calle favorita</span>
         </div>
-        <div class="reveal-text" style="animation-delay: 2.95s; display:flex; gap:0.8rem; flex-wrap:wrap;">
+        <div class="reveal-text" style="animation-delay: 3.3s; display:flex; gap:0.8rem; flex-wrap:wrap;">
           <button class="btn-primary" onclick="goToView(2)">Ver resultados de transitabilidad</button>
           <button class="btn-outline" onclick="goToView(5)">Comparar Chile vs Argentina</button>
         </div>
@@ -1349,9 +1340,8 @@
     };
 
     /**
-     * Genera trayectorias únicas y amplias para cada figura geométrica individual
-     * (en coordenadas del viewBox 200x200, donde 600px ≈ todo el ancho/alto de pantalla),
-     * de modo que cada pelotilla y cápsula venga volando desde un punto distinto.
+     * Genera trayectorias armónicas y delicadas para cada figura individual,
+     * con rotaciones suaves y retardos escalonados para un ensamblaje fluido.
      */
     function getIndividualFlightVector(seedIndex, animate) {
       if (!animate) {
@@ -1359,11 +1349,11 @@
       }
       const angle = (seedIndex * 137.508) % 360;
       const rad = (angle * Math.PI) / 180;
-      const dist = 340 + ((seedIndex * 73) % 360);
+      const dist = 260 + ((seedIndex * 61) % 280);
       const fx = Math.round(Math.cos(rad) * dist);
       const fy = Math.round(Math.sin(rad) * dist);
-      const rot = ((seedIndex % 2 === 0 ? 1 : -1) * (45 + ((seedIndex * 31) % 115)));
-      const delay = ((seedIndex % 16) * 0.055).toFixed(2);
+      const rot = ((seedIndex % 2 === 0 ? 1 : -1) * (16 + ((seedIndex * 11) % 28)));
+      const delay = ((seedIndex % 18) * 0.065).toFixed(2);
       return {
         fx: `${fx}px`,
         fy: `${fy}px`,
@@ -1373,11 +1363,6 @@
       };
     }
 
-    /**
-     * Construye cada baldosa a partir de sus 4 características de transitabilidad.
-     * Cuando animatePieces = true, cada figura individual viaja desde un punto distinto
-     * antes de ensamblarse en su baldosa.
-     */
     function buildParametricTileSVG(street, streetIndex = 0, animatePieces = false) {
       const f = street.factors;
       let shapeCounter = streetIndex * 7 + 1;
