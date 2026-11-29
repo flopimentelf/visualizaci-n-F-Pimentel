@@ -13,7 +13,7 @@
       --ink: #0a0a0a;
       --muted: #555555;
       --card-bg: #f8f8f9;
-      --border-soft: #ebebed;
+      --border-soft: #e6e6ea;
     }
 
     * {
@@ -42,7 +42,160 @@
     }
 
     /* ======================================================
-       BALDOSAS VECTORIALES CENTRADAS Y CONTENIDAS
+       BOTÓN PEQUEÑO "ABOUT" EN ESQUINA + PESTAÑA DESPLEGABLE
+       ====================================================== */
+    .about-corner-btn {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      z-index: 90;
+      padding: 0.42rem 0.92rem;
+      border-radius: 999px;
+      border: 1.5px solid #111111;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0a0a0a;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.25s ease;
+    }
+
+    .about-corner-btn:hover,
+    .about-corner-btn.is-open {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+
+    .about-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.22);
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .about-drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .about-drawer-tab {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(440px, 92vw);
+      background: #ffffff;
+      border-left: 1.5px solid #111111;
+      z-index: 100;
+      padding: 2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.4rem;
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      user-select: text;
+    }
+
+    .about-drawer-tab.is-open {
+      transform: translateX(0);
+    }
+
+    .about-drawer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .about-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ececec;
+      padding-bottom: 0.85rem;
+    }
+
+    .about-drawer-step {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #17469E;
+    }
+
+    .about-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid #111;
+      background: #fff;
+      color: #111;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .about-close-btn:hover {
+      background: #111;
+      color: #fff;
+    }
+
+    .about-drawer-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .about-drawer-body {
+      font-size: 0.87rem;
+      line-height: 1.62;
+      font-weight: 500;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .about-drawer-body strong {
+      font-weight: 700;
+      color: #000;
+    }
+
+    .about-drawer-box {
+      background: #f7f7f9;
+      border: 1px solid #e8e8ec;
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #333;
+    }
+
+    .about-drawer-footer {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-top: 1px solid #ececec;
+      padding-top: 0.85rem;
+    }
+
+    /* ======================================================
+       BALDOSAS VECTORIALES CON ENCAJE ORTOGONAL PERFECTO
        ====================================================== */
     .tile-unit {
       position: relative;
@@ -50,7 +203,6 @@
       background: transparent;
       border: none;
       box-shadow: none;
-      cursor: pointer;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: visible;
       display: flex;
@@ -60,11 +212,15 @@
 
     .tile-unit.is-settled {
       overflow: hidden;
-      border-radius: 19%;
+      border-radius: 17%;
     }
 
-    .tile-unit:hover {
-      transform: scale(1.038);
+    .tile-unit.is-selectable {
+      cursor: pointer;
+    }
+
+    .tile-unit.is-selectable:hover {
+      transform: scale(1.035);
       z-index: 10;
     }
 
@@ -86,7 +242,7 @@
     @keyframes flyIndividualShapeDelicate {
       0% {
         opacity: 0;
-        transform: translate(var(--fx, 320px), var(--fy, -200px)) rotate(var(--frot, -28deg)) scale(0.38);
+        transform: translate(var(--fx, 320px), var(--fy, -200px)) rotate(var(--frot, -24deg)) scale(0.4);
       }
       35% {
         opacity: 0.92;
@@ -100,7 +256,7 @@
     .svg-shape-fly {
       transform-box: fill-box;
       transform-origin: center;
-      animation: flyIndividualShapeDelicate 3.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: flyIndividualShapeDelicate 3.5s cubic-bezier(0.22, 1, 0.36, 1) both;
       will-change: transform, opacity;
     }
 
@@ -110,7 +266,7 @@
         transform: scale(0.95);
       }
       100% {
-        opacity: var(--base-op, 0.65);
+        opacity: var(--base-op, 0.72);
         transform: scale(1);
       }
     }
@@ -118,7 +274,7 @@
     .tile-base-rect {
       transform-box: fill-box;
       transform-origin: center;
-      animation: baseTileMaterialize 3.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: baseTileMaterialize 3.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes fadeSlideUpDelicate {
@@ -134,7 +290,7 @@
 
     .reveal-text {
       opacity: 0;
-      animation: fadeSlideUpDelicate 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUpDelicate 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* ======================================================
@@ -146,13 +302,13 @@
       width: 100%;
       height: 100%;
       display: none !important;
-      padding: 3.5vh 5vw 10.5vh 5vw;
+      padding: 4.5vh 5vw 10.5vh 5vw;
       background: #ffffff;
     }
 
     .view.active.view-intro {
       display: grid !important;
-      grid-template-columns: minmax(260px, 38vh) minmax(0, 740px);
+      grid-template-columns: minmax(260px, 38vh) minmax(0, 720px);
       justify-content: center;
       align-items: center;
       gap: 4.5vw;
@@ -171,7 +327,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3.5vh;
+      gap: 2.8vh;
     }
 
     .view.active.view-breakdown {
@@ -206,7 +362,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
     .unified-pillar {
@@ -219,12 +375,12 @@
       padding: 8px;
       border-radius: 26px;
       background: #fafafa;
-      border: 1px solid #eeeeee;
+      border: 1px solid #ececef;
       overflow: visible;
     }
 
     .pillar-caption {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -242,7 +398,7 @@
     }
 
     .kicker {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -275,7 +431,7 @@
     }
 
     .about-card-title {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -283,7 +439,7 @@
     }
 
     .about-card p {
-      font-size: clamp(0.8rem, 0.96vw, 0.9rem);
+      font-size: clamp(0.8rem, 0.95vw, 0.89rem);
       line-height: 1.52;
       font-weight: 500;
       color: #222;
@@ -325,6 +481,12 @@
       border-radius: 999px;
     }
 
+    .nav-hint-note {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
     .btn-primary {
       margin-top: 0.2rem;
       padding: 0.85rem 1.8rem;
@@ -352,13 +514,13 @@
 
     .btn-outline {
       margin-top: 0.2rem;
-      padding: 0.8rem 1.4rem;
+      padding: 0.78rem 1.35rem;
       background: #ffffff;
       color: #0a0a0a;
       border: 1.5px solid #0a0a0a;
       border-radius: 999px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -378,7 +540,7 @@
     /* --- VISTA 2: CONJUNTO CHILE | CONJUNTO ARGENTINA --- */
     .divider-line {
       width: 2px;
-      height: 74vh;
+      height: 72vh;
       background: #111111;
       justify-self: center;
     }
@@ -388,14 +550,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2vh;
-      cursor: pointer;
+      gap: 1.8vh;
       padding: 2vh;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .country-panel:hover {
-      transform: translateY(-4px);
     }
 
     .country-grid-4 {
@@ -405,8 +561,8 @@
       padding: 10px;
       border-radius: 28px;
       background: #fafafa;
-      border: 1px solid #eeeeee;
-      width: min(33vw, 45vh);
+      border: 1px solid #ececef;
+      width: min(33vw, 44vh);
       aspect-ratio: 1 / 1;
       overflow: visible;
     }
@@ -419,48 +575,76 @@
     }
 
     .country-sub {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--muted);
-      margin-top: -1vh;
+      margin-top: -0.8vh;
       text-align: center;
     }
 
     /* --- VISTA 3: SEPARACIÓN POR CALLES DEL PAÍS ESCOGIDO --- */
+    .country-switcher {
+      display: inline-flex;
+      gap: 0.5rem;
+      background: #f3f3f6;
+      padding: 0.32rem;
+      border-radius: 999px;
+    }
+
+    .country-switch-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.45rem 1.15rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #444;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .country-switch-btn.active {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+
     .streets-header {
       text-align: center;
       max-width: 780px;
     }
 
     .streets-header .eyebrow {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #17469E;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
     }
 
     .streets-header h2 {
-      font-size: clamp(1.75rem, 2.9vw, 2.7rem);
+      font-size: clamp(1.65rem, 2.7vw, 2.5rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -0.025em;
     }
 
     .streets-header p {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: #333;
-      margin-top: 0.35rem;
+      margin-top: 0.3rem;
     }
 
     .streets-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 2.4vw;
+      gap: 2.2vw;
       width: 100%;
-      max-width: 1280px;
+      max-width: 1260px;
       justify-items: center;
     }
 
@@ -468,10 +652,19 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.1vh;
+      gap: 0.9vh;
       cursor: pointer;
       width: 100%;
-      max-width: 275px;
+      max-width: 265px;
+      padding: 0.7rem;
+      border-radius: 22px;
+      border: 2px solid transparent;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .street-item.is-selected {
+      border-color: #0a0a0a;
+      background: #fafafa;
     }
 
     .street-item .tile-unit {
@@ -479,7 +672,7 @@
     }
 
     .street-tile-tag {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -487,18 +680,18 @@
     }
 
     .street-label {
-      font-size: clamp(1.05rem, 1.55vw, 1.45rem);
+      font-size: clamp(1rem, 1.45vw, 1.35rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       text-align: center;
     }
 
     .street-rank-badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 0.26rem 0.75rem;
+      padding: 0.24rem 0.7rem;
       border-radius: 999px;
-      background: #f2f2f2;
+      background: #f0f0f2;
       color: #222;
       text-align: center;
     }
@@ -509,11 +702,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.2rem;
+      gap: 1.1rem;
     }
 
     .tile-caption-top {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -521,7 +714,7 @@
     }
 
     .exploded-stage {
-      width: min(34vw, 43vh);
+      width: min(33vw, 41vh);
       aspect-ratio: 1 / 1;
       position: relative;
       display: flex;
@@ -540,15 +733,15 @@
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
-    .exploded-stage.is-exploded .layer-0 { transform: translate(-18px, -18px); }
-    .exploded-stage.is-exploded .layer-1 { transform: translate(16px, -12px); }
-    .exploded-stage.is-exploded .layer-2 { transform: translate(-14px, 16px); }
-    .exploded-stage.is-exploded .layer-3 { transform: translate(18px, 18px); }
+    .exploded-stage.is-exploded .layer-0 { transform: translate(-15px, -15px); }
+    .exploded-stage.is-exploded .layer-1 { transform: translate(14px, -11px); }
+    .exploded-stage.is-exploded .layer-2 { transform: translate(-12px, 14px); }
+    .exploded-stage.is-exploded .layer-3 { transform: translate(15px, 15px); }
 
     .breakdown-info {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.8rem;
       max-width: 700px;
     }
 
@@ -560,35 +753,35 @@
     }
 
     .breakdown-title {
-      font-size: clamp(1.85rem, 3.2vw, 2.95rem);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1;
     }
 
     .preference-verdict {
-      font-size: 0.88rem;
-      line-height: 1.52;
+      font-size: 0.86rem;
+      line-height: 1.5;
       font-weight: 500;
       color: #1f1f1f;
       background: #f7f7f7;
-      padding: 0.85rem 1.1rem;
+      padding: 0.8rem 1.05rem;
       border-radius: 14px;
     }
 
     .section-sublabel {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #444;
-      margin-top: 0.15rem;
+      margin-top: 0.1rem;
     }
 
     .decomposed-bars {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
     .factor-row {
@@ -597,7 +790,7 @@
       align-items: center;
       gap: 0.9rem;
       cursor: pointer;
-      padding: 0.25rem 0.5rem;
+      padding: 0.24rem 0.5rem;
       border-radius: 10px;
       transition: background 0.25s ease;
     }
@@ -608,7 +801,7 @@
     }
 
     .factor-name {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
       color: #111;
     }
@@ -616,17 +809,17 @@
     .factor-track {
       display: flex;
       align-items: center;
-      height: 24px;
+      height: 22px;
     }
 
     .factor-shape {
-      height: 22px;
+      height: 20px;
       border-radius: 999px;
       transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .factor-score {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 900;
       text-align: right;
     }
@@ -634,19 +827,19 @@
     .transit-soil-box {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
-      margin-top: 0.2rem;
+      gap: 0.6rem;
+      margin-top: 0.15rem;
     }
 
     .soil-pill {
       background: #fafafa;
       border: 1px solid #ececec;
       border-radius: 12px;
-      padding: 0.55rem 0.75rem;
+      padding: 0.52rem 0.72rem;
     }
 
     .soil-pill-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--muted);
@@ -654,10 +847,10 @@
     }
 
     .soil-pill-val {
-      font-size: 0.83rem;
+      font-size: 0.81rem;
       font-weight: 800;
       color: #0a0a0a;
-      margin-top: 0.15rem;
+      margin-top: 0.14rem;
       display: block;
     }
 
@@ -666,7 +859,7 @@
       align-items: center;
       gap: 0.75rem;
       flex-wrap: wrap;
-      margin-top: 0.2rem;
+      margin-top: 0.15rem;
     }
 
     /* --- VISTA 5: COMPARADOR CHILE vs ARGENTINA --- */
@@ -675,14 +868,14 @@
     }
 
     .compare-header h2 {
-      font-size: clamp(1.5rem, 2.5vw, 2.3rem);
+      font-size: clamp(1.45rem, 2.4vw, 2.2rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -0.02em;
     }
 
     .compare-header p {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--muted);
       margin-top: 0.25rem;
@@ -701,14 +894,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
     .compare-select {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 0.5rem 1.1rem;
+      padding: 0.48rem 1.05rem;
       border-radius: 999px;
       border: 1.5px solid #111;
       background: #fff;
@@ -716,7 +909,7 @@
     }
 
     .compare-tile-box {
-      width: min(21vw, 25vh);
+      width: min(20vw, 24vh);
       aspect-ratio: 1 / 1;
     }
 
@@ -725,7 +918,7 @@
       max-width: 390px;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
 
     .mini-bar-row {
@@ -733,17 +926,17 @@
       grid-template-columns: 165px 1fr 38px;
       align-items: center;
       gap: 0.6rem;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
     }
 
     .mini-bar-pill {
-      height: 14px;
+      height: 13px;
       border-radius: 999px;
     }
 
     .vs-badge {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 900;
       color: #111;
     }
@@ -786,7 +979,7 @@
     }
 
     /* ======================================================
-       BARRA INFERIOR DE NAVEGACIÓN (VOLVER / SIGUIENTE)
+       BARRA INFERIOR DE NAVEGACIÓN (ÚNICA VÍA DE AVANCE)
        ====================================================== */
     .wizard-nav {
       position: fixed;
@@ -809,7 +1002,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 0.6rem 1.25rem;
+      padding: 0.62rem 1.35rem;
       border-radius: 999px;
       border: 1.5px solid #111;
       background: #fff;
@@ -842,6 +1035,7 @@
     .step-pills {
       display: flex;
       gap: 6px;
+      pointer-events: none;
     }
 
     .step-pill {
@@ -849,7 +1043,6 @@
       height: 5px;
       border-radius: 999px;
       background: #e2e2e2;
-      cursor: pointer;
       transition: background 0.3s ease, width 0.3s ease;
     }
 
@@ -892,12 +1085,34 @@
 </head>
 <body>
 
+  <!-- BOTÓN PEQUEÑO EN LA ESQUINA SUPERIOR DERECHA PARA ABRIR EL ABOUT DE CADA PÁGINA -->
+  <button class="about-corner-btn" id="about-corner-btn" onclick="toggleAboutDrawer()" aria-expanded="false">
+    <span>About</span>
+  </button>
+
+  <!-- PESTAÑA LATERAL DESPLEGABLE CON EXPLICACIÓN DE LA PÁGINA ACTUAL -->
+  <div class="about-drawer-backdrop" id="about-backdrop" onclick="closeAboutDrawer()"></div>
+  <aside class="about-drawer-tab" id="about-drawer" aria-hidden="true">
+    <div class="about-drawer-top">
+      <div class="about-drawer-header">
+        <span class="about-drawer-step" id="about-step-tag">PÁGINA 01 DE 06</span>
+        <button class="about-close-btn" onclick="closeAboutDrawer()" aria-label="Cerrar About">✕</button>
+      </div>
+      <h3 class="about-drawer-title" id="about-title">Conjunto Total de Baldosas</h3>
+      <div class="about-drawer-body" id="about-body"></div>
+      <div class="about-drawer-box" id="about-box"></div>
+    </div>
+    <div class="about-drawer-footer">
+      TRANSITAVILIDAD · Estudio comparado de materialidad del suelo y desplazamiento peatonal (Valparaíso &amp; Buenos Aires).
+    </div>
+  </aside>
+
   <main id="app">
     <!-- PASO 1: PRESENTACIÓN CENTRADA + ABOUT SOBRE LA INVESTIGACIÓN Y COMPOSICIÓN -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar-wrap">
         <div class="unified-pillar" id="unified-pillar"></div>
-        <span class="pillar-caption reveal-text" style="animation-delay: 2.2s;">Conjunto de 8 baldosas · Haz clic en cualquiera</span>
+        <span class="pillar-caption reveal-text" style="animation-delay: 2.2s;">Conjunto de 8 baldosas · Valparaíso &amp; Buenos Aires</span>
       </div>
 
       <div class="intro-content">
@@ -908,52 +1123,55 @@
           <div class="about-card">
             <span class="about-card-title">Sobre la investigación</span>
             <p>
-              Estudio comparativo sobre la <strong>materialidad del suelo y la condición propioceptiva del desplazamiento peatonal</strong> en dos ciudades puerto: <strong>Valparaíso (Chile)</strong> y <strong>Buenos Aires (Argentina)</strong>. Mediante fichas cuantitativas de terreno y conteos de flujo, evaluamos 4 calles equivalentes por ciudad para entender cómo el pavimento influye en la elección de ruta.
+              Estudio comparativo sobre la <strong>materialidad del suelo y la condición propioceptiva del desplazamiento peatonal</strong> en dos ciudades puerto: <strong>Valparaíso (Chile)</strong> y <strong>Buenos Aires (Argentina)</strong>. Mediante fichas cuantitativas de terreno y conteos de flujo, evaluamos 4 calles equivalentes por ciudad.
             </p>
           </div>
           <div class="about-card">
             <span class="about-card-title">¿Cómo se compone cada baldosa?</span>
             <p>
-              Cada calle se traduce en una <strong>baldosa modular de 4 capas translúcidas</strong> que representan sus indicadores físicos: <strong>1) Continuidad de paso</strong>, <strong>2) Estado del pavimento</strong>, <strong>3) Estabilidad y relieve</strong> y <strong>4) Ritmo de marcha</strong>. Una baldosa densa y completa refleja una ruta fluida y favorita; una fragmentada revela obstáculos o deterioro.
+              Cada calle se traduce en una <strong>baldosa modular de 4 capas ortogonales encajadas</strong>: <strong>1) Continuidad de paso</strong>, <strong>2) Estado del pavimento</strong>, <strong>3) Estabilidad y relieve</strong> y <strong>4) Ritmo de marcha</strong>. Una baldosa densa y entrelazada refleja una ruta fluida; una fragmentada revela cortes o deterioro.
             </p>
           </div>
         </div>
 
         <div class="legend-inline reveal-text" style="animation-delay: 2.8s;">
-          <span class="legend-item"><span class="legend-dot" style="background:#17469E;"></span> <strong>1/5</strong> = Pelotilla aislada (corte, hoyo o pausa puntual)</span>
-          <span class="legend-item"><span class="legend-pill" style="background:#17469E;"></span> <strong>2/5 – 5/5</strong> = Cápsula continua (fluidez y regularidad)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#17469E;"></span> <strong>1/5</strong> = Nodo puntual (corte, hoyo o pausa aislada)</span>
+          <span class="legend-item"><span class="legend-pill" style="background:#17469E;"></span> <strong>2/5 – 5/5</strong> = Tramo continuo encajado en la retícula</span>
         </div>
 
-        <div class="reveal-text" style="animation-delay: 3.05s; display:flex; gap:0.8rem; flex-wrap:wrap;">
-          <button class="btn-primary" onclick="goToView(2)">Explorar baldosas por país</button>
-          <button class="btn-outline" onclick="goToView(5)">Comparar Chile vs Argentina</button>
-        </div>
+        <p class="nav-hint-note reveal-text" style="animation-delay: 3.05s;">
+          Utiliza los botones <strong>← Anterior</strong> y <strong>Siguiente →</strong> en la barra inferior para recorrer el estudio paso a paso, o abre <strong>About</strong> en la esquina superior derecha para leer el detalle de cada vista.
+        </p>
       </div>
     </section>
 
     <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA -->
     <section class="view view-countries" id="view-2">
-      <div class="country-panel" onclick="selectCountry('CHILE')">
+      <div class="country-panel">
         <div class="country-grid-4" id="country-grid-chile"></div>
         <h2 class="country-title">CHILE</h2>
-        <p class="country-sub">Valparaíso · Conjunto de 4 baldosas — Clic para separar por calle</p>
+        <p class="country-sub">Valparaíso · Conjunto de 4 baldosas (Serrano, Cochrane, Blanco, Errázuriz)</p>
       </div>
 
       <div class="divider-line"></div>
 
-      <div class="country-panel" onclick="selectCountry('ARGENTINA')">
+      <div class="country-panel">
         <div class="country-grid-4" id="country-grid-argentina"></div>
         <h2 class="country-title">ARGENTINA</h2>
-        <p class="country-sub">Buenos Aires · Conjunto de 4 baldosas — Clic para separar por calle</p>
+        <p class="country-sub">Buenos Aires · Conjunto de 4 baldosas (Av. Colón, Azopardo, Av. Huergo, Av. Alicia)</p>
       </div>
     </section>
 
     <!-- PASO 3: SEPARACIÓN POR CALLES DEL PAÍS ESCOGIDO -->
     <section class="view view-streets" id="view-3">
+      <div class="country-switcher">
+        <button class="country-switch-btn active" id="switch-cl-btn" onclick="selectCountryInPlace('CHILE')">Chile · Valparaíso</button>
+        <button class="country-switch-btn" id="switch-ar-btn" onclick="selectCountryInPlace('ARGENTINA')">Argentina · Buenos Aires</button>
+      </div>
       <div class="streets-header">
         <div class="eyebrow" id="streets-country-eyebrow">CHILE · VALPARAÍSO</div>
-        <h2>Elige la baldosa que quieres explorar</h2>
-        <p>Cada baldosa muestra el estado físico y la fluidez peatonal de su calle. Selecciona una para desglosar sus 4 características de transitabilidad.</p>
+        <h2>Selecciona la baldosa que deseas analizar en el siguiente paso</h2>
+        <p>Haz clic en una baldosa para marcarla como activa y luego pulsa <strong>Siguiente →</strong> para desglosar sus 4 capas.</p>
       </div>
       <div class="streets-grid" id="streets-grid-container"></div>
     </section>
@@ -964,7 +1182,7 @@
         <span class="tile-caption-top" id="bd-tile-caption">Composición modular de la baldosa</span>
         <div class="exploded-stage is-exploded" id="exploded-stage"></div>
         <button class="btn-outline" id="toggle-explode-btn" onclick="toggleExplode()">
-          Unificar capas de esta baldosa
+          Encajar capas de esta baldosa
         </button>
       </div>
 
@@ -976,7 +1194,7 @@
         <h2 class="breakdown-title" id="bd-street-name">Serrano</h2>
         <p class="preference-verdict" id="bd-verdict"></p>
 
-        <div class="section-sublabel">Desglose por característica de transitabilidad (haz clic o pasa el cursor para aislar su capa)</div>
+        <div class="section-sublabel">Desglose por característica de transitabilidad (pasa el cursor para aislar su capa)</div>
         <div class="decomposed-bars" id="bd-bars"></div>
 
         <div class="section-sublabel">Registro de campo del pavimento y desplazamientos</div>
@@ -986,7 +1204,6 @@
           <a class="btn-primary" id="bd-streetview-link" href="#" target="_blank" rel="noopener noreferrer">
             Observar esta calle en Google Street View ↗
           </a>
-          <button class="btn-outline" onclick="goToView(3)">← Elegir otra baldosa</button>
         </div>
       </div>
     </section>
@@ -1053,24 +1270,81 @@
     </section>
   </main>
 
-  <!-- Barra de navegación secuencial (Volver / Siguiente) -->
+  <!-- ÚNICA BARRA DE NAVEGACIÓN ENTRE PÁGINAS (ANTERIOR / SIGUIENTE) -->
   <footer class="wizard-nav">
-    <button class="nav-btn" id="btn-prev" onclick="prevView()" disabled>← Volver</button>
+    <button class="nav-btn" id="btn-prev" onclick="prevView()" disabled>← Anterior</button>
     <div class="step-indicator">
       <span id="step-label">01 · Conjunto de 8 Baldosas</span>
-      <div class="step-pills">
-        <div class="step-pill active" onclick="goToView(1)"></div>
-        <div class="step-pill" onclick="goToView(2)"></div>
-        <div class="step-pill" onclick="goToView(3)"></div>
-        <div class="step-pill" onclick="goToView(4)"></div>
-        <div class="step-pill" onclick="goToView(5)"></div>
-        <div class="step-pill" onclick="goToView(6)"></div>
+      <div class="step-pills" aria-hidden="true">
+        <div class="step-pill active"></div>
+        <div class="step-pill"></div>
+        <div class="step-pill"></div>
+        <div class="step-pill"></div>
+        <div class="step-pill"></div>
+        <div class="step-pill"></div>
       </div>
     </div>
     <button class="nav-btn" id="btn-next" onclick="nextView()">Siguiente →</button>
   </footer>
 
   <script>
+    const PAGE_ABOUT_CONTENT = {
+      1: {
+        step: 'PÁGINA 01 DE 06 · PORTADA E INVESTIGACIÓN',
+        title: 'El sistema de 8 baldosas de transitabilidad',
+        paragraphs: [
+          '<strong>¿Qué estás viendo?</strong> El conjunto completo de las 8 calles estudiadas en Valparaíso (Chile) y Buenos Aires (Argentina). Cada pieza individual viaja hasta encajar en una retícula ortogonal de 3×3 nodos.',
+          '<strong>Cómo leer cada baldosa:</strong> Todas las baldosas comparten la misma matriz geométrica de 4 capas superpuestas (Continuidad, Pavimento, Estabilidad y Ritmo). Cuando una calle ofrece paso continuo y suelo parejo, sus trazos se extienden y se cruzan formando una trama densa; cuando hay deterioro o cortes, se contraen en nodos puntuales.'
+        ],
+        box: 'Metodología: Levantamiento mediante fichas cuantitativas de terreno, conteos peatonales y observación de fricciones físicas en el pavimento.'
+      },
+      2: {
+        step: 'PÁGINA 02 DE 06 · AGRUPACIÓN POR CIUDAD',
+        title: 'Valparaíso (Chile) frente a Buenos Aires (Argentina)',
+        paragraphs: [
+          '<strong>¿Qué estás viendo?</strong> Las 8 baldosas se separan en dos bloques territoriales de 4 calles cada uno para comparar la morfología urbana de ambas ciudades puerto.',
+          '<strong>Lectura comparada:</strong> En Valparaíso (izquierda) predominan contrastes marcados entre ejes comerciales renovados como Serrano y bordes portuarios deteriorados como Errázuriz. En Buenos Aires (derecha) destacan corredores de vereda ancha como Av. Alicia Moreau de Justo frente a vías de carga como Azopardo.'
+        ],
+        box: 'Usa el botón "Siguiente →" para separar las 4 baldosas de cada país y seleccionar una calle específica.'
+      },
+      3: {
+        step: 'PÁGINA 03 DE 06 · SELECCIÓN DE CALLE',
+        title: 'Exploración individual de las 4 baldosas',
+        paragraphs: [
+          '<strong>¿Qué estás viendo?</strong> Las 4 baldosas desplegadas individualmente según la ciudad seleccionada en el selector superior (Chile o Argentina).',
+          '<strong>Interacción:</strong> Haz clic sobre cualquiera de las 4 baldosas para dejarla seleccionada (marcada con borde negro) y luego pulsa <strong>Siguiente →</strong> para abrir su radiografía por capas en la página 4.'
+        ],
+        box: 'Consejo de lectura: Compara visualmente la baldosa marcada como "Favorita" frente a la "Fragmentada" antes de pasar al desglose.'
+      },
+      4: {
+        step: 'PÁGINA 04 DE 06 · DESGLOSE POR CAPAS',
+        title: 'Anatomía de los 4 indicadores físicos',
+        paragraphs: [
+          '<strong>¿Qué estás viendo?</strong> La baldosa seleccionada descompuesta en sus 4 capas independientes: <strong>1) Continuidad de paso</strong> (eje central), <strong>2) Estado del pavimento</strong> (escuadra superior), <strong>3) Estabilidad y relieve</strong> (escuadra inferior) y <strong>4) Ritmo de marcha</strong> (nodos diagonales).',
+          '<strong>Interacción:</strong> Usa el botón <em>"Encajar capas de esta baldosa"</em> para ver cómo las 4 piezas calzan exactamente en la retícula 3×3, o pasa el cursor sobre cada barra para aislar esa capa y leer el registro de campo.'
+        ],
+        box: 'Puedes abrir el enlace a Google Street View para verificar en terreno la materialidad real de la vereda analizada.'
+      },
+      5: {
+        step: 'PÁGINA 05 DE 06 · CONTRASTE BILATERAL',
+        title: 'Comparador directo Chile vs. Argentina',
+        paragraphs: [
+          '<strong>¿Qué estás viendo?</strong> Un duelo visual y cuantitativo entre cualquier calle de Valparaíso y cualquier calle de Buenos Aires.',
+          '<strong>Cómo usarlo:</strong> Cambia los menús desplegables superiores para enfrentar, por ejemplo, las dos calles favoritas entre sí (Serrano vs. Av. Alicia Moreau de Justo) o contrastar sus tramos más críticos (Errázuriz vs. Azopardo).'
+        ],
+        box: 'Observa cómo las barras horizontales de cada lado traducen exactamente el largo de los trazos dentro de cada baldosa.'
+      },
+      6: {
+        step: 'PÁGINA 06 DE 06 · SÍNTESIS DE HALLAZGOS',
+        title: 'Conclusiones del estudio de transitabilidad',
+        paragraphs: [
+          '<strong>¿Qué estás viendo?</strong> Los tres hallazgos cuantitativos principales obtenidos tras cruzar las observaciones de suelo con la preferencia de ruta de los peatones.',
+          '<strong>Hallazgo central:</strong> La continuidad del paso (59%) y la estabilidad del relieve (39%) pesan más que el ancho nominal de la vereda; bastan interrupciones puntuales (28%) para que las personas modifiquen su trayectoria.'
+        ],
+        box: 'Has llegado al final del recorrido. Puedes retroceder en cualquier momento con el botón "← Anterior".'
+      }
+    };
+
     const STREETS_DATA = [
       {
         id: 'serrano',
@@ -1288,7 +1562,7 @@
         tileTitle: 'Baldosa Azopardo · Interrumpida y fragmentada',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: 'Menos favorita · Baja transitabilidad percibida (pelotillas dispersas)',
+        rankLabel: 'Menos favorita · Baja transitabilidad percibida (nodos dispersos)',
         tier: 'low',
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6145,-58.3679',
         verdict: 'La baldosa más fragmentada de Buenos Aires: presenta interrupciones frecuentes por accesos de carga, desniveles en el pavimento y tramos con vereda estrecha o deteriorada que frenan el paso.',
@@ -1424,6 +1698,44 @@
       6: '06 · Síntesis de Resultados'
     };
 
+    /* ======================================================
+       CONTROL DE LA PESTAÑA ABOUT EN ESQUINA SUPERIOR DERECHA
+       ====================================================== */
+    function updateAboutDrawerContent(viewNum) {
+      const data = PAGE_ABOUT_CONTENT[viewNum] || PAGE_ABOUT_CONTENT[1];
+      document.getElementById('about-step-tag').textContent = data.step;
+      document.getElementById('about-title').textContent = data.title;
+      document.getElementById('about-body').innerHTML = data.paragraphs.map((p) => `<p>${p}</p>`).join('');
+      document.getElementById('about-box').textContent = data.box;
+    }
+
+    function toggleAboutDrawer() {
+      const drawer = document.getElementById('about-drawer');
+      const backdrop = document.getElementById('about-backdrop');
+      const btn = document.getElementById('about-corner-btn');
+      const isOpen = drawer.classList.toggle('is-open');
+      backdrop.classList.toggle('is-open', isOpen);
+      btn.classList.toggle('is-open', isOpen);
+      btn.setAttribute('aria-expanded', String(isOpen));
+      drawer.setAttribute('aria-hidden', String(!isOpen));
+    }
+
+    function closeAboutDrawer() {
+      const drawer = document.getElementById('about-drawer');
+      const backdrop = document.getElementById('about-backdrop');
+      const btn = document.getElementById('about-corner-btn');
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      btn.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    /* ======================================================
+       GENERADOR PARAMÉTRICO DE BALDOSAS EN RETÍCULA 3x3
+       Nodos exactos: 48, 100, 152 | Grosor uniforme: 44px (rx=22)
+       Cada capa calza geométricamente con las demás sin desbordes.
+       ====================================================== */
     function getIndividualFlightVector(seedIndex, animate) {
       if (!animate) {
         return { fx: '0px', fy: '0px', frot: '0deg', delay: '0s', animClass: '' };
@@ -1434,7 +1746,7 @@
       const fx = Math.round(Math.cos(rad) * dist);
       const fy = Math.round(Math.sin(rad) * dist);
       const rot = ((seedIndex % 2 === 0 ? 1 : -1) * (14 + ((seedIndex * 11) % 24)));
-      const delay = ((seedIndex % 16) * 0.06).toFixed(2);
+      const delay = ((seedIndex % 16) * 0.055).toFixed(2);
       return {
         fx: `${fx}px`,
         fy: `${fy}px`,
@@ -1444,10 +1756,6 @@
       };
     }
 
-    /**
-     * Todas las coordenadas están centradas y contenidas dentro del margen seguro [14..186]
-     * del lienzo 200x200 para que ninguna pieza quede fuera del contorno de la baldosa.
-     */
     function buildParametricTileSVG(street, streetIndex = 0, animatePieces = false) {
       const f = street.factors;
       let shapeCounter = streetIndex * 7 + 1;
@@ -1460,67 +1768,80 @@
         return `<g class="${v.animClass}" style="--fx:${v.fx}; --fy:${v.fy}; --frot:${v.frot}; animation-delay:${v.delay};">${svgPrimitive}</g>`;
       };
 
+      // Retícula ortogonal compartida:
+      // Centros de fila/columna = 48, 100, 152 | Grosor de pista = 44 (radio = 22)
+      // Bordes exteriores exactos = 26 y 174 (encajan dentro de la base 14..186)
       const renderLayerShape = (idx, score, color) => {
+        // Capa 0: Ejes centrales (cruz o columna/fila alineada a nodos 48, 100, 152)
         if (idx === 0) {
           if (score === 5) {
             return (
-              wrapShape(`<rect x="68" y="14" width="64" height="172" rx="32" fill="${color}" />`) +
-              wrapShape(`<rect x="14" y="68" width="172" height="64" rx="32" fill="${color}" />`)
+              wrapShape(`<rect x="78" y="26" width="44" height="148" rx="22" fill="${color}" />`) +
+              wrapShape(`<rect x="26" y="78" width="148" height="44" rx="22" fill="${color}" />`)
             );
           }
-          if (score >= 3) {
-            const len = 64 + score * 20;
-            return wrapShape(`<rect x="70" y="${100 - len / 2}" width="60" height="${len}" rx="30" fill="${color}" />`);
+          if (score === 4) {
+            return wrapShape(`<rect x="78" y="26" width="44" height="148" rx="22" fill="${color}" />`);
+          }
+          if (score === 3) {
+            return wrapShape(`<rect x="78" y="26" width="44" height="96" rx="22" fill="${color}" />`);
           }
           if (score === 2) {
-            return wrapShape(`<rect x="16" y="128" width="104" height="54" rx="27" fill="${color}" />`);
+            return wrapShape(`<rect x="26" y="130" width="96" height="44" rx="22" fill="${color}" />`);
           }
-          return wrapShape(`<circle cx="48" cy="48" r="25" fill="${color}" />`);
+          return wrapShape(`<circle cx="48" cy="48" r="22" fill="${color}" />`);
         }
 
+        // Capa 1: Escuadra superior derecha (alineada a fila y=48 y columna x=152)
         if (idx === 1) {
           if (score >= 4) {
             return (
-              wrapShape(`<rect x="14" y="16" width="172" height="58" rx="29" fill="${color}" />`) +
-              wrapShape(`<rect x="128" y="16" width="58" height="122" rx="29" fill="${color}" />`)
+              wrapShape(`<rect x="26" y="26" width="148" height="44" rx="22" fill="${color}" />`) +
+              wrapShape(`<rect x="130" y="26" width="44" height="96" rx="22" fill="${color}" />`)
             );
           }
-          if (score >= 2) {
-            const w = 50 + score * 24;
-            return wrapShape(`<rect x="16" y="16" width="${w}" height="52" rx="26" fill="${color}" />`);
+          if (score === 3) {
+            return wrapShape(`<rect x="26" y="26" width="148" height="44" rx="22" fill="${color}" />`);
           }
-          return `<circle cx="152" cy="48" r="25" fill="${color}" />`;
+          if (score === 2) {
+            return wrapShape(`<rect x="26" y="26" width="96" height="44" rx="22" fill="${color}" />`);
+          }
+          return wrapShape(`<circle cx="152" cy="48" r="22" fill="${color}" />`);
         }
 
+        // Capa 2: Escuadra inferior izquierda (alineada a fila y=152 y columna x=48)
         if (idx === 2) {
           if (score >= 4) {
             return (
-              wrapShape(`<rect x="14" y="126" width="172" height="58" rx="29" fill="${color}" />`) +
-              wrapShape(`<rect x="14" y="66" width="58" height="118" rx="29" fill="${color}" />`)
+              wrapShape(`<rect x="26" y="130" width="148" height="44" rx="22" fill="${color}" />`) +
+              wrapShape(`<rect x="26" y="78" width="44" height="96" rx="22" fill="${color}" />`)
             );
           }
-          if (score >= 2) {
-            const w = 50 + score * 24;
-            return wrapShape(`<rect x="${184 - w}" y="132" width="${w}" height="52" rx="26" fill="${color}" />`);
+          if (score === 3) {
+            return wrapShape(`<rect x="26" y="130" width="148" height="44" rx="22" fill="${color}" />`);
           }
-          return wrapShape(`<circle cx="48" cy="152" r="24" fill="${color}" />`);
+          if (score === 2) {
+            return wrapShape(`<rect x="78" y="130" width="96" height="44" rx="22" fill="${color}" />`);
+          }
+          return wrapShape(`<circle cx="48" cy="152" r="22" fill="${color}" />`);
         }
 
+        // Capa 3: Nodos de ritmo en diagonal (100,100) y (152,152)
         if (score >= 3) {
           return (
-            wrapShape(`<circle cx="100" cy="100" r="32" fill="${color}" />`) +
-            wrapShape(`<circle cx="152" cy="152" r="27" fill="${color}" />`)
+            wrapShape(`<circle cx="100" cy="100" r="22" fill="${color}" />`) +
+            wrapShape(`<circle cx="152" cy="152" r="22" fill="${color}" />`)
           );
         }
         if (score === 2) {
-          return wrapShape(`<rect x="72" y="74" width="110" height="52" rx="26" fill="${color}" />`);
+          return wrapShape(`<rect x="78" y="78" width="96" height="44" rx="22" fill="${color}" />`);
         }
-        return wrapShape(`<circle cx="152" cy="152" r="24" fill="${color}" />`);
+        return wrapShape(`<circle cx="152" cy="152" r="22" fill="${color}" />`);
       };
 
       const layersMarkup = f.map((factor, idx) => {
         const blend = idx % 2 === 1 ? 'style="mix-blend-mode: multiply;"' : '';
-        const opacity = factor.score === 1 ? '0.95' : '0.84';
+        const opacity = factor.score === 1 ? '0.96' : '0.86';
         return `
           <g class="layer-group layer-${idx}" ${blend} opacity="${opacity}">
             ${renderLayerShape(idx, factor.score, factor.color)}
@@ -1528,7 +1849,7 @@
         `;
       }).join('');
 
-      const baseOpacity = street.tier === 'low' ? '0.95' : '0.68';
+      const baseOpacity = street.tier === 'low' ? '0.96' : '0.72';
       const baseClass = animatePieces ? 'tile-base-rect' : '';
       const clipAttr = animatePieces ? '' : `clip-path="url(#${clipId})"`;
 
@@ -1536,10 +1857,10 @@
         <svg viewBox="0 0 200 200" aria-label="Baldosa de ${street.name}">
           <defs>
             <clipPath id="${clipId}">
-              <rect x="4" y="4" width="192" height="192" rx="36" />
+              <rect x="14" y="14" width="172" height="172" rx="34" />
             </clipPath>
           </defs>
-          <rect class="${baseClass}" x="4" y="4" width="192" height="192" rx="36" fill="#f3f3f6" stroke="#e4e4e8" stroke-width="1.5" opacity="${baseOpacity}" style="--base-op:${baseOpacity};" />
+          <rect class="${baseClass}" x="14" y="14" width="172" height="172" rx="34" fill="#f3f3f6" stroke="#e2e2e7" stroke-width="1.5" opacity="${baseOpacity}" style="--base-op:${baseOpacity};" />
           <g ${clipAttr}>
             ${layersMarkup}
           </g>
@@ -1547,23 +1868,25 @@
       `;
     }
 
-    function createTileNode(streetIndex, onClick, animatePieces = false) {
+    function createTileNode(streetIndex, onClick = null, animatePieces = false) {
       const street = STREETS_DATA[streetIndex];
       const div = document.createElement('div');
-      div.className = 'tile-unit' + (animatePieces ? '' : ' is-settled');
-      div.title = `Explorar baldosa de ${street.name} (${street.city})`;
+      div.className = 'tile-unit' + (animatePieces ? '' : ' is-settled') + (onClick ? ' is-selectable' : '');
+      div.title = `${street.name} (${street.city})`;
       div.innerHTML = buildParametricTileSVG(street, streetIndex, animatePieces);
 
       if (animatePieces) {
         setTimeout(() => {
           div.classList.add('is-settled');
-        }, 4300);
+        }, 4200);
       }
 
-      div.addEventListener('click', (e) => {
-        e.stopPropagation();
-        onClick(streetIndex);
-      });
+      if (onClick) {
+        div.addEventListener('click', (e) => {
+          e.stopPropagation();
+          onClick(streetIndex);
+        });
+      }
       return div;
     }
 
@@ -1571,10 +1894,9 @@
       const pillar = document.getElementById('unified-pillar');
       pillar.innerHTML = '';
 
+      // En portada las baldosas son contemplativas: no cambian de página al hacer clic
       STREETS_DATA.forEach((_, idx) => {
-        pillar.appendChild(
-          createTileNode(idx, (i) => openBreakdown(i), true)
-        );
+        pillar.appendChild(createTileNode(idx, null, true));
       });
 
       const gridCl = document.getElementById('country-grid-chile');
@@ -1583,14 +1905,10 @@
       gridAr.innerHTML = '';
 
       [0, 1, 2, 3].forEach((idx) => {
-        gridCl.appendChild(
-          createTileNode(idx, () => selectCountry('CHILE'), true)
-        );
+        gridCl.appendChild(createTileNode(idx, null, true));
       });
       [4, 5, 6, 7].forEach((idx) => {
-        gridAr.appendChild(
-          createTileNode(idx, () => selectCountry('ARGENTINA'), true)
-        );
+        gridAr.appendChild(createTileNode(idx, null, true));
       });
 
       document.getElementById('synth-tile-1').innerHTML = buildParametricTileSVG(STREETS_DATA[0], 0, false);
@@ -1598,28 +1916,39 @@
       document.getElementById('synth-tile-3').innerHTML = buildParametricTileSVG(STREETS_DATA[7], 7, false);
     }
 
-    function selectCountry(country) {
+    /* Selección de país y baldosa dentro de la página 3 sin saltar de página */
+    function selectCountryInPlace(country) {
       selectedCountry = country;
+      document.getElementById('switch-cl-btn').classList.toggle('active', country === 'CHILE');
+      document.getElementById('switch-ar-btn').classList.toggle('active', country === 'ARGENTINA');
+
       const eyebrowEl = document.getElementById('streets-country-eyebrow');
       eyebrowEl.textContent = country === 'CHILE'
         ? 'CHILE · VALPARAÍSO (4 BALDOSAS DE TRANSITABILIDAD)'
         : 'ARGENTINA · BUENOS AIRES (4 BALDOSAS DE TRANSITABILIDAD)';
 
+      const indices = country === 'CHILE' ? [0, 1, 2, 3] : [4, 5, 6, 7];
+      if (!indices.includes(selectedStreetIdx)) {
+        selectedStreetIdx = indices[0];
+      }
+
       const container = document.getElementById('streets-grid-container');
       container.innerHTML = '';
-
-      const indices = country === 'CHILE' ? [0, 1, 2, 3] : [4, 5, 6, 7];
 
       indices.forEach((streetIdx, i) => {
         const street = STREETS_DATA[streetIdx];
         const card = document.createElement('div');
-        card.className = 'street-item';
+        card.className = 'street-item' + (streetIdx === selectedStreetIdx ? ' is-selected' : '');
 
-        const tile = createTileNode(
-          streetIdx,
-          () => openBreakdown(streetIdx),
-          true
-        );
+        const handleSelectTile = () => {
+          selectedStreetIdx = streetIdx;
+          document.querySelectorAll('#streets-grid-container .street-item').forEach((el) => {
+            el.classList.remove('is-selected');
+          });
+          card.classList.add('is-selected');
+        };
+
+        const tile = createTileNode(streetIdx, handleSelectTile, true);
 
         const tag = document.createElement('div');
         tag.className = 'street-tile-tag';
@@ -1641,14 +1970,12 @@
         card.appendChild(tag);
         card.appendChild(label);
         card.appendChild(badge);
-        card.addEventListener('click', () => openBreakdown(streetIdx));
+        card.addEventListener('click', handleSelectTile);
         container.appendChild(card);
       });
-
-      goToView(3);
     }
 
-    function openBreakdown(streetIdx) {
+    function populateBreakdown(streetIdx) {
       selectedStreetIdx = streetIdx;
       const street = STREETS_DATA[streetIdx];
       selectedCountry = street.country;
@@ -1663,7 +1990,7 @@
       const stage = document.getElementById('exploded-stage');
       stage.classList.add('is-exploded');
       stage.innerHTML = buildParametricTileSVG(street, streetIdx, false);
-      document.getElementById('toggle-explode-btn').textContent = 'Unificar capas de esta baldosa';
+      document.getElementById('toggle-explode-btn').textContent = 'Encajar capas de esta baldosa';
 
       const barsContainer = document.getElementById('bd-bars');
       barsContainer.innerHTML = '';
@@ -1692,7 +2019,7 @@
         const shape = document.createElement('div');
         shape.className = 'factor-shape';
         shape.style.backgroundColor = factor.color;
-        shape.style.width = factor.score === 1 ? '22px' : `${factor.score * 20}%`;
+        shape.style.width = factor.score === 1 ? '20px' : `${factor.score * 20}%`;
 
         track.appendChild(shape);
 
@@ -1717,15 +2044,13 @@
         `;
         soilBox.appendChild(pill);
       });
-
-      goToView(4);
     }
 
     function toggleExplode() {
       const stage = document.getElementById('exploded-stage');
       const btn = document.getElementById('toggle-explode-btn');
       const exploded = stage.classList.toggle('is-exploded');
-      btn.textContent = exploded ? 'Unificar capas de esta baldosa' : 'Desglosar capas de esta baldosa';
+      btn.textContent = exploded ? 'Encajar capas de esta baldosa' : 'Desglosar capas de esta baldosa';
     }
 
     function highlightLayer(layerIdx) {
@@ -1752,7 +2077,7 @@
       const street = STREETS_DATA[streetIdx];
       const tileBox = document.getElementById(tileBoxId);
       tileBox.innerHTML = '';
-      tileBox.appendChild(createTileNode(streetIdx, () => openBreakdown(streetIdx), false));
+      tileBox.appendChild(createTileNode(streetIdx, null, false));
 
       document.getElementById(svLinkId).href = street.streetViewUrl;
 
@@ -1764,7 +2089,7 @@
         row.innerHTML = `
           <span>${f.label}</span>
           <div>
-            <div class="mini-bar-pill" style="background:${f.color}; width:${f.score === 1 ? '14px' : (f.score * 20) + '%'};"></div>
+            <div class="mini-bar-pill" style="background:${f.color}; width:${f.score === 1 ? '13px' : (f.score * 20) + '%'};"></div>
           </div>
           <span style="text-align:right; font-weight:900;">${f.score}/5</span>
         `;
@@ -1779,12 +2104,10 @@
 
       if (num === 1 || num === 2) {
         initIntroAndCountries();
-      } else if (num === 3 && document.getElementById('streets-grid-container').children.length === 0) {
-        selectCountry(selectedCountry);
-        return;
-      } else if (num === 4 && document.getElementById('bd-bars').children.length === 0) {
-        openBreakdown(selectedStreetIdx);
-        return;
+      } else if (num === 3) {
+        selectCountryInPlace(selectedCountry);
+      } else if (num === 4) {
+        populateBreakdown(selectedStreetIdx);
       } else if (num === 5) {
         renderComparison();
       }
@@ -1800,6 +2123,8 @@
       document.getElementById('step-label').textContent = STEP_NAMES[num];
       document.getElementById('btn-prev').disabled = num === 1;
       document.getElementById('btn-next').disabled = num === 6;
+
+      updateAboutDrawerContent(num);
     }
 
     function nextView() {
@@ -1810,13 +2135,9 @@
       goToView(currentView - 1);
     }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') nextView();
-      if (e.key === 'ArrowLeft') prevView();
-    });
-
     initIntroAndCountries();
     renderComparison();
+    updateAboutDrawerContent(1);
   </script>
 </body>
 </html>
