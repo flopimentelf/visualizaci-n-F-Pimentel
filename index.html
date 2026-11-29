@@ -46,8 +46,8 @@
        ====================================================== */
     .about-corner-btn {
       position: fixed;
-      top: 18px;
-      right: 24px;
+      top: 16px;
+      right: 22px;
       z-index: 90;
       padding: 0.42rem 0.92rem;
       border-radius: 999px;
@@ -195,7 +195,7 @@
     }
 
     /* ======================================================
-       BALDOSAS VECTORIALES CON MAYOR DENSIDAD Y ENCAJE 3x3
+       BALDOSAS VECTORIALES 3D MAGNÉTICAS CON PARALAJE DE CAPAS
        ====================================================== */
     .tile-unit {
       position: relative;
@@ -203,11 +203,13 @@
       background: transparent;
       border: none;
       box-shadow: none;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
       overflow: visible;
       display: flex;
       align-items: center;
       justify-content: center;
+      will-change: transform;
     }
 
     .tile-unit.is-settled {
@@ -219,9 +221,9 @@
       cursor: pointer;
     }
 
-    .tile-unit.is-selectable:hover {
-      transform: scale(1.035);
-      z-index: 10;
+    .tile-unit.is-tilting {
+      transition: transform 0.08s ease-out;
+      z-index: 15;
     }
 
     .tile-unit svg {
@@ -234,6 +236,20 @@
 
     .tile-unit.is-settled svg {
       overflow: hidden;
+    }
+
+    .tile-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 17%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.32), transparent 64%);
+    }
+
+    .tile-unit.is-tilting .tile-glare {
+      opacity: 1;
     }
 
     /* ======================================================
@@ -294,7 +310,7 @@
     }
 
     /* ======================================================
-       SISTEMA ESTRICTO DE SECCIONES (SOLO .active ES VISIBLE)
+       SISTEMA DE SECCIONES DE ALTO IMPACTO (OCUPA LA PANTALLA)
        ====================================================== */
     .view {
       position: absolute;
@@ -302,86 +318,95 @@
       width: 100%;
       height: 100%;
       display: none !important;
-      padding: 4.5vh 5vw 10.5vh 5vw;
+      padding: 2.8vh 3.2vw 82px 3.2vw;
       background: #ffffff;
       z-index: 10;
     }
 
+    /* VISTA 1: CONJUNTO GRANDE DE 8 BALDOSAS + ABOUT */
     .view.active.view-intro {
       display: grid !important;
-      grid-template-columns: minmax(260px, 38vh) minmax(0, 740px);
+      grid-template-columns: minmax(320px, 42vh) minmax(0, 820px);
       justify-content: center;
       align-items: center;
-      gap: 4.5vw;
+      gap: 4vw;
     }
 
+    /* VISTA 2: DOS BLOQUES GIGANTES CHILE | ARGENTINA */
     .view.active.view-countries {
       display: grid !important;
       grid-template-columns: 1fr 2px 1fr;
       align-items: center;
       justify-items: center;
       width: 100%;
+      padding: 2.5vh 2.5vw 82px 2.5vw;
     }
 
+    /* VISTA 3: 4 CALLES DE LA RUTA OCUPANDO EL ANCHO COMPLETO */
     .view.active.view-streets {
       display: flex !important;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2.6vh;
+      gap: 2.2vh;
+      padding: 2.5vh 2.5vw 82px 2.5vw;
     }
 
+    /* VISTA 4: DESGLOSE INMERSIVO DE CAPAS + SIMULADOR + RAYOS X */
     .view.active.view-breakdown {
       display: grid !important;
-      grid-template-columns: 0.92fr 1.28fr;
+      grid-template-columns: 1.05fr 1.15fr;
       align-items: center;
       justify-content: center;
-      gap: 4vw;
-      max-width: 1380px;
+      gap: 3.5vw;
+      max-width: 1580px;
       margin: 0 auto;
     }
 
+    /* VISTA 5: COMPARADOR BILATERAL + SUPERPOSICIÓN FANTASMA */
     .view.active.view-compare {
       display: flex !important;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2.2vh;
+      gap: 1.8vh;
+      padding: 2.2vh 2.5vw 82px 2.5vw;
     }
 
+    /* VISTA 6: SÍNTESIS DE HALLAZGOS DE GRAN ESCALA */
     .view.active.view-synthesis {
       display: flex !important;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3.8vh;
+      gap: 3.6vh;
     }
 
-    /* --- VISTA 1: CONJUNTO UNIFICADO CENTRADO + ABOUT INVESTIGACIÓN --- */
+    /* --- VISTA 1: CONJUNTO UNIFICADO DE GRAN ESCALA --- */
     .unified-pillar-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.7rem;
+      gap: 0.65rem;
     }
 
     .unified-pillar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(4, 1fr);
-      gap: 6px;
-      height: 74vh;
-      width: 37vh;
-      padding: 8px;
-      border-radius: 26px;
+      gap: 7px;
+      height: 81vh;
+      width: 40.5vh;
+      padding: 10px;
+      border-radius: 30px;
       background: #f6f6f8;
       border: 1px solid #e6e6eb;
       overflow: visible;
     }
 
     .pillar-caption {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -395,11 +420,11 @@
       align-items: flex-start;
       justify-content: center;
       width: 100%;
-      gap: 0.9rem;
+      gap: 0.95rem;
     }
 
     .kicker {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -407,32 +432,32 @@
     }
 
     .hero-title {
-      font-size: clamp(2.1rem, 4.1vw, 4rem);
+      font-size: clamp(2.4rem, 4.6vw, 4.5rem);
       font-weight: 900;
       letter-spacing: -0.035em;
-      line-height: 0.98;
+      line-height: 0.96;
       text-transform: uppercase;
     }
 
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
+      gap: 0.9rem;
       width: 100%;
     }
 
     .about-card {
       background: var(--card-bg);
       border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 0.95rem 1.05rem;
+      border-radius: 18px;
+      padding: 1.05rem 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     .about-card-title {
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -440,8 +465,8 @@
     }
 
     .about-card p {
-      font-size: clamp(0.79rem, 0.94vw, 0.88rem);
-      line-height: 1.52;
+      font-size: clamp(0.82rem, 0.98vw, 0.92rem);
+      line-height: 1.54;
       font-weight: 500;
       color: #222;
     }
@@ -455,10 +480,10 @@
       width: 100%;
       background: #f1f4fb;
       border: 1px solid #d8e1f5;
-      border-radius: 14px;
-      padding: 0.75rem 1rem;
-      font-size: 0.81rem;
-      line-height: 1.48;
+      border-radius: 16px;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.84rem;
+      line-height: 1.5;
       color: #14264b;
       font-weight: 500;
     }
@@ -471,12 +496,12 @@
     .legend-inline {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem 1.15rem;
-      font-size: 0.74rem;
+      gap: 0.65rem 1.25rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: #333;
       background: #f4f4f6;
-      padding: 0.68rem 1rem;
+      padding: 0.75rem 1.05rem;
       border-radius: 14px;
       width: 100%;
     }
@@ -488,32 +513,31 @@
     }
 
     .legend-dot {
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
     }
 
     .legend-pill {
-      width: 24px;
-      height: 10px;
+      width: 26px;
+      height: 11px;
       border-radius: 999px;
     }
 
     .nav-hint-note {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--muted);
     }
 
     .btn-primary {
-      margin-top: 0.2rem;
-      padding: 0.85rem 1.8rem;
+      padding: 0.82rem 1.65rem;
       background: #0a0a0a;
       color: #ffffff;
       border: none;
       border-radius: 999px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -522,7 +546,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+      transition: transform 0.3s ease, background 0.3s ease;
     }
 
     .btn-primary:hover {
@@ -531,14 +555,13 @@
     }
 
     .btn-outline {
-      margin-top: 0.2rem;
-      padding: 0.78rem 1.35rem;
+      padding: 0.74rem 1.25rem;
       background: #ffffff;
       color: #0a0a0a;
       border: 1.5px solid #0a0a0a;
       border-radius: 999px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -547,18 +570,19 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.25s ease;
     }
 
-    .btn-outline:hover {
+    .btn-outline:hover,
+    .btn-outline.is-active {
       background: #0a0a0a;
       color: #ffffff;
     }
 
-    /* --- VISTA 2: CONJUNTO CHILE | CONJUNTO ARGENTINA --- */
+    /* --- VISTA 2: CONJUNTO CHILE | CONJUNTO ARGENTINA DE GRAN ESCALA --- */
     .divider-line {
       width: 2px;
-      height: 70vh;
+      height: 76vh;
       background: #111111;
       justify-self: center;
     }
@@ -568,34 +592,35 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.4vh;
-      padding: 1.5vh 2vw;
-      max-width: 520px;
+      gap: 1.5vh;
+      padding: 1vh 2vw;
+      width: 100%;
+      max-width: 620px;
       text-align: center;
     }
 
     .country-grid-4 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      padding: 10px;
-      border-radius: 28px;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 32px;
       background: #f6f6f8;
       border: 1px solid #e6e6eb;
-      width: min(31vw, 41vh);
+      width: min(37vw, 49vh);
       aspect-ratio: 1 / 1;
       overflow: visible;
     }
 
     .country-title {
-      font-size: clamp(1.75rem, 2.9vw, 2.65rem);
+      font-size: clamp(2rem, 3.3vw, 3.1rem);
       font-weight: 900;
       letter-spacing: -0.02em;
       text-transform: uppercase;
     }
 
     .country-sub {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--muted);
       margin-top: -0.6vh;
@@ -603,31 +628,41 @@
     }
 
     .country-pref-pill {
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 700;
       background: #f1f4fb;
       color: #17469E;
-      padding: 0.36rem 0.9rem;
+      padding: 0.42rem 1rem;
       border-radius: 999px;
       border: 1px solid #d8e1f5;
     }
 
-    /* --- VISTA 3: SEPARACIÓN POR CALLES DEL PAÍS ESCOGIDO --- */
-    .country-switcher {
+    /* --- VISTA 3: SEPARACIÓN POR CALLES + ORDENAMIENTO FLIP --- */
+    .streets-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .country-switcher,
+    .sort-switcher {
       display: inline-flex;
-      gap: 0.5rem;
+      gap: 0.35rem;
       background: #f3f3f6;
-      padding: 0.32rem;
+      padding: 0.3rem;
       border-radius: 999px;
     }
 
-    .country-switch-btn {
+    .country-switch-btn,
+    .sort-btn {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.45rem 1.15rem;
+      letter-spacing: 0.05em;
+      padding: 0.44rem 1.05rem;
       border-radius: 999px;
       border: none;
       background: transparent;
@@ -636,18 +671,19 @@
       transition: all 0.25s ease;
     }
 
-    .country-switch-btn.active {
+    .country-switch-btn.active,
+    .sort-btn.active {
       background: #0a0a0a;
       color: #ffffff;
     }
 
     .streets-header {
       text-align: center;
-      max-width: 820px;
+      max-width: 900px;
     }
 
     .streets-header .eyebrow {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -656,7 +692,7 @@
     }
 
     .streets-header h2 {
-      font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+      font-size: clamp(1.65rem, 2.7vw, 2.5rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -0.025em;
@@ -673,9 +709,9 @@
     .streets-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 2.2vw;
+      gap: 2vw;
       width: 100%;
-      max-width: 1260px;
+      max-width: 1480px;
       justify-items: center;
     }
 
@@ -686,9 +722,9 @@
       gap: 0.85vh;
       cursor: pointer;
       width: 100%;
-      max-width: 265px;
-      padding: 0.7rem;
-      border-radius: 22px;
+      max-width: 330px;
+      padding: 0.85rem;
+      border-radius: 26px;
       border: 2px solid transparent;
       transition: border-color 0.25s ease, background 0.25s ease;
     }
@@ -703,7 +739,7 @@
     }
 
     .street-tile-tag {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -711,33 +747,33 @@
     }
 
     .street-label {
-      font-size: clamp(1rem, 1.45vw, 1.35rem);
+      font-size: clamp(1.05rem, 1.55vw, 1.45rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       text-align: center;
     }
 
     .street-rank-badge {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.24rem 0.7rem;
+      padding: 0.28rem 0.78rem;
       border-radius: 999px;
       background: #f0f0f2;
       color: #222;
       text-align: center;
     }
 
-    /* --- VISTA 4: DESGLOSE INTERACTIVO POR CARACTERÍSTICAS DE TRANSITABILIDAD --- */
+    /* --- VISTA 4: DESGLOSE INTERACTIVO + SIMULADOR + RAYOS X --- */
     .breakdown-visual {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.1rem;
+      gap: 1rem;
     }
 
     .tile-caption-top {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -745,7 +781,7 @@
     }
 
     .exploded-stage {
-      width: min(33vw, 41vh);
+      width: min(39vw, 51vh);
       aspect-ratio: 1 / 1;
       position: relative;
       display: flex;
@@ -761,19 +797,60 @@
     }
 
     .layer-group {
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
-    .exploded-stage.is-exploded .layer-0 { transform: translate(-15px, -15px); }
-    .exploded-stage.is-exploded .layer-1 { transform: translate(14px, -11px); }
-    .exploded-stage.is-exploded .layer-2 { transform: translate(-12px, 14px); }
-    .exploded-stage.is-exploded .layer-3 { transform: translate(15px, 15px); }
+    .exploded-stage.is-exploded .layer-0 { transform: translate(-17px, -17px); }
+    .exploded-stage.is-exploded .layer-1 { transform: translate(16px, -13px); }
+    .exploded-stage.is-exploded .layer-2 { transform: translate(-14px, 16px); }
+    .exploded-stage.is-exploded .layer-3 { transform: translate(17px, 17px); }
+
+    .xray-overlay {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .exploded-stage.is-xray .xray-overlay {
+      opacity: 1;
+    }
+
+    .walk-pulse-dot {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .exploded-stage.is-walking .walk-pulse-dot {
+      opacity: 1;
+    }
+
+    .stage-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .walk-status-banner {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #17469E;
+      background: #f1f4fb;
+      border: 1px solid #d8e1f5;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
 
     .breakdown-info {
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
-      max-width: 700px;
+      gap: 0.82rem;
+      max-width: 740px;
     }
 
     .street-meta-top {
@@ -784,24 +861,24 @@
     }
 
     .breakdown-title {
-      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-size: clamp(1.9rem, 3.2vw, 3rem);
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1;
     }
 
     .preference-verdict {
-      font-size: 0.86rem;
-      line-height: 1.5;
+      font-size: 0.88rem;
+      line-height: 1.52;
       font-weight: 500;
       color: #1f1f1f;
       background: #f7f7f7;
-      padding: 0.8rem 1.05rem;
-      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      border-radius: 16px;
     }
 
     .section-sublabel {
-      font-size: 0.7rem;
+      font-size: 0.71rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -812,16 +889,16 @@
     .decomposed-bars {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.52rem;
     }
 
     .factor-row {
       display: grid;
-      grid-template-columns: 205px 1fr 50px;
+      grid-template-columns: 215px 1fr 52px;
       align-items: center;
       gap: 0.9rem;
       cursor: pointer;
-      padding: 0.24rem 0.5rem;
+      padding: 0.28rem 0.55rem;
       border-radius: 10px;
       transition: background 0.25s ease;
     }
@@ -832,7 +909,7 @@
     }
 
     .factor-name {
-      font-size: 0.81rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: #111;
     }
@@ -840,17 +917,17 @@
     .factor-track {
       display: flex;
       align-items: center;
-      height: 22px;
+      height: 24px;
     }
 
     .factor-shape {
-      height: 20px;
+      height: 22px;
       border-radius: 999px;
       transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .factor-score {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 900;
       text-align: right;
     }
@@ -858,19 +935,19 @@
     .transit-soil-box {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
+      gap: 0.65rem;
       margin-top: 0.15rem;
     }
 
     .soil-pill {
       background: #fafafa;
       border: 1px solid #ececec;
-      border-radius: 12px;
-      padding: 0.52rem 0.72rem;
+      border-radius: 14px;
+      padding: 0.58rem 0.78rem;
     }
 
     .soil-pill-label {
-      font-size: 0.66rem;
+      font-size: 0.67rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--muted);
@@ -878,10 +955,10 @@
     }
 
     .soil-pill-val {
-      font-size: 0.81rem;
+      font-size: 0.83rem;
       font-weight: 800;
       color: #0a0a0a;
-      margin-top: 0.14rem;
+      margin-top: 0.15rem;
       display: block;
     }
 
@@ -893,13 +970,17 @@
       margin-top: 0.15rem;
     }
 
-    /* --- VISTA 5: COMPARADOR CHILE vs ARGENTINA --- */
+    /* --- VISTA 5: COMPARADOR CHILE vs ARGENTINA + MODO FANTASMA --- */
     .compare-header {
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .compare-header h2 {
-      font-size: clamp(1.45rem, 2.4vw, 2.2rem);
+      font-size: clamp(1.5rem, 2.5vw, 2.3rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -0.02em;
@@ -909,30 +990,29 @@
       font-size: 0.86rem;
       font-weight: 600;
       color: var(--muted);
-      margin-top: 0.25rem;
     }
 
     .compare-arena {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 3vw;
+      gap: 2.8vw;
       width: 100%;
-      max-width: 1240px;
+      max-width: 1440px;
     }
 
     .compare-card {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.75rem;
     }
 
     .compare-select {
       font-family: 'Montserrat', sans-serif;
       font-size: 0.85rem;
       font-weight: 700;
-      padding: 0.48rem 1.05rem;
+      padding: 0.5rem 1.1rem;
       border-radius: 999px;
       border: 1.5px solid #111;
       background: #fff;
@@ -940,44 +1020,82 @@
     }
 
     .compare-tile-box {
-      width: min(20vw, 24vh);
+      width: min(25vw, 31vh);
       aspect-ratio: 1 / 1;
     }
 
     .compare-bars {
       width: 100%;
-      max-width: 390px;
+      max-width: 430px;
       display: flex;
       flex-direction: column;
-      gap: 0.42rem;
+      gap: 0.44rem;
     }
 
     .mini-bar-row {
       display: grid;
-      grid-template-columns: 165px 1fr 38px;
+      grid-template-columns: 175px 1fr 40px;
       align-items: center;
       gap: 0.6rem;
-      font-size: 0.73rem;
+      font-size: 0.75rem;
       font-weight: 700;
     }
 
     .mini-bar-pill {
-      height: 13px;
+      height: 14px;
       border-radius: 999px;
     }
 
+    .vs-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
     .vs-badge {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 900;
       color: #111;
     }
 
-    /* --- VISTA 6: SÍNTESIS VISUAL DE RESULTADOS --- */
+    .ghost-fusion-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      margin-top: 0.3rem;
+    }
+
+    .ghost-fusion-stage.is-visible {
+      display: flex;
+    }
+
+    .ghost-tile-stack {
+      position: relative;
+      width: min(36vw, 44vh);
+      aspect-ratio: 1 / 1;
+    }
+
+    .ghost-layer-cl,
+    .ghost-layer-ar {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .ghost-layer-ar {
+      opacity: 0.52;
+      mix-blend-mode: multiply;
+    }
+
+    /* --- VISTA 6: SÍNTESIS VISUAL DE RESULTADOS DE GRAN ESCALA --- */
     .synthesis-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4vw;
-      max-width: 1100px;
+      max-width: 1280px;
       width: 100%;
       text-align: center;
     }
@@ -986,27 +1104,27 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.9rem;
+      gap: 1rem;
     }
 
     .stat-tile-icon {
-      width: 120px;
-      height: 120px;
+      width: 165px;
+      height: 165px;
     }
 
     .stat-number {
-      font-size: clamp(2.8rem, 5vw, 4.6rem);
+      font-size: clamp(3.2rem, 5.6vw, 5.2rem);
       font-weight: 900;
       letter-spacing: -0.04em;
       line-height: 1;
     }
 
     .stat-desc {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      line-height: 1.45;
+      line-height: 1.48;
       color: #333;
-      max-width: 280px;
+      max-width: 310px;
     }
 
     /* ======================================================
@@ -1018,7 +1136,7 @@
       left: 0;
       right: 0;
       height: 68px;
-      padding: 0 5vw;
+      padding: 0 4vw;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1089,8 +1207,8 @@
         overflow-y: auto;
       }
       .unified-pillar {
-        height: 40vh;
-        width: 20vh;
+        height: 44vh;
+        width: 22vh;
       }
       .about-grid {
         grid-template-columns: 1fr;
@@ -1139,7 +1257,7 @@
   </aside>
 
   <main id="app">
-    <!-- PASO 1: PRESENTACIÓN CENTRADA + ABOUT SOBRE LA INVESTIGACIÓN Y LA RUTA DE 4 CALLES -->
+    <!-- PASO 1: PRESENTACIÓN DE GRAN ESCALA + ABOUT SOBRE LA INVESTIGACIÓN Y LA RUTA DE 4 CALLES -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar-wrap">
         <div class="unified-pillar" id="unified-pillar"></div>
@@ -1180,7 +1298,7 @@
       </div>
     </section>
 
-    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA -->
+    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA DE GRAN ESCALA -->
     <section class="view view-countries" id="view-2">
       <div class="country-panel">
         <div class="country-grid-4" id="country-grid-chile"></div>
@@ -1199,28 +1317,48 @@
       </div>
     </section>
 
-    <!-- PASO 3: SEPARACIÓN POR CALLES DEL PAÍS ESCOGIDO -->
+    <!-- PASO 3: SEPARACIÓN POR CALLES + REORDENAMIENTO ANIMADO FLIP -->
     <section class="view view-streets" id="view-3">
-      <div class="country-switcher">
-        <button type="button" class="country-switch-btn active" id="switch-cl-btn" onclick="selectCountryInPlace('CHILE')">Ruta Chile · Valparaíso (4 calles)</button>
-        <button type="button" class="country-switch-btn" id="switch-ar-btn" onclick="selectCountryInPlace('ARGENTINA')">Ruta Argentina · Buenos Aires (4 calles)</button>
+      <div class="streets-controls-bar">
+        <div class="country-switcher">
+          <button type="button" class="country-switch-btn active" id="switch-cl-btn" onclick="selectCountryInPlace('CHILE')">Ruta Chile · Valparaíso</button>
+          <button type="button" class="country-switch-btn" id="switch-ar-btn" onclick="selectCountryInPlace('ARGENTINA')">Ruta Argentina · Buenos Aires</button>
+        </div>
+        <div class="sort-switcher">
+          <button type="button" class="sort-btn active" data-sort="route" onclick="setSortMode('route', this)">Orden de ruta</button>
+          <button type="button" class="sort-btn" data-sort="preference" onclick="setSortMode('preference', this)">Por Preferencia</button>
+          <button type="button" class="sort-btn" data-sort="continuity" onclick="setSortMode('continuity', this)">Por Continuidad</button>
+          <button type="button" class="sort-btn" data-sort="pavement" onclick="setSortMode('pavement', this)">Por Pavimento</button>
+        </div>
       </div>
+
       <div class="streets-header">
         <div class="eyebrow" id="streets-country-eyebrow">CHILE · VALPARAÍSO</div>
         <h2>Las 4 calles que componen esta ruta y cuál prefieren las personas</h2>
-        <p>Selecciona una baldosa para marcarla y pulsa <strong>Siguiente →</strong> para desglosar sus 4 capas físicas.</p>
+        <p>Pasa el cursor para inclinar cada baldosa en 3D con paralaje de capas, haz clic para seleccionarla y pulsa <strong>Siguiente →</strong>.</p>
       </div>
       <div class="streets-grid" id="streets-grid-container"></div>
     </section>
 
-    <!-- PASO 4: DESGLOSE INTERACTIVO POR CARACTERÍSTICA DE TRANSITABILIDAD -->
+    <!-- PASO 4: DESGLOSE INMERSIVO + SIMULADOR DE CAMINATA + RAYOS X -->
     <section class="view view-breakdown" id="view-4">
       <div class="breakdown-visual">
         <span class="tile-caption-top" id="bd-tile-caption">Composición modular de la baldosa</span>
         <div class="exploded-stage is-exploded" id="exploded-stage"></div>
-        <button type="button" class="btn-outline" id="toggle-explode-btn" onclick="toggleExplode()">
-          Encajar capas de esta baldosa
-        </button>
+        <div class="stage-tools-row">
+          <button type="button" class="btn-outline" id="toggle-explode-btn" onclick="toggleExplode()">
+            Encajar capas
+          </button>
+          <button type="button" class="btn-outline" id="toggle-walk-btn" onclick="toggleWalkSimulation()">
+            ▶ Simular caminata
+          </button>
+          <button type="button" class="btn-outline" id="toggle-xray-btn" onclick="toggleXrayGrid()">
+            ⊞ Rayos X 3×3
+          </button>
+        </div>
+        <div class="walk-status-banner" id="walk-status-banner">
+          Mueve el cursor sobre la baldosa para explorar sus 4 capas en perspectiva 3D
+        </div>
       </div>
 
       <div class="breakdown-info">
@@ -1245,13 +1383,14 @@
       </div>
     </section>
 
-    <!-- PASO 5: COMPARADOR ENTRE CHILE Y ARGENTINA -->
+    <!-- PASO 5: COMPARADOR ENTRE CHILE Y ARGENTINA + SUPERPOSICIÓN FANTASMA -->
     <section class="view view-compare" id="view-5">
       <div class="compare-header">
         <h2>Comparativa entre Rutas: Chile vs. Argentina</h2>
         <p>Contrasta cualquier calle de la ruta de Valparaíso con cualquier calle de la ruta de Buenos Aires</p>
       </div>
-      <div class="compare-arena">
+
+      <div class="compare-arena" id="compare-arena-side">
         <div class="compare-card">
           <select class="compare-select" id="select-chile" onchange="renderComparison()">
             <option value="0">Baldosa Serrano (Valparaíso — Preferida)</option>
@@ -1264,7 +1403,12 @@
           <a class="btn-outline" id="compare-sv-cl" href="#" target="_blank" rel="noopener noreferrer">Street View Chile ↗</a>
         </div>
 
-        <div class="vs-badge">VS</div>
+        <div class="vs-column">
+          <div class="vs-badge">VS</div>
+          <button type="button" class="btn-outline" id="toggle-ghost-btn" onclick="toggleGhostOverlay()">
+            Superponer baldosas
+          </button>
+        </div>
 
         <div class="compare-card">
           <select class="compare-select" id="select-arg" onchange="renderComparison()">
@@ -1278,9 +1422,18 @@
           <a class="btn-outline" id="compare-sv-ar" href="#" target="_blank" rel="noopener noreferrer">Street View Argentina ↗</a>
         </div>
       </div>
+
+      <div class="ghost-fusion-stage" id="ghost-fusion-stage">
+        <div class="ghost-tile-stack">
+          <div class="ghost-layer-cl" id="ghost-layer-cl"></div>
+          <div class="ghost-layer-ar" id="ghost-layer-ar"></div>
+        </div>
+        <span class="pillar-caption" id="ghost-caption">Fusión directa: Chile (base) + Argentina (capa superior translúcida)</span>
+        <button type="button" class="btn-outline" onclick="toggleGhostOverlay()">Volver a vista lado a lado</button>
+      </div>
     </section>
 
-    <!-- PASO 6: SÍNTESIS DE HALLAZGOS -->
+    <!-- PASO 6: SÍNTESIS DE HALLAZGOS DE GRAN ESCALA -->
     <section class="view view-synthesis" id="view-6">
       <div class="streets-header">
         <div class="eyebrow">Lectura de Resultados</div>
@@ -1311,7 +1464,7 @@
   <footer class="wizard-nav">
     <button type="button" class="nav-btn" id="btn-prev" onclick="prevView()" disabled>← Anterior</button>
     <div class="step-indicator">
-      <span id="step-label">01 · Conjunto de 8 Baldosas</span>
+      <span id="step-label">01 · Ruta de 8 Baldosas</span>
       <div class="step-pills" aria-hidden="true">
         <div class="step-pill active"></div>
         <div class="step-pill"></div>
@@ -1346,28 +1499,28 @@
       },
       3: {
         step: 'PÁGINA 03 DE 06 · LAS 4 CALLES DE LA RUTA',
-        title: 'Comparación interna de las 4 calles de cada ruta',
+        title: 'Comparación y reordenamiento de las 4 calles',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Las 4 calles de la ruta seleccionada desplegadas lado a lado, ordenadas desde la calle preferida (densa y continua) hasta la menos preferida (fragmentada en nodos).',
-          '<strong>Interacción:</strong> Cambia entre la ruta de Chile y la de Argentina con el selector superior, haz clic en la baldosa que quieras analizar y pulsa <strong>Siguiente →</strong> para abrir su desglose.'
+          '<strong>¿Qué estás viendo?</strong> Las 4 calles de la ruta seleccionada a gran escala, con inclinación 3D magnética y paralaje de capas al mover el cursor.',
+          '<strong>Interacción:</strong> Usa las píldoras superiores para reordenar dinámicamente las 4 baldosas según <em>Orden de ruta</em>, <em>Preferencia</em>, <em>Continuidad</em> o <em>Pavimento</em>, haz clic en una baldosa y pulsa <strong>Siguiente →</strong>.'
         ],
         box: 'Observa el contraste de densidad entre la calle preferida de la ruta y la más fragmentada.'
       },
       4: {
-        step: 'PÁGINA 04 DE 06 · DESGLOSE POR CAPAS',
-        title: 'Anatomía densa de los 4 indicadores físicos',
+        step: 'PÁGINA 04 DE 06 · DESGLOSE POR CAPAS + SIMULADOR',
+        title: 'Anatomía densa, Simulador de Caminata y Rayos X',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> La baldosa seleccionada descompuesta en sus 4 capas encajadas: <strong>1) Continuidad de paso</strong> (eje central), <strong>2) Estado del pavimento</strong> (escuadra superior), <strong>3) Estabilidad y relieve</strong> (escuadra inferior) y <strong>4) Ritmo de marcha</strong> (nodos diagonales).',
-          '<strong>Interacción:</strong> Pulsa <em>"Encajar capas de esta baldosa"</em> para unir las 4 piezas sobre la retícula 3×3 o pasa el cursor sobre cada indicador para aislar su capa.'
+          '<strong>¿Qué estás viendo?</strong> La baldosa seleccionada descompuesta en sus 4 capas encajadas sobre la retícula 3×3.',
+          '<strong>Herramientas interactivas:</strong> Pulsa <strong>▶ Simular caminata</strong> para ver cómo un peatón recorre la baldosa según la fluidez real de esa calle, activa <strong>⊞ Rayos X 3×3</strong> para ver las cotas arquitectónicas, o usa <strong>Encajar capas</strong>.'
         ],
         box: 'Puedes abrir Google Street View para contrastar la baldosa con la vereda real.'
       },
       5: {
         step: 'PÁGINA 05 DE 06 · CONTRASTE BILATERAL',
-        title: 'Comparador directo entre ambas rutas',
+        title: 'Comparador directo y Superposición Fantasma',
         paragraphs: [
           '<strong>¿Qué estás viendo?</strong> Un contraste directo entre una calle de la ruta de Valparaíso y una calle de la ruta de Buenos Aires.',
-          '<strong>Cómo usarlo:</strong> Selecciona distintas combinaciones en los menús desplegables para comparar las calles preferidas de cada país o sus tramos con mayor fricción peatonal.'
+          '<strong>Superposición Fantasma:</strong> Pulsa el botón central <strong>Superponer baldosas</strong> para fusionar ambas piezas en una sola retícula translúcida y detectar al instante qué calle ofrece mayor masa y continuidad.'
         ],
         box: 'Las barras horizontales reflejan exactamente el peso y la densidad de cada capa dentro de la baldosa.'
       },
@@ -1391,7 +1544,8 @@
         city: 'Valparaíso',
         rankLabel: '★ Calle preferida de la ruta en Valparaíso · Tránsito continuo y estable',
         tier: 'favorite',
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0384,-71.6295',
+        preferenceRank: 1,
+        streetViewUrl: 'https://www.google.com/maps/place/Neptuno/@-33.0385517,-71.62929,20a,75y,244.75h,93.45t/data=!3m7!1e1!3m5!1sGSBoQDbrhSygKWJIeZzNFw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3.4524407228351066%26panoid%3DGSBoQDbrhSygKWJIeZzNFw%26yaw%3D244.74673264188795!7i16384!8i8192!4m15!1m8!3m7!1s0x9689e129d856931f:0x9db638d8e78e572c!2sBlanco,+Valparaíso!3b1!8m2!3d-33.0411596!4d-71.6248335!16s%2Fg%2F1tnpm6ht!3m5!1s0x9689e6d5f7b191a3:0x5426147bb5c0db31!8m2!3d-33.0381291!4d-71.6288759!16s%2Fg%2F1th5kp0t?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
         verdict: 'Es la calle que las personas prefieren dentro de la ruta de Valparaíso: el tramo Cochrane–Serrano–Plaza Sotomayor presenta baldosas modulares estables (4/5), continuidad casi total (5/5) y un ritmo de marcha constante con muy bajo esfuerzo físico.',
         factors: [
           {
@@ -1433,15 +1587,10 @@
         city: 'Valparaíso',
         rankLabel: '2ª preferencia en la ruta · Buen pavimento con desvíos puntuales',
         tier: 'high',
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0398,-71.6282',
+        preferenceRank: 2,
+        streetViewUrl: 'https://www.google.com/maps/place/Neptuno/@-33.0382893,-71.6291424,19a,75y,345.44h,100.25t/data=!3m7!1e1!3m5!1sKBn5wIEJew9FWjwTO8Gy-w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-10.245386973309138%26panoid%3DKBn5wIEJew9FWjwTO8Gy-w%26yaw%3D345.44096801915373!7i16384!8i8192!4m15!1m8!3m7!1s0x9689e129d856931f:0x9db638d8e78e572c!2sBlanco,+Valparaíso!3b1!8m2!3d-33.0411596!4d-71.6248335!16s%2Fg%2F1tnpm6ht!3m5!1s0x9689e6d5f7b191a3:0x5426147bb5c0db31!8m2!3d-33.0381291!4d-71.6288759!16s%2Fg%2F1th5kp0t?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
         verdict: 'Segunda calle más elegida de la ruta chilena: muestra una baldosa larga y regular (estado 4/5 y continuidad 4/5 en el tramo Blanco–Cochrane), pero los peatones realizan desvíos puntuales al esquivar carteles y personas esperando locomoción.',
         factors: [
-          {
-            label: 'Estado del pavimento',
-            score: 4,
-            color: '#D90404',
-            note: 'Superficie regular en baldosa y hormigón (4/5).'
-          },
           {
             label: 'Continuidad de paso',
             score: 4,
@@ -1449,16 +1598,22 @@
             note: 'Casi continua (4/5), afectada solo por carteles comerciales en vereda.'
           },
           {
-            label: 'Ritmo de marcha',
-            score: 3,
-            color: '#FF5C9D',
-            note: 'Ritmo variable (3/5) por pausas frente a locales y paraderos.'
+            label: 'Estado del pavimento',
+            score: 4,
+            color: '#D90404',
+            note: 'Superficie regular en baldosa y hormigón (4/5).'
           },
           {
             label: 'Estabilidad y relieve',
             score: 2,
             color: '#6E0202',
             note: 'Presencia puntual de charcos y bordes en esquinas (2/5).'
+          },
+          {
+            label: 'Ritmo de marcha',
+            score: 3,
+            color: '#FF5C9D',
+            note: 'Ritmo variable (3/5) por pausas frente a locales y paraderos.'
           }
         ],
         soilMetrics: [
@@ -1475,7 +1630,8 @@
         city: 'Valparaíso',
         rankLabel: '3ª preferencia en la ruta · Encuentros mixtos de material',
         tier: 'medium',
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0405,-71.6269',
+        preferenceRank: 3,
+        streetViewUrl: 'https://www.google.com/maps/place/Neptuno/@-33.0380835,-71.6288128,18a,75y,172.04h,86.42t/data=!3m7!1e1!3m5!1sWN_H0RAlYZFRyLAXsi3Ofg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D3.5806638541801448%26panoid%3DWN_H0RAlYZFRyLAXsi3Ofg%26yaw%3D172.04251735510235!7i16384!8i8192!4m15!1m8!3m7!1s0x9689e129d856931f:0x9db638d8e78e572c!2sBlanco,+Valparaíso!3b1!8m2!3d-33.0411596!4d-71.6248335!16s%2Fg%2F1tnpm6ht!3m5!1s0x9689e6d5f7b191a3:0x5426147bb5c0db31!8m2!3d-33.0381291!4d-71.6288759!16s%2Fg%2F1th5kp0t?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
         verdict: 'En el eje San Martín–Blanco–Cochrane la vereda es ancha, pero la baldosa se corta por 3 a 4 cambios bruscos de material (baldosa, adoquín, asfalto), rejillas de alcantarillado y falta de pintura visible en pasos cebra.',
         factors: [
           {
@@ -1517,14 +1673,15 @@
         city: 'Valparaíso',
         rankLabel: 'Menos preferida de la ruta · Suelo roto y tapas en desnivel',
         tier: 'low',
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.0378,-71.6274',
+        preferenceRank: 4,
+        streetViewUrl: 'https://www.google.com/maps/place/Neptuno/@-33.0385517,-71.62929,20a,75y,244.75h,93.45t/data=!3m7!1e1!3m5!1sGSBoQDbrhSygKWJIeZzNFw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3.4524407228351066%26panoid%3DGSBoQDbrhSygKWJIeZzNFw%26yaw%3D244.74673264188795!7i16384!8i8192!4m15!1m8!3m7!1s0x9689e129d856931f:0x9db638d8e78e572c!2sBlanco,+Valparaíso!3b1!8m2!3d-33.0411596!4d-71.6248335!16s%2Fg%2F1tnpm6ht!3m5!1s0x9689e6d5f7b191a3:0x5426147bb5c0db31!8m2!3d-33.0381291!4d-71.6288759!16s%2Fg%2F1th5kp0t?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
         verdict: 'Es la calle menos elegida de la ruta de Valparaíso: en el tramo Muelle–Mercado Puerto por Errázuriz se registran baldosas rotas, tapas de alcantarillado obstruidas con relieves, paso de bicicletas por la vereda y alta dificultad de tránsito.',
         factors: [
           {
-            label: 'Ritmo de marcha',
-            score: 2,
-            color: '#FF85B8',
-            note: 'Marcha lenta e irregular (2/5) por esquivar obstáculos y ciclistas.'
+            label: 'Continuidad de paso',
+            score: 1,
+            color: '#4DA6FF',
+            note: 'Muy interrumpida (1/5) por rampas obstruidas y desniveles.'
           },
           {
             label: 'Estado del pavimento',
@@ -1533,16 +1690,16 @@
             note: 'Suelo muy irregular/deteriorado (1/5): baldosas rotas y reparaciones de cemento.'
           },
           {
-            label: 'Continuidad de paso',
-            score: 1,
-            color: '#4DA6FF',
-            note: 'Muy interrumpida (1/5) por rampas obstruidas y desniveles.'
-          },
-          {
             label: 'Estabilidad y relieve',
             score: 1,
             color: '#C20E4D',
             note: 'Inestable (1/5): obliga a mantener atención visual casi constante al suelo.'
+          },
+          {
+            label: 'Ritmo de marcha',
+            score: 2,
+            color: '#FF85B8',
+            note: 'Marcha lenta e irregular (2/5) por esquivar obstáculos y ciclistas.'
           }
         ],
         soilMetrics: [
@@ -1559,7 +1716,8 @@
         city: 'Buenos Aires',
         rankLabel: '2ª preferencia en la ruta · 9 menciones positivas de desplazamiento',
         tier: 'high',
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6118,-58.3694',
+        preferenceRank: 2,
+        streetViewUrl: 'https://www.google.com/maps/place/Neptuno/@-33.0385517,-71.62929,20a,75y,244.75h,93.45t/data=!3m7!1e1!3m5!1sGSBoQDbrhSygKWJIeZzNFw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3.4524407228351066%26panoid%3DGSBoQDbrhSygKWJIeZzNFw%26yaw%3D244.74673264188795!7i16384!8i8192!4m15!1m8!3m7!1s0x9689e129d856931f:0x9db638d8e78e572c!2sBlanco,+Valparaíso!3b1!8m2!3d-33.0411596!4d-71.6248335!16s%2Fg%2F1tnpm6ht!3m5!1s0x9689e6d5f7b191a3:0x5426147bb5c0db31!8m2!3d-33.0381291!4d-71.6288759!16s%2Fg%2F1th5kp0t?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
         verdict: 'Segunda calle más elegida de la ruta de Buenos Aires (9 fichas positivas en transitabilidad): veredas amplias de baldosa regular que permiten un paso fluido y constante.',
         factors: [
           {
@@ -1575,16 +1733,16 @@
             note: 'Baldosas en buen estado general (4/5), con desgaste puntual en esquinas.'
           },
           {
-            label: 'Ritmo de marcha',
-            score: 3,
-            color: '#FFD000',
-            note: 'Ritmo constante (3/5), moderado únicamente en cruces semaforizados.'
-          },
-          {
             label: 'Estabilidad y relieve',
             score: 2,
             color: '#2B4E96',
             note: 'Rejillas y accesos vehiculares puntuales (2/5).'
+          },
+          {
+            label: 'Ritmo de marcha',
+            score: 3,
+            color: '#FFD000',
+            note: 'Ritmo constante (3/5), moderado únicamente en cruces semaforizados.'
           }
         ],
         soilMetrics: [
@@ -1601,20 +1759,21 @@
         city: 'Buenos Aires',
         rankLabel: 'Menos preferida de la ruta · Interrumpida y fragmentada',
         tier: 'low',
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6145,-58.3679',
+        preferenceRank: 4,
+        streetViewUrl: 'https://www.google.com/maps/place/Neptuno/@-33.0385517,-71.62929,20a,75y,244.75h,93.45t/data=!3m7!1e1!3m5!1sGSBoQDbrhSygKWJIeZzNFw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3.4524407228351066%26panoid%3DGSBoQDbrhSygKWJIeZzNFw%26yaw%3D244.74673264188795!7i16384!8i8192!4m15!1m8!3m7!1s0x9689e129d856931f:0x9db638d8e78e572c!2sBlanco,+Valparaíso!3b1!8m2!3d-33.0411596!4d-71.6248335!16s%2Fg%2F1tnpm6ht!3m5!1s0x9689e6d5f7b191a3:0x5426147bb5c0db31!8m2!3d-33.0381291!4d-71.6288759!16s%2Fg%2F1th5kp0t?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
         verdict: 'Es la calle menos elegida de la ruta de Buenos Aires: presenta interrupciones frecuentes por accesos de carga, desniveles en el pavimento y tramos con vereda estrecha o deteriorada que frenan el paso.',
         factors: [
-          {
-            label: 'Estado del pavimento',
-            score: 2,
-            color: '#DF0000',
-            note: 'Pavimento irregular con parches y desgaste vehicular (2/5).'
-          },
           {
             label: 'Continuidad de paso',
             score: 1,
             color: '#A83A00',
             note: 'Recorrido interrumpido (1/5) por entradas de camiones y cortes.'
+          },
+          {
+            label: 'Estado del pavimento',
+            score: 2,
+            color: '#DF0000',
+            note: 'Pavimento irregular con parches y desgaste vehicular (2/5).'
           },
           {
             label: 'Estabilidad y relieve',
@@ -1643,7 +1802,8 @@
         city: 'Buenos Aires',
         rankLabel: '3ª preferencia en la ruta · Vereda amplia pero con 7 fichas negativas',
         tier: 'medium',
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6132,-58.3662',
+        preferenceRank: 3,
+        streetViewUrl: 'https://www.google.com/maps/place/Neptuno/@-33.0385517,-71.62929,20a,75y,244.75h,93.45t/data=!3m7!1e1!3m5!1sGSBoQDbrhSygKWJIeZzNFw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3.4524407228351066%26panoid%3DGSBoQDbrhSygKWJIeZzNFw%26yaw%3D244.74673264188795!7i16384!8i8192!4m15!1m8!3m7!1s0x9689e129d856931f:0x9db638d8e78e572c!2sBlanco,+Valparaíso!3b1!8m2!3d-33.0411596!4d-71.6248335!16s%2Fg%2F1tnpm6ht!3m5!1s0x9689e6d5f7b191a3:0x5426147bb5c0db31!8m2!3d-33.0381291!4d-71.6288759!16s%2Fg%2F1th5kp0t?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
         verdict: 'Tiene un corredor lineal largo (7 fichas positivas en transitabilidad), pero acumula 7 fichas negativas porque los cruces anchos y los desniveles hacia el bajo obligan a detener el ritmo de marcha.',
         factors: [
           {
@@ -1685,7 +1845,8 @@
         city: 'Buenos Aires',
         rankLabel: '★ Calle preferida de la ruta en Buenos Aires · Máxima continuidad',
         tier: 'favorite',
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.6112,-58.3638',
+        preferenceRank: 1,
+        streetViewUrl: 'https://www.google.com/maps/place/Neptuno/@-33.0385517,-71.62929,20a,75y,244.75h,93.45t/data=!3m7!1e1!3m5!1sGSBoQDbrhSygKWJIeZzNFw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-3.4524407228351066%26panoid%3DGSBoQDbrhSygKWJIeZzNFw%26yaw%3D244.74673264188795!7i16384!8i8192!4m15!1m8!3m7!1s0x9689e129d856931f:0x9db638d8e78e572c!2sBlanco,+Valparaíso!3b1!8m2!3d-33.0411596!4d-71.6248335!16s%2Fg%2F1tnpm6ht!3m5!1s0x9689e6d5f7b191a3:0x5426147bb5c0db31!8m2!3d-33.0381291!4d-71.6288759!16s%2Fg%2F1th5kp0t?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
         verdict: 'Es la calle que las personas prefieren dentro de la ruta de Buenos Aires: ofrece una superficie continua, nivelada y libre de obstáculos a lo largo del dique, permitiendo caminar con un ritmo fluido y sin esfuerzo.',
         factors: [
           {
@@ -1724,7 +1885,10 @@
     let currentView = 1;
     let selectedCountry = 'CHILE';
     let selectedStreetIdx = 0;
+    let currentSortMode = 'route';
     let clipCounter = 0;
+    let walkAnimFrame = null;
+    let isWalking = false;
 
     const STEP_NAMES = {
       1: '01 · Ruta de 8 Baldosas',
@@ -1769,8 +1933,41 @@
     }
 
     /* ======================================================
-       GENERADOR DE BALDOSAS DENSAS EN RETÍCULA 3x3
-       Nodos exactos: 48, 100, 152 | Grosor denso: 54px (rx=27)
+       INCLINACIÓN 3D MAGNÉTICA + PARALAJE INTERNO DE 4 CAPAS
+       ====================================================== */
+    function attach3DParallax(containerEl, maxTiltDeg = 13, layerDepthPx = 11) {
+      containerEl.addEventListener('mousemove', (e) => {
+        const rect = containerEl.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+
+        containerEl.classList.add('is-tilting');
+        containerEl.style.transform = `perspective(760px) rotateX(${(-ny * maxTiltDeg).toFixed(2)}deg) rotateY(${(nx * maxTiltDeg).toFixed(2)}deg) scale(1.03)`;
+
+        const glare = containerEl.querySelector('.tile-glare');
+        if (glare) {
+          glare.style.setProperty('--gx', `${((nx + 1) * 50).toFixed(1)}%`);
+          glare.style.setProperty('--gy', `${((ny + 1) * 50).toFixed(1)}%`);
+        }
+
+        const layers = containerEl.querySelectorAll('.parallax-layer');
+        layers.forEach((layer, idx) => {
+          const factor = (idx - 1.5) * layerDepthPx;
+          layer.style.transform = `translate(${(nx * factor).toFixed(2)}px, ${(ny * factor).toFixed(2)}px)`;
+        });
+      });
+
+      containerEl.addEventListener('mouseleave', () => {
+        containerEl.classList.remove('is-tilting');
+        containerEl.style.transform = '';
+        containerEl.querySelectorAll('.parallax-layer').forEach((layer) => {
+          layer.style.transform = '';
+        });
+      });
+    }
+
+    /* ======================================================
+       GENERADOR DE BALDOSAS DENSAS EN RETÍCULA 3x3 + RAYOS X
        ====================================================== */
     function getIndividualFlightVector(seedIndex, animate) {
       if (!animate) {
@@ -1792,7 +1989,7 @@
       };
     }
 
-    function buildParametricTileSVG(street, streetIndex = 0, animatePieces = false) {
+    function buildParametricTileSVG(street, streetIndex = 0, animatePieces = false, includeInteractiveExtras = false) {
       const f = street.factors;
       let shapeCounter = streetIndex * 7 + 1;
       clipCounter += 1;
@@ -1806,9 +2003,7 @@
 
       // Retícula ortogonal densa:
       // Centros de fila/columna = 48, 100, 152 | Grosor denso = 54px (radio = 27)
-      // Bordes exteriores exactos = 21 y 179 (encajan dentro de la base 12..188)
       const renderLayerShape = (idx, score, color) => {
-        // Capa 0: Ejes centrales densos (cruz o columna/fila alineada a nodos 48, 100, 152)
         if (idx === 0) {
           if (score === 5) {
             return (
@@ -1828,7 +2023,6 @@
           return wrapShape(`<circle cx="48" cy="48" r="27" fill="${color}" />`);
         }
 
-        // Capa 1: Escuadra superior derecha densa
         if (idx === 1) {
           if (score >= 4) {
             return (
@@ -1845,7 +2039,6 @@
           return wrapShape(`<circle cx="152" cy="48" r="27" fill="${color}" />`);
         }
 
-        // Capa 2: Escuadra inferior izquierda densa
         if (idx === 2) {
           if (score >= 4) {
             return (
@@ -1862,7 +2055,6 @@
           return wrapShape(`<circle cx="48" cy="152" r="27" fill="${color}" />`);
         }
 
-        // Capa 3: Nodos densos de ritmo en diagonal (100,100) y (152,152)
         if (score >= 3) {
           return (
             wrapShape(`<circle cx="100" cy="100" r="27" fill="${color}" />`) +
@@ -1880,12 +2072,13 @@
         const opacity = factor.score === 1 ? '0.98' : '0.90';
         return `
           <g class="layer-group layer-${idx}" ${blend} opacity="${opacity}">
-            ${renderLayerShape(idx, factor.score, factor.color)}
+            <g class="parallax-layer" style="transition: transform 0.14s ease-out;">
+              ${renderLayerShape(idx, factor.score, factor.color)}
+            </g>
           </g>
         `;
       }).join('');
 
-      // Trama interna sutil de 9 nodos para dar mayor densidad táctil de baldosa
       const modularCoreDots = `
         <g opacity="0.22" fill="#9ea3b0">
           <circle cx="48" cy="48" r="5" /><circle cx="100" cy="48" r="5" /><circle cx="152" cy="48" r="5" />
@@ -1893,6 +2086,29 @@
           <circle cx="48" cy="152" r="5" /><circle cx="100" cy="152" r="5" /><circle cx="152" cy="152" r="5" />
         </g>
       `;
+
+      const extrasMarkup = includeInteractiveExtras ? `
+        <g class="xray-overlay">
+          <line x1="48" y1="8" x2="48" y2="192" stroke="#111" stroke-width="0.9" stroke-dasharray="3 3" />
+          <line x1="100" y1="8" x2="100" y2="192" stroke="#17469E" stroke-width="1.1" stroke-dasharray="3 3" />
+          <line x1="152" y1="8" x2="152" y2="192" stroke="#111" stroke-width="0.9" stroke-dasharray="3 3" />
+          <line x1="8" y1="48" x2="192" y2="48" stroke="#111" stroke-width="0.9" stroke-dasharray="3 3" />
+          <line x1="8" y1="100" x2="192" y2="100" stroke="#17469E" stroke-width="1.1" stroke-dasharray="3 3" />
+          <line x1="8" y1="152" x2="192" y2="152" stroke="#111" stroke-width="0.9" stroke-dasharray="3 3" />
+          <circle cx="48" cy="48" r="3.5" fill="#111" /><circle cx="100" cy="48" r="3.5" fill="#111" /><circle cx="152" cy="48" r="3.5" fill="#111" />
+          <circle cx="48" cy="100" r="3.5" fill="#111" /><circle cx="100" cy="100" r="4.5" fill="#17469E" /><circle cx="152" cy="100" r="3.5" fill="#111" />
+          <circle cx="48" cy="152" r="3.5" fill="#111" /><circle cx="100" cy="152" r="3.5" fill="#111" /><circle cx="152" cy="152" r="3.5" fill="#111" />
+          <text x="48" y="6" text-anchor="middle" font-size="6.5" font-weight="800" fill="#111">X48</text>
+          <text x="100" y="6" text-anchor="middle" font-size="6.5" font-weight="800" fill="#17469E">X100</text>
+          <text x="152" y="6" text-anchor="middle" font-size="6.5" font-weight="800" fill="#111">X152</text>
+          <text x="100" y="198" text-anchor="middle" font-size="6.5" font-weight="800" fill="#17469E">RETÍCULA 3×3 · GROSOR PISTA 54PX</text>
+        </g>
+        <g class="walk-pulse-dot" id="walk-pulse-group" transform="translate(48, 48)">
+          <circle r="15" fill="#ffffff" opacity="0.92" />
+          <circle r="9.5" fill="#0a0a0a" />
+          <circle r="3.5" fill="#38BDF8" />
+        </g>
+      ` : '';
 
       const baseOpacity = street.tier === 'low' ? '0.98' : '0.84';
       const baseClass = animatePieces ? 'tile-base-rect' : '';
@@ -1910,21 +2126,27 @@
             ${modularCoreDots}
             ${layersMarkup}
           </g>
+          ${extrasMarkup}
         </svg>
+        <div class="tile-glare"></div>
       `;
     }
 
-    function createTileNode(streetIndex, onClick = null, animatePieces = false) {
+    function createTileNode(streetIndex, onClick = null, animatePieces = false, enable3D = true) {
       const street = STREETS_DATA[streetIndex];
       const div = document.createElement('div');
       div.className = 'tile-unit' + (animatePieces ? '' : ' is-settled') + (onClick ? ' is-selectable' : '');
       div.title = `${street.name} (${street.city})`;
-      div.innerHTML = buildParametricTileSVG(street, streetIndex, animatePieces);
+      div.innerHTML = buildParametricTileSVG(street, streetIndex, animatePieces, false);
 
       if (animatePieces) {
         setTimeout(() => {
           div.classList.add('is-settled');
         }, 4100);
+      }
+
+      if (enable3D) {
+        attach3DParallax(div, 12, 9);
       }
 
       if (onClick) {
@@ -1941,7 +2163,7 @@
       pillar.innerHTML = '';
 
       STREETS_DATA.forEach((_, idx) => {
-        pillar.appendChild(createTileNode(idx, null, true));
+        pillar.appendChild(createTileNode(idx, null, true, true));
       });
 
       const gridCl = document.getElementById('country-grid-chile');
@@ -1950,15 +2172,72 @@
       gridAr.innerHTML = '';
 
       [0, 1, 2, 3].forEach((idx) => {
-        gridCl.appendChild(createTileNode(idx, null, true));
+        gridCl.appendChild(createTileNode(idx, null, true, true));
       });
       [4, 5, 6, 7].forEach((idx) => {
-        gridAr.appendChild(createTileNode(idx, null, true));
+        gridAr.appendChild(createTileNode(idx, null, true, true));
       });
 
       document.getElementById('synth-tile-1').innerHTML = buildParametricTileSVG(STREETS_DATA[0], 0, false);
       document.getElementById('synth-tile-2').innerHTML = buildParametricTileSVG(STREETS_DATA[3], 3, false);
       document.getElementById('synth-tile-3').innerHTML = buildParametricTileSVG(STREETS_DATA[7], 7, false);
+    }
+
+    /* ======================================================
+       VISTA 3: SELECCIÓN DE PAÍS Y REORDENAMIENTO ANIMADO FLIP
+       ====================================================== */
+    function getSortedIndicesForCountry(country, sortMode) {
+      const baseIndices = country === 'CHILE' ? [0, 1, 2, 3] : [4, 5, 6, 7];
+      if (sortMode === 'route') return baseIndices;
+
+      return [...baseIndices].sort((a, b) => {
+        const sA = STREETS_DATA[a];
+        const sB = STREETS_DATA[b];
+        if (sortMode === 'preference') {
+          return sA.preferenceRank - sB.preferenceRank;
+        }
+        if (sortMode === 'continuity') {
+          const cA = sA.factors.find((f) => f.label === 'Continuidad de paso')?.score || 0;
+          const cB = sB.factors.find((f) => f.label === 'Continuidad de paso')?.score || 0;
+          return cB - cA;
+        }
+        if (sortMode === 'pavement') {
+          const pA = sA.factors.find((f) => f.label === 'Estado del pavimento')?.score || 0;
+          const pB = sB.factors.find((f) => f.label === 'Estado del pavimento')?.score || 0;
+          return pB - pA;
+        }
+        return 0;
+      });
+    }
+
+    function setSortMode(mode, btnEl) {
+      currentSortMode = mode;
+      document.querySelectorAll('.sort-btn').forEach((b) => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const container = document.getElementById('streets-grid-container');
+      const oldPositions = {};
+      container.querySelectorAll('.street-item').forEach((card) => {
+        oldPositions[card.dataset.streetIdx] = card.getBoundingClientRect();
+      });
+
+      renderStreetsCards(false);
+
+      container.querySelectorAll('.street-item').forEach((card) => {
+        const oldRect = oldPositions[card.dataset.streetIdx];
+        if (!oldRect) return;
+        const newRect = card.getBoundingClientRect();
+        const dx = oldRect.left - newRect.left;
+        const dy = oldRect.top - newRect.top;
+        if (dx !== 0 || dy !== 0) {
+          card.style.transition = 'none';
+          card.style.transform = `translate(${dx}px, ${dy}px)`;
+          requestAnimationFrame(() => {
+            card.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease';
+            card.style.transform = '';
+          });
+        }
+      });
     }
 
     function selectCountryInPlace(country) {
@@ -1976,6 +2255,11 @@
         selectedStreetIdx = indices[0];
       }
 
+      renderStreetsCards(true);
+    }
+
+    function renderStreetsCards(animateEntry = true) {
+      const indices = getSortedIndicesForCountry(selectedCountry, currentSortMode);
       const container = document.getElementById('streets-grid-container');
       container.innerHTML = '';
 
@@ -1983,6 +2267,7 @@
         const street = STREETS_DATA[streetIdx];
         const card = document.createElement('div');
         card.className = 'street-item' + (streetIdx === selectedStreetIdx ? ' is-selected' : '');
+        card.dataset.streetIdx = String(streetIdx);
 
         const handleSelectTile = () => {
           selectedStreetIdx = streetIdx;
@@ -1992,11 +2277,13 @@
           card.classList.add('is-selected');
         };
 
-        const tile = createTileNode(streetIdx, handleSelectTile, true);
+        const tile = createTileNode(streetIdx, handleSelectTile, animateEntry, true);
 
         const tag = document.createElement('div');
         tag.className = 'street-tile-tag';
-        tag.textContent = `Tramo 0${i + 1} de la ruta`;
+        tag.textContent = currentSortMode === 'route'
+          ? `Tramo 0${i + 1} de la ruta`
+          : `Puesto #${i + 1} · ${street.preferenceRank}º en preferencia`;
 
         const label = document.createElement('div');
         label.className = 'street-label';
@@ -2019,7 +2306,104 @@
       });
     }
 
+    /* ======================================================
+       VISTA 4: DESGLOSE + SIMULADOR DE CAMINATA + RAYOS X
+       ====================================================== */
+    function stopWalkSimulation() {
+      isWalking = false;
+      if (walkAnimFrame) {
+        cancelAnimationFrame(walkAnimFrame);
+        walkAnimFrame = null;
+      }
+      const stage = document.getElementById('exploded-stage');
+      if (stage) stage.classList.remove('is-walking');
+      const btn = document.getElementById('toggle-walk-btn');
+      if (btn) {
+        btn.classList.remove('is-active');
+        btn.textContent = '▶ Simular caminata';
+      }
+    }
+
+    function toggleWalkSimulation() {
+      if (isWalking) {
+        stopWalkSimulation();
+        document.getElementById('walk-status-banner').textContent = 'Simulación detenida · Mueve el cursor para inclinar la baldosa en 3D';
+        return;
+      }
+
+      const stage = document.getElementById('exploded-stage');
+      stage.classList.remove('is-exploded');
+      document.getElementById('toggle-explode-btn').textContent = 'Desglosar capas';
+
+      isWalking = true;
+      stage.classList.add('is-walking');
+      const btn = document.getElementById('toggle-walk-btn');
+      btn.classList.add('is-active');
+      btn.textContent = '■ Detener caminata';
+
+      const street = STREETS_DATA[selectedStreetIdx];
+      const rhythmScore = street.factors.find((f) => f.label === 'Ritmo de marcha')?.score || 2;
+      const continuityScore = street.factors.find((f) => f.label === 'Continuidad de paso')?.score || 2;
+
+      const banner = document.getElementById('walk-status-banner');
+      if (rhythmScore >= 4) {
+        banner.textContent = `Paso fluido y continuo (${rhythmScore}/5): ritmo constante sin detenciones en ${street.name}`;
+      } else if (rhythmScore === 3) {
+        banner.textContent = `Paso moderado (${rhythmScore}/5): avance regular con pausas breves por obstáculos en ${street.name}`;
+      } else {
+        banner.textContent = `Paso interrumpido (${rhythmScore}/5): frenadas frecuentes por desniveles o cortes en ${street.name}`;
+      }
+
+      // Ruta de nodos en la retícula 3x3
+      const waypoints = continuityScore >= 4
+        ? [[48, 48], [100, 48], [152, 48], [152, 100], [100, 100], [100, 152], [152, 152], [48, 152], [48, 100], [48, 48]]
+        : [[48, 48], [100, 48], [100, 100], [48, 152], [152, 152], [48, 48]];
+
+      const speed = 0.00055 + rhythmScore * 0.00038;
+      let progress = 0;
+      let lastTime = performance.now();
+
+      const stepWalk = (now) => {
+        if (!isWalking) return;
+        const dt = now - lastTime;
+        lastTime = now;
+
+        // En calles con bajo ritmo, el paso se frena al acercarse a cada nodo
+        const localFrac = progress % 1;
+        const pauseFactor = rhythmScore <= 2 && (localFrac < 0.24 || localFrac > 0.76) ? 0.22 : 1;
+        progress += dt * speed * pauseFactor;
+
+        const segCount = waypoints.length - 1;
+        const totalPos = progress % segCount;
+        const segIdx = Math.floor(totalPos);
+        const t = totalPos - segIdx;
+        const [x1, y1] = waypoints[segIdx];
+        const [x2, y2] = waypoints[segIdx + 1];
+
+        // Leve vibración lateral si la estabilidad del pavimento es baja
+        const jitter = continuityScore <= 2 ? Math.sin(now * 0.035) * 2.4 : 0;
+        const cx = x1 + (x2 - x1) * t + jitter;
+        const cy = y1 + (y2 - y1) * t;
+
+        const dot = document.getElementById('walk-pulse-group');
+        if (dot) {
+          dot.setAttribute('transform', `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})`);
+        }
+        walkAnimFrame = requestAnimationFrame(stepWalk);
+      };
+
+      walkAnimFrame = requestAnimationFrame(stepWalk);
+    }
+
+    function toggleXrayGrid() {
+      const stage = document.getElementById('exploded-stage');
+      const btn = document.getElementById('toggle-xray-btn');
+      const active = stage.classList.toggle('is-xray');
+      btn.classList.toggle('is-active', active);
+    }
+
     function populateBreakdown(streetIdx) {
+      stopWalkSimulation();
       selectedStreetIdx = streetIdx;
       const street = STREETS_DATA[streetIdx];
       selectedCountry = street.country;
@@ -2030,11 +2414,15 @@
       document.getElementById('bd-street-name').textContent = `Baldosa · ${street.name}`;
       document.getElementById('bd-verdict').textContent = street.verdict;
       document.getElementById('bd-streetview-link').href = street.streetViewUrl;
+      document.getElementById('walk-status-banner').textContent = 'Mueve el cursor sobre la baldosa para explorar sus 4 capas en perspectiva 3D';
 
       const stage = document.getElementById('exploded-stage');
       stage.classList.add('is-exploded');
-      stage.innerHTML = buildParametricTileSVG(street, streetIdx, false);
-      document.getElementById('toggle-explode-btn').textContent = 'Encajar capas de esta baldosa';
+      stage.classList.remove('is-xray');
+      document.getElementById('toggle-xray-btn').classList.remove('is-active');
+      stage.innerHTML = buildParametricTileSVG(street, streetIdx, false, true);
+      attach3DParallax(stage, 10, 12);
+      document.getElementById('toggle-explode-btn').textContent = 'Encajar capas';
 
       const barsContainer = document.getElementById('bd-bars');
       barsContainer.innerHTML = '';
@@ -2063,7 +2451,7 @@
         const shape = document.createElement('div');
         shape.className = 'factor-shape';
         shape.style.backgroundColor = factor.color;
-        shape.style.width = factor.score === 1 ? '20px' : `${factor.score * 20}%`;
+        shape.style.width = factor.score === 1 ? '22px' : `${factor.score * 20}%`;
 
         track.appendChild(shape);
 
@@ -2094,7 +2482,7 @@
       const stage = document.getElementById('exploded-stage');
       const btn = document.getElementById('toggle-explode-btn');
       const exploded = stage.classList.toggle('is-exploded');
-      btn.textContent = exploded ? 'Encajar capas de esta baldosa' : 'Desglosar capas de esta baldosa';
+      btn.textContent = exploded ? 'Encajar capas' : 'Desglosar capas';
     }
 
     function highlightLayer(layerIdx) {
@@ -2109,19 +2497,37 @@
       });
     }
 
+    /* ======================================================
+       VISTA 5: COMPARADOR + SUPERPOSICIÓN FANTASMA
+       ====================================================== */
+    function toggleGhostOverlay() {
+      const arena = document.getElementById('compare-arena-side');
+      const ghostStage = document.getElementById('ghost-fusion-stage');
+      const showGhost = !ghostStage.classList.contains('is-visible');
+
+      arena.style.display = showGhost ? 'none' : 'grid';
+      ghostStage.classList.toggle('is-visible', showGhost);
+    }
+
     function renderComparison() {
       const idxCl = Number(document.getElementById('select-chile').value);
       const idxAr = Number(document.getElementById('select-arg').value);
 
       renderCompareSide(idxCl, 'compare-tile-cl', 'compare-bars-cl', 'compare-sv-cl');
       renderCompareSide(idxAr, 'compare-tile-ar', 'compare-bars-ar', 'compare-sv-ar');
+
+      const streetCl = STREETS_DATA[idxCl];
+      const streetAr = STREETS_DATA[idxAr];
+      document.getElementById('ghost-layer-cl').innerHTML = buildParametricTileSVG(streetCl, idxCl, false, false);
+      document.getElementById('ghost-layer-ar').innerHTML = buildParametricTileSVG(streetAr, idxAr, false, false);
+      document.getElementById('ghost-caption').textContent = `Fusión directa: ${streetCl.name} (Valparaíso) + ${streetAr.name} (Buenos Aires)`;
     }
 
     function renderCompareSide(streetIdx, tileBoxId, barsBoxId, svLinkId) {
       const street = STREETS_DATA[streetIdx];
       const tileBox = document.getElementById(tileBoxId);
       tileBox.innerHTML = '';
-      tileBox.appendChild(createTileNode(streetIdx, null, false));
+      tileBox.appendChild(createTileNode(streetIdx, null, false, true));
 
       document.getElementById(svLinkId).href = street.streetViewUrl;
 
@@ -2133,7 +2539,7 @@
         row.innerHTML = `
           <span>${f.label}</span>
           <div>
-            <div class="mini-bar-pill" style="background:${f.color}; width:${f.score === 1 ? '13px' : (f.score * 20) + '%'};"></div>
+            <div class="mini-bar-pill" style="background:${f.color}; width:${f.score === 1 ? '14px' : (f.score * 20) + '%'};"></div>
           </div>
           <span style="text-align:right; font-weight:900;">${f.score}/5</span>
         `;
@@ -2144,6 +2550,7 @@
     function goToView(num) {
       if (num < 1) num = 1;
       if (num > 6) num = 6;
+      stopWalkSimulation();
       currentView = num;
 
       if (num === 1 || num === 2) {
@@ -2153,6 +2560,8 @@
       } else if (num === 4) {
         populateBreakdown(selectedStreetIdx);
       } else if (num === 5) {
+        document.getElementById('compare-arena-side').style.display = 'grid';
+        document.getElementById('ghost-fusion-stage').classList.remove('is-visible');
         renderComparison();
       }
 
