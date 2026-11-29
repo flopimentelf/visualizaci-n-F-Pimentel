@@ -42,14 +42,77 @@
     }
 
     /* ======================================================
-       BOTÓN PEQUEÑO "ABOUT" EN ESQUINA + PESTAÑA DESPLEGABLE
+       BARRA SUPERIOR DERECHA: CONTADOR DE PERSONAS + ABOUT
        ====================================================== */
-    .about-corner-btn {
+    .top-right-controls {
       position: fixed;
-      top: 16px;
+      top: 14px;
       right: 22px;
       z-index: 90;
-      padding: 0.42rem 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .people-hud-pill {
+      display: none;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #111111;
+      border-radius: 999px;
+      padding: 0.28rem 0.85rem 0.28rem 0.35rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .people-hud-pill.is-visible {
+      display: inline-flex;
+    }
+
+    .people-hud-pill:hover {
+      background: #f4f6fb;
+      transform: translateY(-1px);
+    }
+
+    .people-hud-mini-grid {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid #d5d8e0;
+    }
+
+    .people-hud-mini-grid svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .people-hud-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.15;
+    }
+
+    .people-hud-label {
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #17469E;
+    }
+
+    .people-hud-count {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #0a0a0a;
+    }
+
+    .about-corner-btn {
+      padding: 0.44rem 0.96rem;
       border-radius: 999px;
       border: 1.5px solid #111111;
       background: rgba(255, 255, 255, 0.94);
@@ -72,6 +135,68 @@
       color: #ffffff;
     }
 
+    /* ======================================================
+       PANEL DESPLEGABLE DE PERSONAS (ESTILO RETÍCULA GEOMÉTRICA)
+       ====================================================== */
+    .people-popover-card {
+      position: fixed;
+      top: 62px;
+      right: 22px;
+      width: min(360px, 90vw);
+      background: #ffffff;
+      border: 1.5px solid #111111;
+      border-radius: 22px;
+      padding: 1.15rem;
+      z-index: 94;
+      display: none;
+      flex-direction: column;
+      gap: 0.85rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .people-popover-card.is-open {
+      display: flex;
+    }
+
+    .people-popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .people-popover-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #17469E;
+    }
+
+    .people-mosaic-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e4ea;
+      background: #f4f5f7;
+    }
+
+    .people-mosaic-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .people-popover-desc {
+      font-size: 0.8rem;
+      line-height: 1.48;
+      font-weight: 600;
+      color: #222;
+    }
+
+    /* ======================================================
+       PESTAÑA LATERAL DESPLEGABLE "ABOUT"
+       ====================================================== */
     .about-drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -323,7 +448,6 @@
       z-index: 10;
     }
 
-    /* VISTA 1: CONJUNTO GRANDE DE 8 BALDOSAS + ABOUT */
     .view.active.view-intro {
       display: grid !important;
       grid-template-columns: minmax(320px, 42vh) minmax(0, 820px);
@@ -332,7 +456,6 @@
       gap: 4vw;
     }
 
-    /* VISTA 2: DOS BLOQUES GIGANTES CHILE | ARGENTINA */
     .view.active.view-countries {
       display: grid !important;
       grid-template-columns: 1fr 2px 1fr;
@@ -342,17 +465,15 @@
       padding: 2.5vh 2.5vw 82px 2.5vw;
     }
 
-    /* VISTA 3: 4 CALLES DE LA RUTA OCUPANDO EL ANCHO COMPLETO */
     .view.active.view-streets {
       display: flex !important;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2.2vh;
+      gap: 2vh;
       padding: 2.5vh 2.5vw 82px 2.5vw;
     }
 
-    /* VISTA 4: DESGLOSE INMERSIVO DE CAPAS + SIMULADOR + RAYOS X */
     .view.active.view-breakdown {
       display: grid !important;
       grid-template-columns: 1.05fr 1.15fr;
@@ -363,7 +484,6 @@
       margin: 0 auto;
     }
 
-    /* VISTA 5: COMPARADOR BILATERAL + SUPERPOSICIÓN FANTASMA */
     .view.active.view-compare {
       display: flex !important;
       flex-direction: column;
@@ -373,7 +493,6 @@
       padding: 2.2vh 2.5vw 82px 2.5vw;
     }
 
-    /* VISTA 6: SÍNTESIS DE HALLAZGOS DE GRAN ESCALA */
     .view.active.view-synthesis {
       display: flex !important;
       flex-direction: column;
@@ -579,7 +698,7 @@
       color: #ffffff;
     }
 
-    /* --- VISTA 2: CONJUNTO CHILE | CONJUNTO ARGENTINA DE GRAN ESCALA --- */
+    /* --- VISTA 2: CONJUNTO CHILE | CONJUNTO ARGENTINA SELECCIONABLES --- */
     .divider-line {
       width: 2px;
       height: 76vh;
@@ -592,11 +711,19 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.5vh;
-      padding: 1vh 2vw;
+      gap: 1.4vh;
+      padding: 1.4vh 2vw;
       width: 100%;
       max-width: 620px;
       text-align: center;
+      border-radius: 34px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .country-panel:hover {
+      background: #fafafa;
+      transform: translateY(-4px);
     }
 
     .country-grid-4 {
@@ -607,7 +734,7 @@
       border-radius: 32px;
       background: #f6f6f8;
       border: 1px solid #e6e6eb;
-      width: min(37vw, 49vh);
+      width: min(36vw, 47vh);
       aspect-ratio: 1 / 1;
       overflow: visible;
     }
@@ -637,7 +764,7 @@
       border: 1px solid #d8e1f5;
     }
 
-    /* --- VISTA 3: SEPARACIÓN POR CALLES + ORDENAMIENTO FLIP --- */
+    /* --- VISTA 3: SEPARACIÓN POR CALLES + STREET VIEW + PERSONAS --- */
     .streets-controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -688,30 +815,30 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #17469E;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
     }
 
     .streets-header h2 {
-      font-size: clamp(1.65rem, 2.7vw, 2.5rem);
+      font-size: clamp(1.55rem, 2.5vw, 2.35rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -0.025em;
     }
 
     .streets-header p {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: #333;
-      margin-top: 0.3rem;
-      line-height: 1.45;
+      margin-top: 0.25rem;
+      line-height: 1.4;
     }
 
     .streets-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 2vw;
+      gap: 1.8vw;
       width: 100%;
-      max-width: 1480px;
+      max-width: 1500px;
       justify-items: center;
     }
 
@@ -719,11 +846,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.85vh;
+      gap: 0.65vh;
       cursor: pointer;
       width: 100%;
       max-width: 330px;
-      padding: 0.85rem;
+      padding: 0.75rem;
       border-radius: 26px;
       border: 2px solid transparent;
       transition: border-color 0.25s ease, background 0.25s ease;
@@ -735,11 +862,11 @@
     }
 
     .street-item .tile-unit {
-      width: 100%;
+      width: 92%;
     }
 
     .street-tile-tag {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -747,20 +874,58 @@
     }
 
     .street-label {
-      font-size: clamp(1.05rem, 1.55vw, 1.45rem);
+      font-size: clamp(1rem, 1.45vw, 1.38rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       text-align: center;
     }
 
     .street-rank-badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 0.28rem 0.78rem;
+      padding: 0.24rem 0.74rem;
       border-radius: 999px;
       background: #f0f0f2;
       color: #222;
       text-align: center;
+    }
+
+    .street-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.2rem;
+    }
+
+    .mini-card-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.36rem 0.75rem;
+      border-radius: 999px;
+      border: 1.5px solid #111;
+      background: #fff;
+      color: #111;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mini-card-btn:hover {
+      background: #111;
+      color: #fff;
+    }
+
+    .mini-card-btn.is-solid {
+      background: #111;
+      color: #fff;
+    }
+
+    .mini-card-btn.is-solid:hover {
+      background: #17469E;
+      border-color: #17469E;
     }
 
     /* --- VISTA 4: DESGLOSE INTERACTIVO + SIMULADOR + RAYOS X --- */
@@ -1128,7 +1293,7 @@
     }
 
     /* ======================================================
-       BARRA INFERIOR DE NAVEGACIÓN (ÚNICA VÍA DE AVANCE/RETORNO)
+       BARRA INFERIOR DE NAVEGACIÓN
        ====================================================== */
     .wizard-nav {
       position: fixed;
@@ -1184,20 +1349,25 @@
     .step-pills {
       display: flex;
       gap: 6px;
+    }
+
+    .step-pills.is-locked {
       pointer-events: none;
     }
 
     .step-pill {
-      width: 22px;
-      height: 5px;
+      width: 24px;
+      height: 7px;
       border-radius: 999px;
       background: #e2e2e2;
+      border: none;
+      cursor: pointer;
       transition: background 0.3s ease, width 0.3s ease;
     }
 
     .step-pill.active {
       background: #0a0a0a;
-      width: 34px;
+      width: 36px;
     }
 
     @media (max-width: 960px) {
@@ -1234,10 +1404,30 @@
 </head>
 <body>
 
-  <!-- BOTÓN PEQUEÑO EN LA ESQUINA SUPERIOR DERECHA PARA ABRIR EL ABOUT DE CADA PÁGINA -->
-  <button type="button" class="about-corner-btn" id="about-corner-btn" onclick="toggleAboutDrawer()" aria-expanded="false">
-    <span>About</span>
-  </button>
+  <!-- BARRA SUPERIOR DERECHA: CONTADOR DE PERSONAS (EN ZONA DE CALLES) + BOTÓN ABOUT -->
+  <div class="top-right-controls">
+    <button type="button" class="people-hud-pill" id="people-hud-pill" onclick="togglePeoplePopover()" title="Ver visualización de personas que eligieron esta calle">
+      <div class="people-hud-mini-grid" id="people-hud-mini-grid"></div>
+      <div class="people-hud-text">
+        <span class="people-hud-label" id="people-hud-street">Serrano</span>
+        <span class="people-hud-count" id="people-hud-count">14 / 25 personas</span>
+      </div>
+    </button>
+
+    <button type="button" class="about-corner-btn" id="about-corner-btn" onclick="toggleAboutDrawer()" aria-expanded="false">
+      <span>About</span>
+    </button>
+  </div>
+
+  <!-- TARJETA DESPLEGABLE CON RETÍCULA DE SILUETAS DE PERSONAS (ESTILO MODULAR 5x5) -->
+  <aside class="people-popover-card" id="people-popover-card">
+    <div class="people-popover-header">
+      <span class="people-popover-title" id="people-popover-title">Preferencia · 14 de 25 personas</span>
+      <button type="button" class="about-close-btn" onclick="closePeoplePopover()" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="people-mosaic-box" id="people-mosaic-box"></div>
+    <p class="people-popover-desc" id="people-popover-desc"></p>
+  </aside>
 
   <!-- PESTAÑA LATERAL DESPLEGABLE CON EXPLICACIÓN DE LA PÁGINA ACTUAL -->
   <div class="about-drawer-backdrop" id="about-backdrop" onclick="closeAboutDrawer()"></div>
@@ -1272,7 +1462,7 @@
           <div class="about-card">
             <span class="about-card-title">Una ruta de 4 calles por país</span>
             <p>
-              Las <strong>8 calles estudiadas</strong> corresponden a <strong>4 calles de una misma ruta en Valparaíso (Chile)</strong> y <strong>4 calles de una misma ruta en Buenos Aires (Argentina)</strong>. En terreno evaluamos la materialidad del suelo y el desplazamiento peatonal para descubrir <strong>cuál de las 4 calles prefieren las personas</strong> al caminar.
+              Las <strong>8 calles estudiadas</strong> corresponden a <strong>4 calles de una misma ruta en Valparaíso (Chile)</strong> (Blanco, Serrano, Cochrane y Errázuriz) y <strong>4 calles de una misma ruta en Buenos Aires (Argentina)</strong> (Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo). Evaluamos <strong>cuál de las 4 calles prefieren las personas</strong> al caminar.
             </p>
           </div>
           <div class="about-card">
@@ -1284,7 +1474,7 @@
         </div>
 
         <div class="route-preference-strip reveal-text" style="animation-delay: 2.75s;">
-          <strong>Preferencia en cada ruta:</strong> En la ruta de Valparaíso (Serrano, Cochrane, Blanco, Errázuriz), las personas prefieren <strong>Serrano</strong> por su pavimento estable y continuo. En la ruta de Buenos Aires (Av. Colón, Azopardo, Av. Huergo, Av. Alicia Moreau de Justo), prefieren <strong>Av. Alicia Moreau de Justo</strong>.
+          <strong>Preferencia en cada ruta:</strong> En la ruta de Valparaíso (Blanco → Serrano → Cochrane → Errázuriz), las personas prefieren <strong>Serrano</strong> (14 de 25 personas). En la ruta de Buenos Aires (Av. Colón → Azopardo → Av. Huergo → Av. Alicia Moreau de Justo), prefieren <strong>Av. Alicia Moreau de Justo</strong> (15 de 25 personas).
         </div>
 
         <div class="legend-inline reveal-text" style="animation-delay: 2.9s;">
@@ -1293,31 +1483,31 @@
         </div>
 
         <p class="nav-hint-note reveal-text" style="animation-delay: 3.05s;">
-          Usa únicamente los botones <strong>← Anterior</strong> y <strong>Siguiente →</strong> en la barra inferior para avanzar o volver entre páginas.
+          Pulsa <strong>Siguiente →</strong> para entrar al recorrido; a partir de la segunda página podrás seleccionar libremente países, calles y etapas.
         </p>
       </div>
     </section>
 
-    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA DE GRAN ESCALA -->
+    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA SELECCIONABLES -->
     <section class="view view-countries" id="view-2">
-      <div class="country-panel">
+      <div class="country-panel" onclick="openCountryStreets('CHILE')">
         <div class="country-grid-4" id="country-grid-chile"></div>
         <h2 class="country-title">CHILE</h2>
-        <p class="country-sub">Ruta Valparaíso · 4 calles: Serrano, Cochrane, Blanco y Errázuriz</p>
-        <span class="country-pref-pill">★ Calle preferida de la ruta: Serrano</span>
+        <p class="country-sub">Ruta Valparaíso · Blanco, Serrano, Cochrane y Errázuriz</p>
+        <span class="country-pref-pill">★ Preferida: Serrano (14/25 personas) · Clic para abrir ruta</span>
       </div>
 
       <div class="divider-line"></div>
 
-      <div class="country-panel">
+      <div class="country-panel" onclick="openCountryStreets('ARGENTINA')">
         <div class="country-grid-4" id="country-grid-argentina"></div>
         <h2 class="country-title">ARGENTINA</h2>
-        <p class="country-sub">Ruta Buenos Aires · 4 calles: Av. Colón, Azopardo, Av. Huergo y Av. Alicia</p>
-        <span class="country-pref-pill">★ Calle preferida de la ruta: Av. Alicia Moreau de Justo</span>
+        <p class="country-sub">Ruta Buenos Aires · Av. Colón, Azopardo, Av. Huergo y Av. Alicia</p>
+        <span class="country-pref-pill">★ Preferida: Av. Alicia (15/25 personas) · Clic para abrir ruta</span>
       </div>
     </section>
 
-    <!-- PASO 3: SEPARACIÓN POR CALLES + REORDENAMIENTO ANIMADO FLIP -->
+    <!-- PASO 3: SEPARACIÓN POR CALLES + STREET VIEW + CONTADOR DE PERSONAS -->
     <section class="view view-streets" id="view-3">
       <div class="streets-controls-bar">
         <div class="country-switcher">
@@ -1335,7 +1525,7 @@
       <div class="streets-header">
         <div class="eyebrow" id="streets-country-eyebrow">CHILE · VALPARAÍSO</div>
         <h2>Las 4 calles que componen esta ruta y cuál prefieren las personas</h2>
-        <p>Pasa el cursor para inclinar cada baldosa en 3D con paralaje de capas, haz clic para seleccionarla y pulsa <strong>Siguiente →</strong>.</p>
+        <p>Haz clic en una baldosa para ver cuántas personas la eligieron arriba a la derecha, abrir su <strong>Street View</strong> o <strong>Desglosar</strong> sus 4 capas.</p>
       </div>
       <div class="streets-grid" id="streets-grid-container"></div>
     </section>
@@ -1379,6 +1569,9 @@
           <a class="btn-primary" id="bd-streetview-link" href="#" target="_blank" rel="noopener noreferrer">
             Observar esta calle en Google Street View ↗
           </a>
+          <button type="button" class="btn-outline" onclick="togglePeoplePopover()">
+            Ver personas que la eligieron
+          </button>
         </div>
       </div>
     </section>
@@ -1393,10 +1586,10 @@
       <div class="compare-arena" id="compare-arena-side">
         <div class="compare-card">
           <select class="compare-select" id="select-chile" onchange="renderComparison()">
-            <option value="0">Baldosa Serrano (Valparaíso — Preferida)</option>
-            <option value="1">Baldosa Cochrane (Valparaíso)</option>
-            <option value="2">Baldosa Blanco (Valparaíso)</option>
-            <option value="3">Baldosa Errázuriz (Valparaíso — Menos preferida)</option>
+            <option value="1">Baldosa Serrano (Valparaíso — Preferida · 14/25)</option>
+            <option value="2">Baldosa Cochrane (Valparaíso · 6/25)</option>
+            <option value="0">Baldosa Blanco (Valparaíso · 3/25)</option>
+            <option value="3">Baldosa Errázuriz (Valparaíso — Menos preferida · 2/25)</option>
           </select>
           <div class="compare-tile-box" id="compare-tile-cl"></div>
           <div class="compare-bars" id="compare-bars-cl"></div>
@@ -1412,10 +1605,10 @@
 
         <div class="compare-card">
           <select class="compare-select" id="select-arg" onchange="renderComparison()">
-            <option value="7">Baldosa Av. Alicia Moreau de Justo (Buenos Aires — Preferida)</option>
-            <option value="4">Baldosa Av. Colón (Buenos Aires)</option>
-            <option value="6">Baldosa Av. Huergo (Buenos Aires)</option>
-            <option value="5">Baldosa Azopardo (Buenos Aires — Menos preferida)</option>
+            <option value="7">Baldosa Av. Alicia Moreau de Justo (Buenos Aires — Preferida · 15/25)</option>
+            <option value="4">Baldosa Av. Colón (Buenos Aires · 6/25)</option>
+            <option value="6">Baldosa Av. Huergo (Buenos Aires · 3/25)</option>
+            <option value="5">Baldosa Azopardo (Buenos Aires — Menos preferida · 1/25)</option>
           </select>
           <div class="compare-tile-box" id="compare-tile-ar"></div>
           <div class="compare-bars" id="compare-bars-ar"></div>
@@ -1460,18 +1653,18 @@
     </section>
   </main>
 
-  <!-- ÚNICA BARRA DE NAVEGACIÓN ENTRE PÁGINAS (ANTERIOR / SIGUIENTE) -->
+  <!-- BARRA INFERIOR DE NAVEGACIÓN -->
   <footer class="wizard-nav">
     <button type="button" class="nav-btn" id="btn-prev" onclick="prevView()" disabled>← Anterior</button>
     <div class="step-indicator">
       <span id="step-label">01 · Ruta de 8 Baldosas</span>
-      <div class="step-pills" aria-hidden="true">
-        <div class="step-pill active"></div>
-        <div class="step-pill"></div>
-        <div class="step-pill"></div>
-        <div class="step-pill"></div>
-        <div class="step-pill"></div>
-        <div class="step-pill"></div>
+      <div class="step-pills is-locked" id="step-pills-container">
+        <button type="button" class="step-pill active" onclick="goToView(1)" title="01 · Portada"></button>
+        <button type="button" class="step-pill" onclick="goToView(2)" title="02 · Chile vs Argentina"></button>
+        <button type="button" class="step-pill" onclick="goToView(3)" title="03 · 4 Calles de la Ruta"></button>
+        <button type="button" class="step-pill" onclick="goToView(4)" title="04 · Desglose de Capas"></button>
+        <button type="button" class="step-pill" onclick="goToView(5)" title="05 · Comparar Rutas"></button>
+        <button type="button" class="step-pill" onclick="goToView(6)" title="06 · Síntesis"></button>
       </div>
     </div>
     <button type="button" class="nav-btn" id="btn-next" onclick="nextView()">Siguiente →</button>
@@ -1483,46 +1676,46 @@
         step: 'PÁGINA 01 DE 06 · PORTADA E INVESTIGACIÓN',
         title: '8 calles: una ruta de 4 calles en cada país',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Las 8 baldosas del estudio, organizadas como <strong>4 calles de una misma ruta en Valparaíso (Chile)</strong> y <strong>4 calles de una misma ruta en Buenos Aires (Argentina)</strong>.',
-          '<strong>Objetivo del estudio:</strong> Analizar la transitabilidad física de cada tramo para identificar <strong>cuál de las 4 calles prefieren las personas</strong>. Las baldosas más densas y entrelazadas corresponden a las calles preferidas (Serrano en Chile y Av. Alicia Moreau de Justo en Argentina).'
+          '<strong>¿Qué estás viendo?</strong> Las 8 baldosas del estudio, organizadas en su orden real de recorrido: <strong>Chile (Blanco, Serrano, Cochrane, Errázuriz)</strong> y <strong>Argentina (Av. Colón, Azopardo, Av. Huergo, Av. Alicia Moreau de Justo)</strong>.',
+          '<strong>Preferencia peatonal:</strong> En cada ruta evaluamos 25 personas para saber cuál calle prefieren caminar: <strong>Serrano</strong> lidera en Valparaíso (14/25) y <strong>Av. Alicia Moreau de Justo</strong> en Buenos Aires (15/25).'
         ],
-        box: 'Navegación: Usa "Siguiente →" para comparar ambas rutas por país, y "← Anterior" para regresar cuando quieras.'
+        box: 'Pulsa "Siguiente →" para avanzar. A partir de la página 2 también podrás hacer clic directamente en cualquier país, calle o etapa.'
       },
       2: {
         step: 'PÁGINA 02 DE 06 · RUTA CHILE VS. RUTA ARGENTINA',
         title: 'Dos rutas urbanas de 4 calles y sus favoritas',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> A la izquierda, las 4 baldosas de la ruta estudiada en Valparaíso (Serrano, Cochrane, Blanco y Errázuriz); a la derecha, las 4 baldosas de la ruta en Buenos Aires (Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo).',
-          '<strong>Preferencia peatonal:</strong> Dentro de la ruta chilena las personas eligen mayoritariamente <strong>Serrano</strong> por su continuidad y estabilidad; dentro de la ruta argentina eligen <strong>Av. Alicia Moreau de Justo</strong> por su vereda nivelada y sin interrupciones.'
+          '<strong>¿Qué estás viendo?</strong> A la izquierda, las 4 baldosas de la ruta en Valparaíso (Blanco, Serrano, Cochrane, Errázuriz); a la derecha, las 4 baldosas de la ruta en Buenos Aires (Av. Colón, Azopardo, Av. Huergo, Av. Alicia Moreau de Justo).',
+          '<strong>Interacción:</strong> Haz clic directamente sobre el bloque de <strong>CHILE</strong> o de <strong>ARGENTINA</strong> (o usa las píldoras inferiores) para explorar las calles de esa ruta.'
         ],
-        box: 'Pulsa "← Anterior" para volver a la portada o "Siguiente →" para separar las 4 calles de cada ruta.'
+        box: 'Cada bloque muestra las 4 calles en su orden de recorrido dentro de la ciudad.'
       },
       3: {
         step: 'PÁGINA 03 DE 06 · LAS 4 CALLES DE LA RUTA',
-        title: 'Comparación y reordenamiento de las 4 calles',
+        title: 'Cantidad de personas, Street View y orden de ruta',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Las 4 calles de la ruta seleccionada a gran escala, con inclinación 3D magnética y paralaje de capas al mover el cursor.',
-          '<strong>Interacción:</strong> Usa las píldoras superiores para reordenar dinámicamente las 4 baldosas según <em>Orden de ruta</em>, <em>Preferencia</em>, <em>Continuidad</em> o <em>Pavimento</em>, haz clic en una baldosa y pulsa <strong>Siguiente →</strong>.'
+          '<strong>¿Qué estás viendo?</strong> Las 4 calles de la ruta en su orden real, con botón directo a <strong>Street View ↗</strong> y botón <strong>Desglosar</strong> en cada tarjeta.',
+          '<strong>Cantidad de personas:</strong> Arriba a la derecha, junto a <em>About</em>, aparece cuántas personas de las 25 encuestadas eligieron la calle seleccionada, representado con la retícula modular de siluetas.'
         ],
-        box: 'Observa el contraste de densidad entre la calle preferida de la ruta y la más fragmentada.'
+        box: 'Haz clic en la pastilla de personas arriba a la derecha para desplegar la retícula completa de encuestados.'
       },
       4: {
         step: 'PÁGINA 04 DE 06 · DESGLOSE POR CAPAS + SIMULADOR',
         title: 'Anatomía densa, Simulador de Caminata y Rayos X',
         paragraphs: [
           '<strong>¿Qué estás viendo?</strong> La baldosa seleccionada descompuesta en sus 4 capas encajadas sobre la retícula 3×3.',
-          '<strong>Herramientas interactivas:</strong> Pulsa <strong>▶ Simular caminata</strong> para ver cómo un peatón recorre la baldosa según la fluidez real de esa calle, activa <strong>⊞ Rayos X 3×3</strong> para ver las cotas arquitectónicas, o usa <strong>Encajar capas</strong>.'
+          '<strong>Herramientas interactivas:</strong> Usa <strong>▶ Simular caminata</strong>, <strong>⊞ Rayos X 3×3</strong>, <strong>Encajar capas</strong> o abre el enlace directo a <strong>Google Street View ↗</strong>.'
         ],
-        box: 'Puedes abrir Google Street View para contrastar la baldosa con la vereda real.'
+        box: 'También puedes revisar la retícula de personas que eligieron esta calle en la esquina superior derecha.'
       },
       5: {
         step: 'PÁGINA 05 DE 06 · CONTRASTE BILATERAL',
         title: 'Comparador directo y Superposición Fantasma',
         paragraphs: [
           '<strong>¿Qué estás viendo?</strong> Un contraste directo entre una calle de la ruta de Valparaíso y una calle de la ruta de Buenos Aires.',
-          '<strong>Superposición Fantasma:</strong> Pulsa el botón central <strong>Superponer baldosas</strong> para fusionar ambas piezas en una sola retícula translúcida y detectar al instante qué calle ofrece mayor masa y continuidad.'
+          '<strong>Superposición Fantasma:</strong> Pulsa el botón central <strong>Superponer baldosas</strong> para fusionar ambas piezas en una sola retícula translúcida.'
         ],
-        box: 'Las barras horizontales reflejan exactamente el peso y la densidad de cada capa dentro de la baldosa.'
+        box: 'Cada lado incluye su enlace directo a Google Street View.'
       },
       6: {
         step: 'PÁGINA 06 DE 06 · SÍNTESIS DE HALLAZGOS',
@@ -1531,106 +1724,24 @@
           '<strong>¿Qué estás viendo?</strong> Los tres indicadores cuantitativos que explican la preferencia peatonal dentro de cada ruta de 4 calles.',
           '<strong>Hallazgo central:</strong> La continuidad del paso (59%) y la estabilidad del relieve (39%) determinan qué calle eligen las personas al recorrer la ruta.'
         ],
-        box: 'Puedes retroceder a cualquier vista anterior usando el botón "← Anterior".'
+        box: 'Puedes volver a cualquier página anterior desde la barra inferior.'
       }
     };
 
+    // ORDEN EXACTO DE RUTA Y ENLACES DE STREET VIEW VERIFICADOS
     const STREETS_DATA = [
-      {
-        id: 'serrano',
-        name: 'Serrano',
-        tileTitle: 'Baldosa Serrano · Calle preferida de la ruta',
-        country: 'CHILE',
-        city: 'Valparaíso',
-        rankLabel: '★ Calle preferida de la ruta en Valparaíso · Tránsito continuo y estable',
-        tier: 'favorite',
-        preferenceRank: 1,
-        streetViewUrl: 'https://maps.app.goo.gl/6fCYt9k6tYcsMVT28',
-        verdict: 'Es la calle que las personas prefieren dentro de la ruta de Valparaíso: el tramo Cochrane–Serrano–Plaza Sotomayor presenta baldosas modulares estables (4/5), continuidad casi total (5/5) y un ritmo de marcha constante con muy bajo esfuerzo físico.',
-        factors: [
-          {
-            label: 'Continuidad de paso',
-            score: 5,
-            color: '#17469E',
-            note: 'Desplazamiento continuo (5/5) hasta Plaza Sotomayor sin cortes estructurales.'
-          },
-          {
-            label: 'Estado del pavimento',
-            score: 4,
-            color: '#7D60AC',
-            note: 'Baldosas modulares regulares (4/5) con buen mantenimiento general.'
-          },
-          {
-            label: 'Estabilidad y relieve',
-            score: 4,
-            color: '#533B6B',
-            note: 'Relieve leve/plano (4/5) que permite caminar sin mirar constantemente el suelo.'
-          },
-          {
-            label: 'Ritmo de marcha',
-            score: 4,
-            color: '#0D9488',
-            note: 'Ritmo constante (4/5) con esfuerzo físico muy bajo.'
-          }
-        ],
-        soilMetrics: [
-          { label: 'Materialidad', value: 'Baldosas modulares / Adoquín' },
-          { label: 'Desniveles / Hoyos', value: 'Mínimos (relieve leve)' },
-          { label: 'Atención al suelo', value: 'Ocasional (2/5)' }
-        ]
-      },
-      {
-        id: 'cochrane',
-        name: 'Cochrane',
-        tileTitle: 'Baldosa Cochrane · Segunda opción de la ruta',
-        country: 'CHILE',
-        city: 'Valparaíso',
-        rankLabel: '2ª preferencia en la ruta · Buen pavimento con desvíos puntuales',
-        tier: 'high',
-        preferenceRank: 2,
-        streetViewUrl: 'https://maps.app.goo.gl/Vrhyu1xL6DeJKfhn6',
-        verdict: 'Segunda calle más elegida de la ruta chilena: muestra una baldosa larga y regular (estado 4/5 y continuidad 4/5 en el tramo Blanco–Cochrane), pero los peatones realizan desvíos puntuales al esquivar carteles y personas esperando locomoción.',
-        factors: [
-          {
-            label: 'Continuidad de paso',
-            score: 4,
-            color: '#FF166B',
-            note: 'Casi continua (4/5), afectada solo por carteles comerciales en vereda.'
-          },
-          {
-            label: 'Estado del pavimento',
-            score: 4,
-            color: '#D90404',
-            note: 'Superficie regular en baldosa y hormigón (4/5).'
-          },
-          {
-            label: 'Estabilidad y relieve',
-            score: 2,
-            color: '#6E0202',
-            note: 'Presencia puntual de charcos y bordes en esquinas (2/5).'
-          },
-          {
-            label: 'Ritmo de marcha',
-            score: 3,
-            color: '#FF5C9D',
-            note: 'Ritmo variable (3/5) por pausas frente a locales y paraderos.'
-          }
-        ],
-        soilMetrics: [
-          { label: 'Materialidad', value: 'Baldosa / Hormigón' },
-          { label: 'Pausas / Desvíos', value: '5 desvíos por carteles' },
-          { label: 'Ancho efectivo', value: '3 personas lado a lado' }
-        ]
-      },
+      // --- CHILE: 1) BLANCO, 2) SERRANO, 3) COCHRANE, 4) ERRÁZURIZ ---
       {
         id: 'blanco',
         name: 'Blanco',
-        tileTitle: 'Baldosa Blanco · Tercera opción de la ruta',
+        tileTitle: 'Baldosa Blanco · Tramo 01 de la ruta',
         country: 'CHILE',
         city: 'Valparaíso',
-        rankLabel: '3ª preferencia en la ruta · Encuentros mixtos de material',
+        rankLabel: '3ª preferencia en la ruta · 3 de 25 personas la eligieron',
         tier: 'medium',
         preferenceRank: 3,
+        peopleCount: 3,
+        peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/cZUd2sDM6ShNTMep8',
         verdict: 'En el eje San Martín–Blanco–Cochrane la vereda es ancha, pero la baldosa se corta por 3 a 4 cambios bruscos de material (baldosa, adoquín, asfalto), rejillas de alcantarillado y falta de pintura visible en pasos cebra.',
         factors: [
@@ -1666,16 +1777,108 @@
         ]
       },
       {
-        id: 'errazuriz',
-        name: 'Errázuriz',
-        tileTitle: 'Baldosa Errázuriz · Menos preferida de la ruta',
+        id: 'serrano',
+        name: 'Serrano',
+        tileTitle: 'Baldosa Serrano · Tramo 02 (Preferida de la ruta)',
         country: 'CHILE',
         city: 'Valparaíso',
-        rankLabel: 'Menos preferida de la ruta · Suelo roto y tapas en desnivel',
+        rankLabel: '★ Calle preferida en Valparaíso · 14 de 25 personas la eligieron',
+        tier: 'favorite',
+        preferenceRank: 1,
+        peopleCount: 14,
+        peopleTotal: 25,
+        streetViewUrl: 'https://maps.app.goo.gl/6fCYt9k6tYcsMVT28',
+        verdict: 'Es la calle que las personas prefieren dentro de la ruta de Valparaíso (14 de 25 encuestados): el tramo Cochrane–Serrano–Plaza Sotomayor presenta baldosas modulares estables (4/5), continuidad casi total (5/5) y un ritmo de marcha constante.',
+        factors: [
+          {
+            label: 'Continuidad de paso',
+            score: 5,
+            color: '#17469E',
+            note: 'Desplazamiento continuo (5/5) hasta Plaza Sotomayor sin cortes estructurales.'
+          },
+          {
+            label: 'Estado del pavimento',
+            score: 4,
+            color: '#7D60AC',
+            note: 'Baldosas modulares regulares (4/5) con buen mantenimiento general.'
+          },
+          {
+            label: 'Estabilidad y relieve',
+            score: 4,
+            color: '#533B6B',
+            note: 'Relieve leve/plano (4/5) que permite caminar sin mirar constantemente el suelo.'
+          },
+          {
+            label: 'Ritmo de marcha',
+            score: 4,
+            color: '#0D9488',
+            note: 'Ritmo constante (4/5) con esfuerzo físico muy bajo.'
+          }
+        ],
+        soilMetrics: [
+          { label: 'Materialidad', value: 'Baldosas modulares / Adoquín' },
+          { label: 'Desniveles / Hoyos', value: 'Mínimos (relieve leve)' },
+          { label: 'Atención al suelo', value: 'Ocasional (2/5)' }
+        ]
+      },
+      {
+        id: 'cochrane',
+        name: 'Cochrane',
+        tileTitle: 'Baldosa Cochrane · Tramo 03 de la ruta',
+        country: 'CHILE',
+        city: 'Valparaíso',
+        rankLabel: '2ª preferencia en la ruta · 6 de 25 personas la eligieron',
+        tier: 'high',
+        preferenceRank: 2,
+        peopleCount: 6,
+        peopleTotal: 25,
+        streetViewUrl: 'https://maps.app.goo.gl/Vrhyu1xL6DeJKfhn6',
+        verdict: 'Segunda calle más elegida de la ruta chilena (6 de 25 personas): muestra una baldosa larga y regular (estado 4/5 y continuidad 4/5 en el tramo Blanco–Cochrane), aunque los peatones realizan desvíos puntuales frente a carteles y paraderos.',
+        factors: [
+          {
+            label: 'Continuidad de paso',
+            score: 4,
+            color: '#FF166B',
+            note: 'Casi continua (4/5), afectada solo por carteles comerciales en vereda.'
+          },
+          {
+            label: 'Estado del pavimento',
+            score: 4,
+            color: '#D90404',
+            note: 'Superficie regular en baldosa y hormigón (4/5).'
+          },
+          {
+            label: 'Estabilidad y relieve',
+            score: 2,
+            color: '#6E0202',
+            note: 'Presencia puntual de charcos y bordes en esquinas (2/5).'
+          },
+          {
+            label: 'Ritmo de marcha',
+            score: 3,
+            color: '#FF5C9D',
+            note: 'Ritmo variable (3/5) por pausas frente a locales y paraderos.'
+          }
+        ],
+        soilMetrics: [
+          { label: 'Materialidad', value: 'Baldosa / Hormigón' },
+          { label: 'Pausas / Desvíos', value: '5 desvíos por carteles' },
+          { label: 'Ancho efectivo', value: '3 personas lado a lado' }
+        ]
+      },
+      {
+        id: 'errazuriz',
+        name: 'Errázuriz',
+        tileTitle: 'Baldosa Errázuriz · Tramo 04 (Menos preferida)',
+        country: 'CHILE',
+        city: 'Valparaíso',
+        rankLabel: 'Menos preferida en la ruta · 2 de 25 personas la eligieron',
         tier: 'low',
         preferenceRank: 4,
+        peopleCount: 2,
+        peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/Htb6wgESyoiSejbh7',
-        verdict: 'Es la calle menos elegida de la ruta de Valparaíso: en el tramo Muelle–Mercado Puerto por Errázuriz se registran baldosas rotas, tapas de alcantarillado obstruidas con relieves, paso de bicicletas por la vereda y alta dificultad de tránsito.',
+        verdict: 'Es la calle menos elegida de la ruta de Valparaíso (solo 2 de 25 personas): en el tramo Muelle–Mercado Puerto por Errázuriz se registran baldosas rotas, tapas de alcantarillado obstruidas con relieves y paso de bicicletas por la vereda.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -1708,17 +1911,21 @@
           { label: 'Atención al suelo', value: 'Casi constante (5/5)' }
         ]
       },
+
+      // --- ARGENTINA: 1) AV. COLÓN, 2) AZOPARDO, 3) AV. HUERGO, 4) AV. ALICIA MOREAU DE JUSTO ---
       {
         id: 'av-colon',
         name: 'Av. Colón',
-        tileTitle: 'Baldosa Av. Colón · Segunda opción de la ruta',
+        tileTitle: 'Baldosa Av. Colón · Tramo 01 de la ruta',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: '2ª preferencia en la ruta · 9 menciones positivas de desplazamiento',
+        rankLabel: '2ª preferencia en la ruta · 6 de 25 personas la eligieron',
         tier: 'high',
         preferenceRank: 2,
+        peopleCount: 6,
+        peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/asUoqfPCDfeuxUJ88',
-        verdict: 'Segunda calle más elegida de la ruta de Buenos Aires (9 fichas positivas en transitabilidad): veredas amplias de baldosa regular que permiten un paso fluido y constante.',
+        verdict: 'Segunda calle más elegida de la ruta de Buenos Aires (6 de 25 personas y 9 fichas positivas en transitabilidad): veredas amplias de baldosa regular que permiten un paso fluido y constante.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -1754,14 +1961,16 @@
       {
         id: 'azopardo',
         name: 'Azopardo',
-        tileTitle: 'Baldosa Azopardo · Menos preferida de la ruta',
+        tileTitle: 'Baldosa Azopardo · Tramo 02 (Menos preferida)',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: 'Menos preferida de la ruta · Interrumpida y fragmentada',
+        rankLabel: 'Menos preferida en la ruta · 1 de 25 personas la eligió',
         tier: 'low',
         preferenceRank: 4,
+        peopleCount: 1,
+        peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/hgiRsd6xMvDDwm9n8',
-        verdict: 'Es la calle menos elegida de la ruta de Buenos Aires: presenta interrupciones frecuentes por accesos de carga, desniveles en el pavimento y tramos con vereda estrecha o deteriorada que frenan el paso.',
+        verdict: 'Es la calle menos elegida de la ruta de Buenos Aires (1 de 25 personas): presenta interrupciones frecuentes por accesos de carga, desniveles en el pavimento y tramos con vereda deteriorada que frenan el paso.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -1797,14 +2006,16 @@
       {
         id: 'av-huergo',
         name: 'Av. Huergo',
-        tileTitle: 'Baldosa Av. Huergo · Tercera opción de la ruta',
+        tileTitle: 'Baldosa Av. Huergo · Tramo 03 de la ruta',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: '3ª preferencia en la ruta · Vereda amplia pero con 7 fichas negativas',
+        rankLabel: '3ª preferencia en la ruta · 3 de 25 personas la eligieron',
         tier: 'medium',
         preferenceRank: 3,
+        peopleCount: 3,
+        peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/5A8HoTfw8vthg6MC9',
-        verdict: 'Tiene un corredor lineal largo (7 fichas positivas en transitabilidad), pero acumula 7 fichas negativas porque los cruces anchos y los desniveles hacia el bajo obligan a detener el ritmo de marcha.',
+        verdict: 'Tiene un corredor lineal largo (7 fichas positivas en transitabilidad), pero acumula 7 fichas negativas porque los cruces anchos y los desniveles hacia el bajo obligan a detener el ritmo de marcha (3 de 25 personas).',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -1840,14 +2051,16 @@
       {
         id: 'av-alicia',
         name: 'Av. Alicia Moreau de Justo',
-        tileTitle: 'Baldosa Av. Alicia · Calle preferida de la ruta',
+        tileTitle: 'Baldosa Av. Alicia · Tramo 04 (Preferida de la ruta)',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: '★ Calle preferida de la ruta en Buenos Aires · Máxima continuidad',
+        rankLabel: '★ Calle preferida en Buenos Aires · 15 de 25 personas la eligieron',
         tier: 'favorite',
         preferenceRank: 1,
+        peopleCount: 15,
+        peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/hUCStDVZnpPcRoke9',
-        verdict: 'Es la calle que las personas prefieren dentro de la ruta de Buenos Aires: ofrece una superficie continua, nivelada y libre de obstáculos a lo largo del dique, permitiendo caminar con un ritmo fluido y sin esfuerzo.',
+        verdict: 'Es la calle que las personas prefieren dentro de la ruta de Buenos Aires (15 de 25 encuestados): ofrece una superficie continua, nivelada y libre de obstáculos a lo largo del dique, permitiendo caminar con un ritmo fluido.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -1882,9 +2095,42 @@
       }
     ];
 
+    // Paleta geométrica de 25 siluetas modulares (5x5) inspirada en la imagen de referencia
+    const PEOPLE_SILHOUETTE_PALETTE = [
+      { head: '#0a0a0a', body: '#1264b8' },
+      { head: '#5a230b', body: '#8da9c4' },
+      { head: '#d5e5d8', body: '#092338' },
+      { head: '#2b2d3c', body: '#4b6ba8' },
+      { head: '#8c1d63', body: '#dbe7dc' },
+
+      { head: '#0b1957', body: '#9ab3cc' },
+      { head: '#2c1810', body: '#d9cbe8' },
+      { head: '#cbbce0', body: '#c8b8db' },
+      { head: '#ffc61a', body: '#23828c' },
+      { head: '#135c7a', body: '#e5e7eb' },
+
+      { head: '#8fa9c7', body: '#f3f4f6' },
+      { head: '#b34284', body: '#b8c9d9' },
+      { head: '#622370', body: '#d8cde6' },
+      { head: '#f02b2b', body: '#8973ab' },
+      { head: '#6d8299', body: '#f0f1f4' },
+
+      { head: '#e4e5f1', body: '#eef2f6' },
+      { head: '#24222e', body: '#d8e7dc' },
+      { head: '#664970', body: '#cee0d2' },
+      { head: '#f8f9fa', body: '#efc3b8' },
+      { head: '#34137a', body: '#241414' },
+
+      { head: '#0b253c', body: '#e5ebe6' },
+      { head: '#f5c724', body: '#dce8df' },
+      { head: '#2c4c59', body: '#d5e3d8' },
+      { head: '#e6f0e8', body: '#e6a89c' },
+      { head: '#e67373', body: '#e5ebe6' }
+    ];
+
     let currentView = 1;
     let selectedCountry = 'CHILE';
-    let selectedStreetIdx = 0;
+    let selectedStreetIdx = 1; // Serrano por defecto en Chile
     let currentSortMode = 'route';
     let clipCounter = 0;
     let walkAnimFrame = null;
@@ -1900,6 +2146,77 @@
     };
 
     /* ======================================================
+       GENERADOR DE VISUALIZACIÓN DE PERSONAS (RETÍCULA 5x5)
+       ====================================================== */
+    function buildPeopleMosaicSVG(activeCount, totalCount = 25, isMini = false) {
+      const cols = 5;
+      const rows = 5;
+      const cell = 40; // viewBox 200x200
+      let shapes = '';
+
+      for (let idx = 0; idx < totalCount; idx++) {
+        const c = idx % cols;
+        const r = Math.floor(idx / cols);
+        const cx = c * cell + cell / 2;
+        const cy = r * cell + cell / 2;
+        const isChosen = idx < activeCount;
+        const colors = PEOPLE_SILHOUETTE_PALETTE[idx % PEOPLE_SILHOUETTE_PALETTE.length];
+
+        const headColor = isChosen ? colors.head : '#d8dce3';
+        const bodyColor = isChosen ? colors.body : '#eceff4';
+        const cellBg = r % 2 === c % 2 ? '#f4f6f8' : '#ebedf2';
+
+        const clipCellId = `pcell-${isMini ? 'm' : 'f'}-${idx}-${Math.random().toString(36).slice(2, 6)}`;
+        shapes += `
+          <g>
+            <defs>
+              <clipPath id="${clipCellId}">
+                <rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" />
+              </clipPath>
+            </defs>
+            <rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="${cellBg}" />
+            <g clip-path="url(#${clipCellId})" opacity="${isChosen ? '1' : '0.48'}">
+              <circle cx="${cx}" cy="${cy + 23}" r="21" fill="${bodyColor}" />
+              <circle cx="${cx}" cy="${cy - 4}" r="11.2" fill="${headColor}" />
+            </g>
+          </g>
+        `;
+      }
+
+      return `<svg viewBox="0 0 200 200" aria-label="${activeCount} de ${totalCount} personas">${shapes}</svg>`;
+    }
+
+    function updatePeopleHUD(streetIdx) {
+      const street = STREETS_DATA[streetIdx] || STREETS_DATA[1];
+      const hudPill = document.getElementById('people-hud-pill');
+      const shouldShow = currentView === 3 || currentView === 4;
+
+      hudPill.classList.toggle('is-visible', shouldShow);
+      if (!shouldShow) {
+        closePeoplePopover();
+      }
+
+      document.getElementById('people-hud-street').textContent = street.name;
+      document.getElementById('people-hud-count').textContent = `${street.peopleCount} / ${street.peopleTotal} personas`;
+      document.getElementById('people-hud-mini-grid').innerHTML = buildPeopleMosaicSVG(street.peopleCount, street.peopleTotal, true);
+
+      document.getElementById('people-popover-title').textContent = `${street.name} · ${street.peopleCount} de ${street.peopleTotal} personas`;
+      document.getElementById('people-mosaic-box').innerHTML = buildPeopleMosaicSVG(street.peopleCount, street.peopleTotal, false);
+      document.getElementById('people-popover-desc').textContent =
+        `De las ${street.peopleTotal} personas encuestadas en la ruta de ${street.city}, ${street.peopleCount} eligieron caminar por ${street.name} (${Math.round((street.peopleCount / street.peopleTotal) * 100)}% de preferencia en la ruta).`;
+    }
+
+    function togglePeoplePopover() {
+      const card = document.getElementById('people-popover-card');
+      card.classList.toggle('is-open');
+    }
+
+    function closePeoplePopover() {
+      const card = document.getElementById('people-popover-card');
+      if (card) card.classList.remove('is-open');
+    }
+
+    /* ======================================================
        CONTROL DE LA PESTAÑA ABOUT EN ESQUINA SUPERIOR DERECHA
        ====================================================== */
     function updateAboutDrawerContent(viewNum) {
@@ -1911,6 +2228,7 @@
     }
 
     function toggleAboutDrawer() {
+      closePeoplePopover();
       const drawer = document.getElementById('about-drawer');
       const backdrop = document.getElementById('about-backdrop');
       const btn = document.getElementById('about-corner-btn');
@@ -2001,8 +2319,6 @@
         return `<g class="${v.animClass}" style="--fx:${v.fx}; --fy:${v.fy}; --frot:${v.frot}; animation-delay:${v.delay};">${svgPrimitive}</g>`;
       };
 
-      // Retícula ortogonal densa:
-      // Centros de fila/columna = 48, 100, 152 | Grosor denso = 54px (radio = 27)
       const renderLayerShape = (idx, score, color) => {
         if (idx === 0) {
           if (score === 5) {
@@ -2178,9 +2494,20 @@
         gridAr.appendChild(createTileNode(idx, null, true, true));
       });
 
-      document.getElementById('synth-tile-1').innerHTML = buildParametricTileSVG(STREETS_DATA[0], 0, false);
+      document.getElementById('synth-tile-1').innerHTML = buildParametricTileSVG(STREETS_DATA[1], 1, false);
       document.getElementById('synth-tile-2').innerHTML = buildParametricTileSVG(STREETS_DATA[3], 3, false);
       document.getElementById('synth-tile-3').innerHTML = buildParametricTileSVG(STREETS_DATA[7], 7, false);
+    }
+
+    function openCountryStreets(country) {
+      selectedCountry = country;
+      selectedStreetIdx = country === 'CHILE' ? 1 : 7;
+      goToView(3);
+    }
+
+    function openStreetBreakdown(streetIdx) {
+      selectedStreetIdx = streetIdx;
+      goToView(4);
     }
 
     /* ======================================================
@@ -2247,15 +2574,16 @@
 
       const eyebrowEl = document.getElementById('streets-country-eyebrow');
       eyebrowEl.textContent = country === 'CHILE'
-        ? 'RUTA CHILE · VALPARAÍSO (PREFERIDA: SERRANO)'
-        : 'RUTA ARGENTINA · BUENOS AIRES (PREFERIDA: AV. ALICIA MOREAU DE JUSTO)';
+        ? 'RUTA CHILE · VALPARAÍSO (PREFERIDA: SERRANO · 14/25 PERSONAS)'
+        : 'RUTA ARGENTINA · BUENOS AIRES (PREFERIDA: AV. ALICIA · 15/25 PERSONAS)';
 
       const indices = country === 'CHILE' ? [0, 1, 2, 3] : [4, 5, 6, 7];
       if (!indices.includes(selectedStreetIdx)) {
-        selectedStreetIdx = indices[0];
+        selectedStreetIdx = country === 'CHILE' ? 1 : 7;
       }
 
       renderStreetsCards(true);
+      updatePeopleHUD(selectedStreetIdx);
     }
 
     function renderStreetsCards(animateEntry = true) {
@@ -2275,6 +2603,7 @@
             el.classList.remove('is-selected');
           });
           card.classList.add('is-selected');
+          updatePeopleHUD(streetIdx);
         };
 
         const tile = createTileNode(streetIdx, handleSelectTile, animateEntry, true);
@@ -2282,8 +2611,8 @@
         const tag = document.createElement('div');
         tag.className = 'street-tile-tag';
         tag.textContent = currentSortMode === 'route'
-          ? `Tramo 0${i + 1} de la ruta`
-          : `Puesto #${i + 1} · ${street.preferenceRank}º en preferencia`;
+          ? `Tramo 0${i + 1} · ${street.peopleCount}/${street.peopleTotal} personas`
+          : `Puesto #${i + 1} · ${street.peopleCount}/${street.peopleTotal} personas`;
 
         const label = document.createElement('div');
         label.className = 'street-label';
@@ -2297,10 +2626,34 @@
             ? 'Menos preferida (Fragmentada)'
             : 'Opción intermedia de la ruta';
 
+        const actionsRow = document.createElement('div');
+        actionsRow.className = 'street-card-actions';
+
+        const svBtn = document.createElement('a');
+        svBtn.className = 'mini-card-btn';
+        svBtn.href = street.streetViewUrl;
+        svBtn.target = '_blank';
+        svBtn.rel = 'noopener noreferrer';
+        svBtn.textContent = 'Street View ↗';
+        svBtn.addEventListener('click', (e) => e.stopPropagation());
+
+        const detailBtn = document.createElement('button');
+        detailBtn.type = 'button';
+        detailBtn.className = 'mini-card-btn is-solid';
+        detailBtn.textContent = 'Desglosar';
+        detailBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openStreetBreakdown(streetIdx);
+        });
+
+        actionsRow.appendChild(svBtn);
+        actionsRow.appendChild(detailBtn);
+
         card.appendChild(tile);
         card.appendChild(tag);
         card.appendChild(label);
         card.appendChild(badge);
+        card.appendChild(actionsRow);
         card.addEventListener('click', handleSelectTile);
         container.appendChild(card);
       });
@@ -2412,6 +2765,8 @@
       document.getElementById('bd-verdict').textContent = street.verdict;
       document.getElementById('bd-streetview-link').href = street.streetViewUrl;
       document.getElementById('walk-status-banner').textContent = 'Mueve el cursor sobre la baldosa para explorar sus 4 capas en perspectiva 3D';
+
+      updatePeopleHUD(streetIdx);
 
       const stage = document.getElementById('exploded-stage');
       stage.classList.add('is-exploded');
@@ -2550,6 +2905,10 @@
       stopWalkSimulation();
       currentView = num;
 
+      // Bloquear selección directa solo en la página 1; desbloquearla desde la página 2 en adelante
+      const pillsContainer = document.getElementById('step-pills-container');
+      pillsContainer.classList.toggle('is-locked', num === 1);
+
       if (num === 1 || num === 2) {
         initIntroAndCountries();
       } else if (num === 3) {
@@ -2574,6 +2933,7 @@
       document.getElementById('btn-prev').disabled = num <= 1;
       document.getElementById('btn-next').disabled = num >= 6;
 
+      updatePeopleHUD(selectedStreetIdx);
       updateAboutDrawerContent(num);
     }
 
@@ -2587,6 +2947,7 @@
 
     initIntroAndCountries();
     renderComparison();
+    updatePeopleHUD(selectedStreetIdx);
     updateAboutDrawerContent(1);
   </script>
 </body>
