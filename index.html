@@ -12,8 +12,6 @@
       --bg: #ffffff;
       --ink: #0a0a0a;
       --muted: #555555;
-      --subtle: #f4f4f4;
-      --accent: #17469E;
     }
 
     * {
@@ -42,7 +40,7 @@
     }
 
     /* ======================================================
-       BALDOSAS SIN BORDE NI SOMBRA EXTERNA (FLOTANDO EN BLANCO)
+       BALDOSAS SIN BORDE NI SOMBRA EXTERNA
        ====================================================== */
     .tile-unit {
       position: relative;
@@ -55,7 +53,7 @@
     }
 
     .tile-unit:hover {
-      transform: scale(1.05);
+      transform: scale(1.04);
       z-index: 10;
     }
 
@@ -70,14 +68,14 @@
     @keyframes tilePulseSettle {
       0% {
         opacity: 0;
-        transform: scale(0.25) rotate(-6deg);
+        transform: scale(0.2) rotate(-8deg);
       }
       45% {
         opacity: 1;
-        transform: scale(1.14) rotate(2deg);
+        transform: scale(1.15) rotate(2deg);
       }
       75% {
-        transform: scale(0.94) rotate(-1deg);
+        transform: scale(0.93) rotate(-1deg);
       }
       100% {
         opacity: 1;
@@ -106,36 +104,70 @@
     }
 
     /* ======================================================
-       VISTAS / SECCIONES (NO LANDING PAGE)
+       SISTEMA ESTRICTO DE SECCIONES (SOLO .active ES VISIBLE)
        ====================================================== */
     .view {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      display: none;
-      padding: 4vh 5vw 10vh 5vw;
+      display: none !important;
+      padding: 4vh 5vw 11vh 5vw;
+      background: #ffffff;
     }
 
-    .view.active {
-      display: flex;
-    }
-
-    /* --- VISTA 1: PRESENTACIÓN + ABOUT UNIFICADA --- */
-    .view-intro {
-      display: grid;
+    .view.active.view-intro {
+      display: grid !important;
       grid-template-columns: auto 1fr;
       align-items: center;
       gap: 5vw;
     }
 
-    /* Columna vertical larga y unificada de 8 baldosas sin separación */
+    .view.active.view-countries {
+      display: grid !important;
+      grid-template-columns: 1fr 2px 1fr;
+      align-items: center;
+      width: 100%;
+    }
+
+    .view.active.view-streets {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4vh;
+    }
+
+    .view.active.view-breakdown {
+      display: grid !important;
+      grid-template-columns: 0.95fr 1.25fr;
+      align-items: center;
+      gap: 4vw;
+    }
+
+    .view.active.view-compare {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5vh;
+    }
+
+    .view.active.view-synthesis {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4vh;
+    }
+
+    /* --- VISTA 1: PRESENTACIÓN + ABOUT UNIFICADA --- */
     .unified-pillar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(4, 1fr);
       gap: 0px;
-      height: 84vh;
+      height: 82vh;
       aspect-ratio: 2 / 4;
       border-radius: 36px;
       overflow: hidden;
@@ -151,7 +183,7 @@
       align-items: flex-start;
       justify-content: center;
       max-width: 640px;
-      gap: 1.4rem;
+      gap: 1.3rem;
     }
 
     .kicker {
@@ -163,7 +195,7 @@
     }
 
     .hero-title {
-      font-size: clamp(2.3rem, 4.8vw, 4.8rem);
+      font-size: clamp(2.2rem, 4.6vw, 4.6rem);
       font-weight: 900;
       letter-spacing: -0.035em;
       line-height: 0.98;
@@ -171,7 +203,7 @@
     }
 
     .hero-about {
-      font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+      font-size: clamp(0.92rem, 1.18vw, 1.1rem);
       line-height: 1.62;
       font-weight: 500;
       color: #222;
@@ -186,8 +218,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-top: 0.2rem;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: #444;
     }
@@ -210,20 +241,23 @@
       border-radius: 999px;
     }
 
-    /* Botones minimalistas */
     .btn-primary {
-      margin-top: 0.6rem;
-      padding: 0.95rem 2.1rem;
+      margin-top: 0.4rem;
+      padding: 0.9rem 2rem;
       background: #0a0a0a;
       color: #ffffff;
       border: none;
       border-radius: 999px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
@@ -233,7 +267,8 @@
     }
 
     .btn-outline {
-      padding: 0.72rem 1.4rem;
+      margin-top: 0.4rem;
+      padding: 0.85rem 1.5rem;
       background: #ffffff;
       color: #0a0a0a;
       border: 1.5px solid #0a0a0a;
@@ -247,7 +282,7 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       transition: all 0.2s ease;
     }
 
@@ -257,16 +292,9 @@
     }
 
     /* --- VISTA 2: SEPARACIÓN CHILE | ARGENTINA --- */
-    .view-countries {
-      display: grid;
-      grid-template-columns: 1fr 2px 1fr;
-      align-items: center;
-      width: 100%;
-    }
-
     .divider-line {
       width: 2px;
-      height: 76vh;
+      height: 74vh;
       background: #111111;
       justify-self: center;
     }
@@ -276,7 +304,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2.5vh;
+      gap: 2.2vh;
       cursor: pointer;
       padding: 2vh;
       transition: transform 0.3s ease;
@@ -290,7 +318,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1.8vh;
-      width: min(35vw, 48vh);
+      width: min(34vw, 46vh);
       aspect-ratio: 1 / 1;
     }
 
@@ -302,33 +330,26 @@
     }
 
     .country-sub {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--muted);
-      margin-top: -1.5vh;
+      margin-top: -1.2vh;
     }
 
     /* --- VISTA 3: CALLES DEL PAÍS SELECCIONADO --- */
-    .view-streets {
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4vh;
-    }
-
     .streets-header {
       text-align: center;
     }
 
     .streets-header h2 {
-      font-size: clamp(1.9rem, 3.2vw, 3rem);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -0.025em;
     }
 
     .streets-header p {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
       color: var(--muted);
       margin-top: 0.3rem;
@@ -346,7 +367,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.6vh;
+      gap: 1.4vh;
       cursor: pointer;
     }
 
@@ -355,14 +376,14 @@
     }
 
     .street-label {
-      font-size: clamp(1.1rem, 1.7vw, 1.55rem);
+      font-size: clamp(1.05rem, 1.6vw, 1.5rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       text-align: center;
     }
 
     .street-rank-badge {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 0.25rem 0.75rem;
       border-radius: 999px;
@@ -371,23 +392,16 @@
     }
 
     /* --- VISTA 4: DESGLOSE INTERACTIVO DE LA BALDOSA --- */
-    .view-breakdown {
-      display: grid;
-      grid-template-columns: 0.95fr 1.25fr;
-      align-items: center;
-      gap: 4vw;
-    }
-
     .breakdown-visual {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.5rem;
+      gap: 1.4rem;
     }
 
     .exploded-stage {
-      width: min(36vw, 46vh);
+      width: min(35vw, 44vh);
       aspect-ratio: 1 / 1;
       position: relative;
       display: flex;
@@ -413,59 +427,58 @@
     .breakdown-info {
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: 1rem;
       max-width: 680px;
     }
 
     .street-meta-top {
       display: flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.7rem;
       flex-wrap: wrap;
     }
 
     .breakdown-title {
-      font-size: clamp(2rem, 3.6vw, 3.3rem);
+      font-size: clamp(1.9rem, 3.4vw, 3.1rem);
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1;
     }
 
     .preference-verdict {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       line-height: 1.55;
       font-weight: 500;
       color: #1f1f1f;
       background: #f7f7f7;
-      padding: 1rem 1.25rem;
+      padding: 0.95rem 1.2rem;
       border-radius: 16px;
     }
 
-    /* Barras /5 formadas por puntos (1/5) o líneas (2/5 - 5/5) */
     .decomposed-bars {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      margin: 0.4rem 0;
+      gap: 0.75rem;
+      margin: 0.2rem 0;
     }
 
     .factor-row {
       display: grid;
-      grid-template-columns: 175px 1fr 56px;
+      grid-template-columns: 185px 1fr 54px;
       align-items: center;
       gap: 1rem;
       cursor: pointer;
-      padding: 0.25rem 0.4rem;
+      padding: 0.25rem 0.45rem;
       border-radius: 12px;
       transition: background 0.2s ease;
     }
 
     .factor-row:hover {
-      background: #f5f5f5;
+      background: #f4f4f4;
     }
 
     .factor-name {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: #111;
     }
@@ -473,17 +486,17 @@
     .factor-track {
       display: flex;
       align-items: center;
-      height: 30px;
+      height: 28px;
     }
 
     .factor-shape {
-      height: 28px;
+      height: 26px;
       border-radius: 999px;
       transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .factor-score {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 900;
       text-align: right;
     }
@@ -493,23 +506,15 @@
       align-items: center;
       gap: 0.8rem;
       flex-wrap: wrap;
-      margin-top: 0.4rem;
     }
 
     /* --- VISTA 5: COMPARADOR CHILE vs ARGENTINA --- */
-    .view-compare {
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2.5vh;
-    }
-
     .compare-header {
       text-align: center;
     }
 
     .compare-header h2 {
-      font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+      font-size: clamp(1.5rem, 2.6vw, 2.4rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -0.02em;
@@ -528,14 +533,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1rem;
+      gap: 0.85rem;
     }
 
     .compare-select {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      padding: 0.55rem 1.2rem;
+      padding: 0.5rem 1.1rem;
       border-radius: 999px;
       border: 1.5px solid #111;
       background: #fff;
@@ -543,7 +548,7 @@
     }
 
     .compare-tile-box {
-      width: min(24vw, 30vh);
+      width: min(22vw, 27vh);
       aspect-ratio: 1 / 1;
     }
 
@@ -552,20 +557,20 @@
       max-width: 360px;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
     .mini-bar-row {
       display: grid;
-      grid-template-columns: 120px 1fr 38px;
+      grid-template-columns: 135px 1fr 38px;
       align-items: center;
       gap: 0.6rem;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
     }
 
     .mini-bar-pill {
-      height: 16px;
+      height: 15px;
       border-radius: 999px;
     }
 
@@ -575,14 +580,7 @@
       color: #111;
     }
 
-    /* --- VISTA 6: SÍNTESIS VISUAL DE RESULTADOS (PÁG. 7 PDF) --- */
-    .view-synthesis {
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4vh;
-    }
-
+    /* --- VISTA 6: SÍNTESIS VISUAL DE RESULTADOS --- */
     .synthesis-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -600,19 +598,19 @@
     }
 
     .stat-tile-icon {
-      width: 130px;
-      height: 130px;
+      width: 125px;
+      height: 125px;
     }
 
     .stat-number {
-      font-size: clamp(2.8rem, 5.2vw, 5rem);
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
       font-weight: 900;
       letter-spacing: -0.04em;
       line-height: 1;
     }
 
     .stat-desc {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       line-height: 1.45;
       color: #333;
@@ -627,24 +625,23 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 72px;
+      height: 70px;
       padding: 0 5vw;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.96);
       border-top: 1px solid #eeeeee;
       z-index: 50;
     }
 
     .nav-btn {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 0.65rem 1.35rem;
+      padding: 0.62rem 1.3rem;
       border-radius: 999px;
       border: 1.5px solid #111;
       background: #fff;
@@ -667,7 +664,7 @@
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -694,7 +691,8 @@
     }
 
     @media (max-width: 900px) {
-      .view-intro, .view-breakdown {
+      .view.active.view-intro,
+      .view.active.view-breakdown {
         grid-template-columns: 1fr;
         overflow-y: auto;
       }
@@ -702,7 +700,7 @@
         height: 44vh;
         margin: 0 auto;
       }
-      .view-countries {
+      .view.active.view-countries {
         grid-template-columns: 1fr;
         grid-template-rows: 1fr 2px 1fr;
       }
@@ -713,8 +711,10 @@
       .streets-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .compare-arena, .synthesis-grid {
+      .compare-arena,
+      .synthesis-grid {
         grid-template-columns: 1fr;
+        overflow-y: auto;
       }
     }
   </style>
@@ -736,9 +736,7 @@
   </svg>
 
   <main id="app">
-    <!-- ============================================================
-         PASO 1: PRESENTACIÓN + CONTEXTO (BALDOSAS UNIFICADAS)
-         ============================================================ -->
+    <!-- PASO 1: PRESENTACIÓN + CONTEXTO (BALDOSAS UNIFICADAS) -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar" id="unified-pillar"></div>
       <div class="intro-content">
@@ -759,9 +757,7 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         PASO 2: SEPARACIÓN POR PAÍS (4 BALDOSAS CHILE | 4 ARGENTINA)
-         ============================================================ -->
+    <!-- PASO 2: SEPARACIÓN POR PAÍS (4 BALDOSAS CHILE | 4 ARGENTINA) -->
     <section class="view view-countries" id="view-2">
       <div class="country-panel" onclick="selectCountry('CHILE')">
         <div class="country-grid-4" id="country-grid-chile"></div>
@@ -778,9 +774,7 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         PASO 3: DESPLIEGUE POR CALLES DEL PAÍS ESCOGIDO
-         ============================================================ -->
+    <!-- PASO 3: DESPLIEGUE POR CALLES DEL PAÍS ESCOGIDO -->
     <section class="view view-streets" id="view-3">
       <div class="streets-header">
         <h2 id="streets-country-title">CHILE — VALPARAÍSO</h2>
@@ -789,9 +783,7 @@
       <div class="streets-grid" id="streets-grid-container"></div>
     </section>
 
-    <!-- ============================================================
-         PASO 4: DESGLOSE INTERACTIVO DE LA BALDOSA + STREET VIEW
-         ============================================================ -->
+    <!-- PASO 4: DESGLOSE INTERACTIVO DE LA BALDOSA + STREET VIEW -->
     <section class="view view-breakdown" id="view-4">
       <div class="breakdown-visual">
         <div class="exploded-stage is-exploded" id="exploded-stage"></div>
@@ -819,9 +811,7 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         PASO 5: COMPARADOR ENTRE CHILE Y ARGENTINA
-         ============================================================ -->
+    <!-- PASO 5: COMPARADOR ENTRE CHILE Y ARGENTINA -->
     <section class="view view-compare" id="view-5">
       <div class="compare-header">
         <h2>Comparativa de Baldosas: Chile vs. Argentina</h2>
@@ -855,9 +845,7 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         PASO 6: SÍNTESIS DE HALLAZGOS (INSPIRACIÓN PÁG. 7 PDF)
-         ============================================================ -->
+    <!-- PASO 6: SÍNTESIS DE HALLAZGOS -->
     <section class="view view-synthesis" id="view-6">
       <div class="streets-header">
         <h2>Síntesis de Resultados</h2>
@@ -887,7 +875,7 @@
   <footer class="wizard-nav">
     <button class="nav-btn" id="btn-prev" onclick="prevView()" disabled>← Volver</button>
     <div class="step-indicator">
-      <span id="step-label">01 · Presentación</span>
+      <span id="step-label">01 · Presentación y Contexto</span>
       <div class="step-pills">
         <div class="step-pill active" onclick="goToView(1)"></div>
         <div class="step-pill" onclick="goToView(2)"></div>
@@ -901,17 +889,6 @@
   </footer>
 
   <script>
-    /**
-     * Base de datos contextualizada con los registros reales de campo:
-     * - Valparaíso (Ficha cuantitativa suelo y tránsito: Serrano, Cochrane, Blanco, Errázuriz)
-     * - Buenos Aires (Conteo de 146 fichas en 73 personas: Av. Colón, Azopardo, Av. Huergo, Av. Alicia)
-     *
-     * Regla visual de composición de baldosa:
-     * - score = 1/5 -> se dibuja como un PUNTO circular aislado.
-     * - score = 2/5 a 5/5 -> se dibuja como una LÍNEA/CÁPSULA continua cuya longitud y grosor crecen con el puntaje.
-     * - Las calles favoritas tienen puntajes altos (múltiples líneas entrelazadas y capas ricas).
-     * - Las calles menos preferidas tienen puntajes bajos (puntos aislados y pocas capas).
-     */
     const STREETS_DATA = [
       {
         id: 'serrano',
@@ -1056,31 +1033,20 @@
       6: '06 · Síntesis de Resultados'
     };
 
-    /**
-     * Genera el SVG paramétrico de cada baldosa a partir de sus 4 puntajes (/5):
-     * - Si el factor es 1/5 -> dibuja un PUNTO circular.
-     * - Si el factor es >= 2/5 -> dibuja una LÍNEA/CÁPSULA cuya extensión y fusión crecen según el puntaje.
-     * - Agrupa cada factor en <g class="layer-group layer-i"> para poder desglosarlo al hacer clic.
-     */
-    function buildParametricTileSVG(street, interactiveLayers = false) {
+    function buildParametricTileSVG(street) {
       const f = street.factors;
-      // Posiciones geométricas orgánicas para cada una de las 4 capas
       const layouts = [
-        // Capa 0: Eje vertical / cruz principal
         (score, color) => score === 1
           ? `<circle cx="48" cy="48" r="28" fill="${color}" />`
           : `<rect x="68" y="${100 - score * 17}" width="62" height="${score * 34}" rx="31" fill="${color}" />
              ${score >= 4 ? `<rect x="16" y="68" width="168" height="62" rx="31" fill="${color}" />` : ''}`,
-        // Capa 1: Eje horizontal superior o diagonal
         (score, color) => score === 1
           ? `<circle cx="152" cy="48" r="28" fill="${color}" />`
           : `<rect x="16" y="18" width="${34 + score * 27}" height="56" rx="28" fill="${color}" />
              ${score >= 4 ? `<circle cx="152" cy="148" r="30" fill="${color}" />` : ''}`,
-        // Capa 2: Eje inferior izquierdo / conector
         (score, color) => score === 1
           ? `<circle cx="48" cy="152" r="28" fill="${color}" />`
           : `<rect x="16" y="126" width="${34 + score * 27}" height="56" rx="28" fill="${color}" />`,
-        // Capa 3: Núcleo central / contrapeso derecho
         (score, color) => score === 1
           ? `<circle cx="152" cy="152" r="27" fill="${color}" />`
           : `<rect x="126" y="${184 - (32 + score * 27)}" width="56" height="${32 + score * 27}" rx="28" fill="${color}" />`
@@ -1117,7 +1083,6 @@
       return div;
     }
 
-    /* Inicializar Vista 1 (Pilar unificado) y Vista 2 (Chile vs Argentina) */
     function initIntroAndCountries() {
       const pillar = document.getElementById('unified-pillar');
       pillar.innerHTML = '';
@@ -1141,7 +1106,6 @@
         gridAr.appendChild(createTileNode(idx, 0.25 + pos * 0.08, () => selectCountry('ARGENTINA')));
       });
 
-      // Baldosas decorativas en síntesis
       document.getElementById('synth-tile-1').innerHTML = buildParametricTileSVG(STREETS_DATA[0]);
       document.getElementById('synth-tile-2').innerHTML = buildParametricTileSVG(STREETS_DATA[3]);
       document.getElementById('synth-tile-3').innerHTML = buildParametricTileSVG(STREETS_DATA[7]);
@@ -1195,7 +1159,7 @@
 
       const stage = document.getElementById('exploded-stage');
       stage.classList.add('is-exploded');
-      stage.innerHTML = buildParametricTileSVG(street, true);
+      stage.innerHTML = buildParametricTileSVG(street);
       document.getElementById('toggle-explode-btn').textContent = 'Unificar capas de baldosa';
 
       const barsContainer = document.getElementById('bd-bars');
@@ -1219,8 +1183,7 @@
         const shape = document.createElement('div');
         shape.className = 'factor-shape';
         shape.style.backgroundColor = factor.color;
-        // 1/5 = punto circular (28px); 2/5 a 5/5 = línea proporcional
-        shape.style.width = factor.score === 1 ? '28px' : `${factor.score * 20}%`;
+        shape.style.width = factor.score === 1 ? '26px' : `${factor.score * 20}%`;
 
         track.appendChild(shape);
 
@@ -1280,7 +1243,7 @@
         row.innerHTML = `
           <span>${f.label}</span>
           <div>
-            <div class="mini-bar-pill" style="background:${f.color}; width:${f.score === 1 ? '16px' : (f.score * 20) + '%'};"></div>
+            <div class="mini-bar-pill" style="background:${f.color}; width:${f.score === 1 ? '15px' : (f.score * 20) + '%'};"></div>
           </div>
           <span style="text-align:right; font-weight:900;">${f.score}/5</span>
         `;
@@ -1294,7 +1257,6 @@
       currentView = num;
 
       if (num === 2) {
-        // Re-disparar animación de separación Chile / Argentina
         initIntroAndCountries();
       } else if (num === 3 && document.getElementById('streets-grid-container').children.length === 0) {
         selectCountry(selectedCountry);
@@ -1332,7 +1294,6 @@
       if (e.key === 'ArrowLeft') prevView();
     });
 
-    // Arrancar experiencia
     initIntroAndCountries();
     renderComparison();
   </script>
