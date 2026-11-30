@@ -10,10 +10,16 @@
   <style>
     :root {
       --bg: #ffffff;
-      --ink: #0a0a0a;
-      --muted: #555555;
-      --card-bg: #f8f8f9;
-      --border-soft: #e6e6ea;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --card-bg: #f8fafc;
+      --border-soft: #e2e8f0;
+
+      /* GAMA CROMÁTICA SEMÁNTICA UNIFICADA PARA TODO EL PROYECTO */
+      --c-continuity: #1E40AF; /* Azul Cobalto Profundo — Continuidad de paso */
+      --c-pavement:   #0284C7; /* Azul Cerúleo — Estado del pavimento */
+      --c-stability:  #0D9488; /* Verde Esmeralda / Teal — Estabilidad y relieve */
+      --c-rhythm:     #F59E0B; /* Ámbar Cálido — Ritmo de marcha */
     }
 
     * {
@@ -42,12 +48,110 @@
     }
 
     /* ======================================================
+       CORTINA DE TRANSICIÓN CON FORMAS GIGANTES DE BALDOSA
+       ====================================================== */
+    .tile-curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+      overflow: hidden;
+      display: none;
+    }
+
+    .tile-curtain-overlay.is-active {
+      display: block;
+      pointer-events: auto;
+    }
+
+    .curtain-shape {
+      position: absolute;
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+
+    /* 4 Formas gigantes con la paleta oficial que cubren toda la pantalla */
+    .curtain-shape-1 {
+      width: 115vmax;
+      height: 44vmax;
+      border-radius: 999px;
+      background: var(--c-continuity);
+      top: -6vmax;
+      left: -120vmax;
+      transform: rotate(-12deg);
+    }
+
+    .curtain-shape-2 {
+      width: 115vmax;
+      height: 44vmax;
+      border-radius: 999px;
+      background: var(--c-pavement);
+      top: 28vmax;
+      right: -120vmax;
+      transform: rotate(-12deg);
+    }
+
+    .curtain-shape-3 {
+      width: 115vmax;
+      height: 44vmax;
+      border-radius: 999px;
+      background: var(--c-stability);
+      bottom: -8vmax;
+      left: -120vmax;
+      transform: rotate(-12deg);
+    }
+
+    .curtain-shape-4 {
+      width: 58vmax;
+      height: 58vmax;
+      border-radius: 50%;
+      background: var(--c-rhythm);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+    }
+
+    @keyframes curtainSlideLeftInOut {
+      0%   { transform: translateX(0) rotate(-12deg); }
+      42%  { transform: translateX(118vmax) rotate(-12deg); }
+      58%  { transform: translateX(118vmax) rotate(-12deg); }
+      100% { transform: translateX(245vmax) rotate(-12deg); }
+    }
+
+    @keyframes curtainSlideRightInOut {
+      0%   { transform: translateX(0) rotate(-12deg); }
+      42%  { transform: translateX(-118vmax) rotate(-12deg); }
+      58%  { transform: translateX(-118vmax) rotate(-12deg); }
+      100% { transform: translateX(-245vmax) rotate(-12deg); }
+    }
+
+    @keyframes curtainCirclePop {
+      0%   { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
+      42%  { transform: translate(-50%, -50%) scale(2.2); opacity: 1; }
+      58%  { transform: translate(-50%, -50%) scale(2.2); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    }
+
+    .tile-curtain-overlay.is-active .curtain-shape-1 {
+      animation: curtainSlideLeftInOut 0.95s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+    }
+    .tile-curtain-overlay.is-active .curtain-shape-2 {
+      animation: curtainSlideRightInOut 0.95s cubic-bezier(0.76, 0, 0.24, 1) 0.04s forwards;
+    }
+    .tile-curtain-overlay.is-active .curtain-shape-3 {
+      animation: curtainSlideLeftInOut 0.95s cubic-bezier(0.76, 0, 0.24, 1) 0.08s forwards;
+    }
+    .tile-curtain-overlay.is-active .curtain-shape-4 {
+      animation: curtainCirclePop 0.95s cubic-bezier(0.76, 0, 0.24, 1) 0.05s forwards;
+    }
+
+    /* ======================================================
        BARRA SUPERIOR DERECHA: CONTADOR DE PERSONAS + ABOUT
        ====================================================== */
     .top-right-controls {
       position: fixed;
-      top: 14px;
-      right: 22px;
+      top: 16px;
+      right: 24px;
       z-index: 90;
       display: flex;
       align-items: center;
@@ -59,7 +163,7 @@
       align-items: center;
       gap: 0.65rem;
       background: rgba(255, 255, 255, 0.96);
-      border: 1.5px solid #111111;
+      border: 1.5px solid var(--ink);
       border-radius: 999px;
       padding: 0.28rem 0.85rem 0.28rem 0.35rem;
       cursor: pointer;
@@ -71,7 +175,7 @@
     }
 
     .people-hud-pill:hover {
-      background: #f4f6fb;
+      background: #f1f5f9;
       transform: translateY(-1px);
     }
 
@@ -81,7 +185,7 @@
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
-      border: 1px solid #d5d8e0;
+      border: 1px solid #cbd5e1;
     }
 
     .people-hud-mini-grid svg {
@@ -102,21 +206,21 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #17469E;
+      color: var(--c-continuity);
     }
 
     .people-hud-count {
       font-size: 0.74rem;
       font-weight: 900;
-      color: #0a0a0a;
+      color: var(--ink);
     }
 
     .about-corner-btn {
-      padding: 0.44rem 0.96rem;
+      padding: 0.48rem 1.05rem;
       border-radius: 999px;
-      border: 1.5px solid #111111;
-      background: rgba(255, 255, 255, 0.94);
-      color: #0a0a0a;
+      border: 1.5px solid var(--ink);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
       font-family: 'Montserrat', sans-serif;
       font-size: 0.72rem;
       font-weight: 800;
@@ -131,27 +235,27 @@
 
     .about-corner-btn:hover,
     .about-corner-btn.is-open {
-      background: #0a0a0a;
+      background: var(--ink);
       color: #ffffff;
     }
 
     /* ======================================================
-       PANEL DESPLEGABLE DE PERSONAS (ESTILO RETÍCULA GEOMÉTRICA)
+       PANEL DESPLEGABLE DE PERSONAS (GAMA DE COLOR UNIFICADA)
        ====================================================== */
     .people-popover-card {
       position: fixed;
-      top: 62px;
-      right: 22px;
+      top: 64px;
+      right: 24px;
       width: min(360px, 90vw);
       background: #ffffff;
-      border: 1.5px solid #111111;
+      border: 1.5px solid var(--ink);
       border-radius: 22px;
       padding: 1.15rem;
       z-index: 94;
       display: none;
       flex-direction: column;
       gap: 0.85rem;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
     }
 
     .people-popover-card.is-open {
@@ -169,7 +273,7 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #17469E;
+      color: var(--c-continuity);
     }
 
     .people-mosaic-box {
@@ -177,8 +281,8 @@
       aspect-ratio: 1 / 1;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid #e2e4ea;
-      background: #f4f5f7;
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
     }
 
     .people-mosaic-box svg {
@@ -191,16 +295,16 @@
       font-size: 0.8rem;
       line-height: 1.48;
       font-weight: 600;
-      color: #222;
+      color: #334155;
     }
 
     /* ======================================================
-       PESTAÑA LATERAL DESPLEGABLE "ABOUT"
+       PESTAÑA LATERAL DESPLEGABLE "ABOUT" (CON TODA LA INFO)
        ====================================================== */
     .about-drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 10, 10, 0.22);
+      background: rgba(15, 23, 42, 0.25);
       z-index: 95;
       opacity: 0;
       pointer-events: none;
@@ -217,11 +321,11 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(440px, 92vw);
+      width: min(470px, 92vw);
       background: #ffffff;
-      border-left: 1.5px solid #111111;
+      border-left: 1.5px solid var(--ink);
       z-index: 100;
-      padding: 2rem 1.8rem;
+      padding: 2rem 1.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -246,7 +350,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid #ececec;
+      border-bottom: 1px solid var(--border-soft);
       padding-bottom: 0.85rem;
     }
 
@@ -255,16 +359,16 @@
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #17469E;
+      color: var(--c-continuity);
     }
 
     .about-close-btn {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      border: 1.5px solid #111;
+      border: 1.5px solid var(--ink);
       background: #fff;
-      color: #111;
+      color: var(--ink);
       font-weight: 800;
       font-size: 0.85rem;
       cursor: pointer;
@@ -275,22 +379,22 @@
     }
 
     .about-close-btn:hover {
-      background: #111;
+      background: var(--ink);
       color: #fff;
     }
 
     .about-drawer-title {
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.15;
     }
 
     .about-drawer-body {
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       line-height: 1.62;
       font-weight: 500;
-      color: #222;
+      color: #334155;
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
@@ -298,36 +402,62 @@
 
     .about-drawer-body strong {
       font-weight: 700;
-      color: #000;
+      color: var(--ink);
+    }
+
+    .about-palette-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 0.85rem;
+    }
+
+    .palette-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .palette-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .about-drawer-box {
-      background: #f7f7f9;
-      border: 1px solid #e8e8ec;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
       border-radius: 14px;
       padding: 0.9rem 1rem;
       font-size: 0.8rem;
       line-height: 1.55;
-      color: #333;
+      color: #1e3a8a;
+      font-weight: 600;
     }
 
     .about-drawer-footer {
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--muted);
-      border-top: 1px solid #ececec;
+      border-top: 1px solid var(--border-soft);
       padding-top: 0.85rem;
     }
 
     /* ======================================================
-       BALDOSAS VECTORIALES 3D MAGNÉTICAS CON PARALAJE DE CAPAS
+       BALDOSAS VECTORIALES 3D MAGNÉTICAS
        ====================================================== */
     .tile-unit {
       position: relative;
       aspect-ratio: 1 / 1;
       background: transparent;
       border: none;
-      box-shadow: none;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
       overflow: visible;
@@ -370,26 +500,19 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.25s ease;
-      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.32), transparent 64%);
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.3), transparent 64%);
     }
 
     .tile-unit.is-tilting .tile-glare {
       opacity: 1;
     }
 
-    /* ======================================================
-       ANIMACIONES DE PIEZAS:
-       - CICLO CONTINUO EN PORTADA (FORMANDO BALDOSAS NUEVAS)
-       - ENSAMBLAJE DEFINIDO EN EL RESTO DE PÁGINAS
-       ====================================================== */
     @keyframes flyIndividualShapeDelicate {
       0% {
         opacity: 0;
         transform: translate(var(--fx, 320px), var(--fy, -200px)) rotate(var(--frot, -24deg)) scale(0.42);
       }
-      35% {
-        opacity: 0.94;
-      }
+      35% { opacity: 0.94; }
       100% {
         opacity: 1;
         transform: translate(0px, 0px) rotate(0deg) scale(1);
@@ -399,7 +522,7 @@
     .svg-shape-fly {
       transform-box: fill-box;
       transform-origin: center;
-      animation: flyIndividualShapeDelicate 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: flyIndividualShapeDelicate 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
       will-change: transform, opacity;
     }
 
@@ -434,40 +557,28 @@
     }
 
     @keyframes baseTileMaterialize {
-      0%, 40% {
-        opacity: 0;
-        transform: scale(0.95);
-      }
-      100% {
-        opacity: var(--base-op, 0.85);
-        transform: scale(1);
-      }
+      0%, 40% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: var(--base-op, 0.85); transform: scale(1); }
     }
 
     .tile-base-rect {
       transform-box: fill-box;
       transform-origin: center;
-      animation: baseTileMaterialize 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: baseTileMaterialize 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes fadeSlideUpDelicate {
-      0% {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .reveal-text {
       opacity: 0;
-      animation: fadeSlideUpDelicate 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUpDelicate 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* ======================================================
-       SISTEMA DE SECCIONES DE ALTO IMPACTO (OCUPA LA PANTALLA)
+       SISTEMA DE VISTAS
        ====================================================== */
     .view {
       position: absolute;
@@ -475,17 +586,18 @@
       width: 100%;
       height: 100%;
       display: none !important;
-      padding: 2.8vh 3.2vw 82px 3.2vw;
+      padding: 2.8vh 3.5vw 82px 3.5vw;
       background: #ffffff;
       z-index: 10;
     }
 
+    /* VISTA 1: PORTADA LIMPIA Y DE ALTO IMPACTO */
     .view.active.view-intro {
       display: grid !important;
-      grid-template-columns: minmax(320px, 42vh) minmax(0, 820px);
+      grid-template-columns: minmax(320px, 43vh) minmax(0, 680px);
       justify-content: center;
       align-items: center;
-      gap: 4vw;
+      gap: 5vw;
     }
 
     .view.active.view-countries {
@@ -508,7 +620,7 @@
 
     .view.active.view-breakdown {
       display: grid !important;
-      grid-template-columns: 1.05fr 1.15fr;
+      grid-template-columns: 1.02fr 1.18fr;
       align-items: center;
       justify-content: center;
       gap: 3.5vw;
@@ -533,26 +645,26 @@
       gap: 3.6vh;
     }
 
-    /* --- VISTA 1: CONJUNTO UNIFICADO DE GRAN ESCALA --- */
+    /* --- VISTA 1: PORTADA FILTRADA --- */
     .unified-pillar-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.65rem;
+      gap: 0.7rem;
     }
 
     .unified-pillar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(4, 1fr);
-      gap: 7px;
+      gap: 8px;
       height: 81vh;
       width: 40.5vh;
-      padding: 10px;
+      padding: 12px;
       border-radius: 30px;
-      background: #f6f6f8;
-      border: 1px solid #e6e6eb;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
       overflow: visible;
     }
 
@@ -571,150 +683,108 @@
       align-items: flex-start;
       justify-content: center;
       width: 100%;
-      gap: 0.95rem;
+      gap: 1.25rem;
     }
 
     .kicker {
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--c-continuity);
     }
 
     .hero-title {
-      font-size: clamp(2.4rem, 4.6vw, 4.5rem);
+      font-size: clamp(2.8rem, 5.2vw, 5rem);
       font-weight: 900;
-      letter-spacing: -0.035em;
-      line-height: 0.96;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
       text-transform: uppercase;
     }
 
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.9rem;
-      width: 100%;
-    }
-
-    .about-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 1.05rem 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .about-card-title {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #17469E;
-    }
-
-    .about-card p {
-      font-size: clamp(0.82rem, 0.98vw, 0.92rem);
-      line-height: 1.54;
+    .hero-lead {
+      font-size: clamp(1rem, 1.25vw, 1.18rem);
+      line-height: 1.55;
       font-weight: 500;
-      color: #222;
+      color: #334155;
+      max-width: 560px;
     }
 
-    .about-card strong {
+    .hero-lead strong {
+      color: var(--ink);
       font-weight: 700;
-      color: #000;
     }
 
-    .route-preference-strip {
+    .palette-legend-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem 1.2rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      padding: 0.95rem 1.15rem;
+      border-radius: 18px;
       width: 100%;
-      background: #f1f4fb;
-      border: 1px solid #d8e1f5;
-      border-radius: 16px;
-      padding: 0.85rem 1.1rem;
-      font-size: 0.84rem;
-      line-height: 1.5;
-      color: #14264b;
-      font-weight: 500;
-    }
-
-    .route-preference-strip strong {
-      font-weight: 800;
-      color: #0d2149;
-    }
-
-    .legend-inline {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem 1.25rem;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #333;
-      background: #f4f4f6;
-      padding: 0.75rem 1.05rem;
-      border-radius: 14px;
-      width: 100%;
+      max-width: 560px;
     }
 
     .legend-item {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 0.42rem;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .legend-dot {
-      width: 11px;
-      height: 11px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
-    .legend-pill {
-      width: 26px;
-      height: 11px;
-      border-radius: 999px;
-    }
-
-    .nav-hint-note {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--muted);
+    .hero-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 0.25rem;
     }
 
     .btn-primary {
-      padding: 0.82rem 1.65rem;
-      background: #0a0a0a;
+      padding: 0.85rem 1.75rem;
+      background: var(--ink);
       color: #ffffff;
       border: none;
       border-radius: 999px;
       font-family: 'Montserrat', sans-serif;
       font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-weight: 800;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      transition: transform 0.3s ease, background 0.3s ease;
+      transition: transform 0.25s ease, background 0.25s ease;
     }
 
     .btn-primary:hover {
-      background: #262626;
+      background: var(--c-continuity);
       transform: translateY(-2px);
     }
 
     .btn-outline {
-      padding: 0.74rem 1.25rem;
+      padding: 0.76rem 1.3rem;
       background: #ffffff;
-      color: #0a0a0a;
-      border: 1.5px solid #0a0a0a;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
       border-radius: 999px;
       font-family: 'Montserrat', sans-serif;
       font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       cursor: pointer;
       text-decoration: none;
@@ -726,15 +796,15 @@
 
     .btn-outline:hover,
     .btn-outline.is-active {
-      background: #0a0a0a;
+      background: var(--ink);
       color: #ffffff;
     }
 
-    /* --- VISTA 2: CONJUNTO CHILE | CONJUNTO ARGENTINA SELECCIONABLES --- */
+    /* --- VISTA 2: CHILE | ARGENTINA --- */
     .divider-line {
       width: 2px;
       height: 76vh;
-      background: #111111;
+      background: var(--ink);
       justify-self: center;
     }
 
@@ -754,7 +824,7 @@
     }
 
     .country-panel:hover {
-      background: #fafafa;
+      background: #f8fafc;
       transform: translateY(-4px);
     }
 
@@ -764,8 +834,8 @@
       gap: 10px;
       padding: 12px;
       border-radius: 32px;
-      background: #f6f6f8;
-      border: 1px solid #e6e6eb;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
       width: min(36vw, 47vh);
       aspect-ratio: 1 / 1;
       overflow: visible;
@@ -789,14 +859,14 @@
     .country-pref-pill {
       font-size: 0.78rem;
       font-weight: 700;
-      background: #f1f4fb;
-      color: #17469E;
+      background: #eff6ff;
+      color: var(--c-continuity);
       padding: 0.42rem 1rem;
       border-radius: 999px;
-      border: 1px solid #d8e1f5;
+      border: 1px solid #bfdbfe;
     }
 
-    /* --- VISTA 3: SEPARACIÓN POR CALLES + STREET VIEW + PERSONAS --- */
+    /* --- VISTA 3: CALLES SELECCIONABLES DIRECTAMENTE --- */
     .streets-controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -809,7 +879,7 @@
     .sort-switcher {
       display: inline-flex;
       gap: 0.35rem;
-      background: #f3f3f6;
+      background: #f1f5f9;
       padding: 0.3rem;
       border-radius: 999px;
     }
@@ -825,14 +895,14 @@
       border-radius: 999px;
       border: none;
       background: transparent;
-      color: #444;
+      color: #475569;
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
     .country-switch-btn.active,
     .sort-btn.active {
-      background: #0a0a0a;
+      background: var(--ink);
       color: #ffffff;
     }
 
@@ -846,7 +916,7 @@
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #17469E;
+      color: var(--c-continuity);
       margin-bottom: 0.2rem;
     }
 
@@ -860,7 +930,7 @@
     .streets-header p {
       font-size: 0.86rem;
       font-weight: 600;
-      color: #333;
+      color: #475569;
       margin-top: 0.25rem;
       line-height: 1.4;
     }
@@ -882,19 +952,26 @@
       cursor: pointer;
       width: 100%;
       max-width: 330px;
-      padding: 0.75rem;
+      padding: 0.85rem;
       border-radius: 26px;
-      border: 2px solid transparent;
-      transition: border-color 0.25s ease, background 0.25s ease;
+      border: 2px solid var(--border-soft);
+      background: #ffffff;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .street-item:hover {
+      border-color: var(--c-continuity);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(30, 64, 175, 0.08);
     }
 
     .street-item.is-selected {
-      border-color: #0a0a0a;
-      background: #fafafa;
+      border-color: var(--ink);
+      background: #f8fafc;
     }
 
     .street-item .tile-unit {
-      width: 92%;
+      width: 90%;
     }
 
     .street-tile-tag {
@@ -917,8 +994,8 @@
       font-weight: 700;
       padding: 0.24rem 0.74rem;
       border-radius: 999px;
-      background: #f0f0f2;
-      color: #222;
+      background: #f1f5f9;
+      color: var(--ink);
       text-align: center;
     }
 
@@ -935,38 +1012,38 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 0.36rem 0.75rem;
+      padding: 0.38rem 0.78rem;
       border-radius: 999px;
-      border: 1.5px solid #111;
+      border: 1.5px solid var(--ink);
       background: #fff;
-      color: #111;
+      color: var(--ink);
       text-decoration: none;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .mini-card-btn:hover {
-      background: #111;
+      background: var(--ink);
       color: #fff;
     }
 
     .mini-card-btn.is-solid {
-      background: #111;
+      background: var(--ink);
       color: #fff;
     }
 
     .mini-card-btn.is-solid:hover {
-      background: #17469E;
-      border-color: #17469E;
+      background: var(--c-continuity);
+      border-color: var(--c-continuity);
     }
 
-    /* --- VISTA 4: DESGLOSE INTERACTIVO + SIMULADOR + RAYOS X --- */
+    /* --- VISTA 4: DESGLOSE ESTABLE + RITMO DE CAMINATA CLARO --- */
     .breakdown-visual {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1rem;
+      gap: 0.95rem;
     }
 
     .tile-caption-top {
@@ -978,7 +1055,7 @@
     }
 
     .exploded-stage {
-      width: min(39vw, 51vh);
+      width: min(39vw, 50vh);
       aspect-ratio: 1 / 1;
       position: relative;
       display: flex;
@@ -993,18 +1070,19 @@
       shape-rendering: geometricPrecision;
     }
 
+    /* Transiciones suaves y estables sin saltos al seleccionar capas */
     .layer-group {
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
     }
 
-    .exploded-stage.is-exploded .layer-0 { transform: translate(-17px, -17px); }
-    .exploded-stage.is-exploded .layer-1 { transform: translate(16px, -13px); }
-    .exploded-stage.is-exploded .layer-2 { transform: translate(-14px, 16px); }
-    .exploded-stage.is-exploded .layer-3 { transform: translate(17px, 17px); }
+    .exploded-stage.is-exploded .layer-0 { transform: translate(-15px, -15px); }
+    .exploded-stage.is-exploded .layer-1 { transform: translate(15px, -13px); }
+    .exploded-stage.is-exploded .layer-2 { transform: translate(-13px, 15px); }
+    .exploded-stage.is-exploded .layer-3 { transform: translate(15px, 15px); }
 
     .xray-overlay {
       opacity: 0;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease;
       pointer-events: none;
     }
 
@@ -1029,18 +1107,75 @@
       gap: 0.55rem;
     }
 
-    .walk-status-banner {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #17469E;
-      background: #f1f4fb;
-      border: 1px solid #d8e1f5;
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      min-height: 30px;
-      display: inline-flex;
+    /* Visualizador dedicado al Ritmo del Camino (Fluido / Moderado / Pausado) */
+    .rhythm-meter-card {
+      width: 100%;
+      max-width: 460px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 0.72rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .rhythm-meter-header {
+      display: flex;
       align-items: center;
-      gap: 0.4rem;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .rhythm-badge {
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .rhythm-badge.is-fluid {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .rhythm-badge.is-moderate {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .rhythm-badge.is-paused {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .rhythm-track-bar {
+      position: relative;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .rhythm-runner-dot {
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--c-rhythm);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
+    }
+
+    .rhythm-desc-text {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.35;
     }
 
     .breakdown-info {
@@ -1064,14 +1199,19 @@
       line-height: 1;
     }
 
+    /* Caja de veredicto con altura mínima estable para evitar saltos de layout */
     .preference-verdict {
       font-size: 0.88rem;
       line-height: 1.52;
       font-weight: 500;
-      color: #1f1f1f;
-      background: #f7f7f7;
+      color: #1e293b;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
       padding: 0.85rem 1.1rem;
       border-radius: 16px;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
     }
 
     .section-sublabel {
@@ -1079,52 +1219,59 @@
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #444;
+      color: #475569;
       margin-top: 0.1rem;
     }
 
     .decomposed-bars {
       display: flex;
       flex-direction: column;
-      gap: 0.52rem;
+      gap: 0.5rem;
     }
 
+    /* Filas de desglose seleccionables mediante clic (sin saltos al pasar el ratón) */
     .factor-row {
       display: grid;
       grid-template-columns: 215px 1fr 52px;
       align-items: center;
       gap: 0.9rem;
       cursor: pointer;
-      padding: 0.28rem 0.55rem;
-      border-radius: 10px;
-      transition: background 0.25s ease;
+      padding: 0.36rem 0.65rem;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: #ffffff;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    .factor-row:hover,
+    .factor-row:hover {
+      background: #f8fafc;
+    }
+
     .factor-row.is-focused {
-      background: #f2f2f2;
+      background: #eff6ff;
+      border-color: var(--c-continuity);
     }
 
     .factor-name {
       font-size: 0.83rem;
       font-weight: 700;
-      color: #111;
+      color: var(--ink);
     }
 
     .factor-track {
       display: flex;
       align-items: center;
-      height: 24px;
+      height: 22px;
     }
 
     .factor-shape {
-      height: 22px;
+      height: 20px;
       border-radius: 999px;
-      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .factor-score {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 900;
       text-align: right;
     }
@@ -1133,12 +1280,12 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0.65rem;
-      margin-top: 0.15rem;
+      margin-top: 0.1rem;
     }
 
     .soil-pill {
-      background: #fafafa;
-      border: 1px solid #ececec;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
       border-radius: 14px;
       padding: 0.58rem 0.78rem;
     }
@@ -1154,7 +1301,7 @@
     .soil-pill-val {
       font-size: 0.83rem;
       font-weight: 800;
-      color: #0a0a0a;
+      color: var(--ink);
       margin-top: 0.15rem;
       display: block;
     }
@@ -1167,7 +1314,7 @@
       margin-top: 0.15rem;
     }
 
-    /* --- VISTA 5: COMPARADOR CHILE vs ARGENTINA + MODO FANTASMA --- */
+    /* --- VISTA 5: COMPARADOR CHILE vs ARGENTINA --- */
     .compare-header {
       text-align: center;
       display: flex;
@@ -1211,7 +1358,7 @@
       font-weight: 700;
       padding: 0.5rem 1.1rem;
       border-radius: 999px;
-      border: 1.5px solid #111;
+      border: 1.5px solid var(--ink);
       background: #fff;
       cursor: pointer;
     }
@@ -1253,7 +1400,7 @@
     .vs-badge {
       font-size: 1.35rem;
       font-weight: 900;
-      color: #111;
+      color: var(--ink);
     }
 
     .ghost-fusion-stage {
@@ -1287,7 +1434,7 @@
       mix-blend-mode: multiply;
     }
 
-    /* --- VISTA 6: SÍNTESIS VISUAL DE RESULTADOS DE GRAN ESCALA --- */
+    /* --- VISTA 6: SÍNTESIS --- */
     .synthesis-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1320,7 +1467,7 @@
       font-size: 0.92rem;
       font-weight: 600;
       line-height: 1.48;
-      color: #333;
+      color: #334155;
       max-width: 310px;
     }
 
@@ -1338,7 +1485,7 @@
       align-items: center;
       justify-content: space-between;
       background: rgba(255, 255, 255, 0.97);
-      border-top: 1px solid #e6e6ea;
+      border-top: 1px solid var(--border-soft);
       z-index: 85;
     }
 
@@ -1350,15 +1497,15 @@
       letter-spacing: 0.05em;
       padding: 0.62rem 1.35rem;
       border-radius: 999px;
-      border: 1.5px solid #111;
+      border: 1.5px solid var(--ink);
       background: #fff;
-      color: #111;
+      color: var(--ink);
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
     .nav-btn:hover:not(:disabled) {
-      background: #111;
+      background: var(--ink);
       color: #fff;
     }
 
@@ -1375,7 +1522,7 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #444;
+      color: #475569;
     }
 
     .step-pills {
@@ -1391,14 +1538,14 @@
       width: 24px;
       height: 7px;
       border-radius: 999px;
-      background: #e2e2e2;
+      background: #cbd5e1;
       border: none;
       cursor: pointer;
       transition: background 0.3s ease, width 0.3s ease;
     }
 
     .step-pill.active {
-      background: #0a0a0a;
+      background: var(--ink);
       width: 36px;
     }
 
@@ -1411,9 +1558,6 @@
       .unified-pillar {
         height: 44vh;
         width: 22vh;
-      }
-      .about-grid {
-        grid-template-columns: 1fr;
       }
       .view.active.view-countries {
         grid-template-columns: 1fr;
@@ -1436,7 +1580,15 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR DERECHA: CONTADOR DE PERSONAS (EN ZONA DE CALLES) + BOTÓN ABOUT -->
+  <!-- CORTINA DE TRANSICIÓN CON FORMAS GIGANTES DE BALDOSA -->
+  <div class="tile-curtain-overlay" id="tile-curtain-overlay" aria-hidden="true">
+    <div class="curtain-shape curtain-shape-1"></div>
+    <div class="curtain-shape curtain-shape-2"></div>
+    <div class="curtain-shape curtain-shape-3"></div>
+    <div class="curtain-shape curtain-shape-4"></div>
+  </div>
+
+  <!-- BARRA SUPERIOR DERECHA: CONTADOR DE PERSONAS + ABOUT -->
   <div class="top-right-controls">
     <button type="button" class="people-hud-pill" id="people-hud-pill" onclick="togglePeoplePopover()" title="Ver visualización de personas que eligieron esta calle">
       <div class="people-hud-mini-grid" id="people-hud-mini-grid"></div>
@@ -1451,7 +1603,7 @@
     </button>
   </div>
 
-  <!-- TARJETA DESPLEGABLE CON RETÍCULA DE SILUETAS DE PERSONAS (ESTILO MODULAR 5x5) -->
+  <!-- TARJETA DESPLEGABLE CON RETÍCULA DE SILUETAS DE PERSONAS -->
   <aside class="people-popover-card" id="people-popover-card">
     <div class="people-popover-header">
       <span class="people-popover-title" id="people-popover-title">Preferencia · 14 de 25 personas</span>
@@ -1461,16 +1613,22 @@
     <p class="people-popover-desc" id="people-popover-desc"></p>
   </aside>
 
-  <!-- PESTAÑA LATERAL DESPLEGABLE CON EXPLICACIÓN DE LA PÁGINA ACTUAL -->
+  <!-- PESTAÑA LATERAL DESPLEGABLE "ABOUT" CON TODA LA INFORMACIÓN FILTRADA DE PORTADA -->
   <div class="about-drawer-backdrop" id="about-backdrop" onclick="closeAboutDrawer()"></div>
   <aside class="about-drawer-tab" id="about-drawer" aria-hidden="true">
     <div class="about-drawer-top">
       <div class="about-drawer-header">
-        <span class="about-drawer-step" id="about-step-tag">PÁGINA 01 DE 06</span>
+        <span class="about-drawer-step" id="about-step-tag">ACERCA DEL PROYECTO</span>
         <button type="button" class="about-close-btn" onclick="closeAboutDrawer()" aria-label="Cerrar About">✕</button>
       </div>
-      <h3 class="about-drawer-title" id="about-title">Conjunto Total de Baldosas</h3>
+      <h3 class="about-drawer-title" id="about-title">Investigación Urbana Comparada</h3>
       <div class="about-drawer-body" id="about-body"></div>
+      <div class="about-palette-list">
+        <div class="palette-chip"><span class="palette-swatch" style="background:var(--c-continuity);"></span>Continuidad de paso</div>
+        <div class="palette-chip"><span class="palette-swatch" style="background:var(--c-pavement);"></span>Estado del pavimento</div>
+        <div class="palette-chip"><span class="palette-swatch" style="background:var(--c-stability);"></span>Estabilidad y relieve</div>
+        <div class="palette-chip"><span class="palette-swatch" style="background:var(--c-rhythm);"></span>Ritmo de marcha</div>
+      </div>
       <div class="about-drawer-box" id="about-box"></div>
     </div>
     <div class="about-drawer-footer">
@@ -1479,44 +1637,36 @@
   </aside>
 
   <main id="app">
-    <!-- PASO 1: PRESENTACIÓN DE GRAN ESCALA + PIEZAS EN MOVIMIENTO CONTINUO FORMANDO BALDOSAS NUEVAS -->
+    <!-- PASO 1: PORTADA LIMPIA, SINTÉTICA Y CON BALDOSAS EN MOVIMIENTO -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar-wrap">
         <div class="unified-pillar" id="unified-pillar"></div>
-        <span class="pillar-caption reveal-text" style="animation-delay: 1.4s;">8 Baldosas dinámicas · Formando combinaciones en vivo</span>
+        <span class="pillar-caption reveal-text" style="animation-delay: 0.9s;">8 Baldosas modulares · En transformación continua</span>
       </div>
 
       <div class="intro-content">
-        <span class="kicker reveal-text" style="animation-delay: 1.3s;">Investigación Urbana Comparada · Valparaíso &amp; Buenos Aires</span>
-        <h1 class="hero-title reveal-text" style="animation-delay: 1.5s;">TRANSITAVILIDAD</h1>
+        <span class="kicker reveal-text" style="animation-delay: 0.8s;">Valparaíso &amp; Buenos Aires</span>
+        <h1 class="hero-title reveal-text" style="animation-delay: 1s;">TRANSITAVILIDAD</h1>
 
-        <div class="about-grid reveal-text" style="animation-delay: 1.7s;">
-          <div class="about-card">
-            <span class="about-card-title">Una ruta de 4 calles por país</span>
-            <p>
-              Las <strong>8 calles estudiadas</strong> corresponden a <strong>4 calles de una misma ruta en Valparaíso (Chile)</strong> (Serrano, Cochrane, Blanco y Errázuriz) y <strong>4 calles de una misma ruta en Buenos Aires (Argentina)</strong> (Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo). Evaluamos <strong>cuál de las 4 calles prefieren las personas</strong> al caminar.
-            </p>
-          </div>
-          <div class="about-card">
-            <span class="about-card-title">¿Cómo se compone cada baldosa?</span>
-            <p>
-              Cada calle se traduce en una <strong>baldosa modular densa de 4 capas ortogonales encajadas</strong>: <strong>1) Continuidad de paso</strong>, <strong>2) Estado del pavimento</strong>, <strong>3) Estabilidad y relieve</strong> y <strong>4) Ritmo de marcha</strong>. Mientras más densa y entrelazada es la baldosa, mayor es la preferencia peatonal.
-            </p>
-          </div>
-        </div>
-
-        <div class="route-preference-strip reveal-text" style="animation-delay: 1.9s;">
-          <strong>Preferencia en cada ruta:</strong> En la ruta de Valparaíso (Serrano → Cochrane → Blanco → Errázuriz), las personas prefieren <strong>Serrano</strong> (14 de 25 personas). En la ruta de Buenos Aires (Av. Colón → Azopardo → Av. Huergo → Av. Alicia Moreau de Justo), prefieren <strong>Av. Alicia Moreau de Justo</strong> (15 de 25 personas).
-        </div>
-
-        <div class="legend-inline reveal-text" style="animation-delay: 2.05s;">
-          <span class="legend-item"><span class="legend-dot" style="background:#17469E;"></span> <strong>1/5</strong> = Nodo puntual (corte, hoyo o pausa aislada)</span>
-          <span class="legend-item"><span class="legend-pill" style="background:#17469E;"></span> <strong>2/5 – 5/5</strong> = Tramo continuo encajado en la retícula 3×3</span>
-        </div>
-
-        <p class="nav-hint-note reveal-text" style="animation-delay: 2.2s;">
-          En esta portada las piezas se recombinan continuamente; al pulsar <strong>Siguiente →</strong> hacia Chile y Argentina, cada baldosa queda definida con sus datos reales.
+        <p class="hero-lead reveal-text" style="animation-delay: 1.2s;">
+          Visualización comparada de <strong>dos rutas urbanas de 4 calles</strong>. Cada baldosa traduce en cuatro capas cromáticas la experiencia real de caminar y qué calle prefieren las personas.
         </p>
+
+        <div class="palette-legend-bar reveal-text" style="animation-delay: 1.4s;">
+          <div class="legend-item"><span class="legend-dot" style="background:var(--c-continuity);"></span>Continuidad de paso</div>
+          <div class="legend-item"><span class="legend-dot" style="background:var(--c-pavement);"></span>Estado del pavimento</div>
+          <div class="legend-item"><span class="legend-dot" style="background:var(--c-stability);"></span>Estabilidad y relieve</div>
+          <div class="legend-item"><span class="legend-dot" style="background:var(--c-rhythm);"></span>Ritmo de marcha</div>
+        </div>
+
+        <div class="hero-actions-row reveal-text" style="animation-delay: 1.6s;">
+          <button type="button" class="btn-primary" onclick="nextView()">
+            Explorar rutas →
+          </button>
+          <button type="button" class="btn-outline" onclick="toggleAboutDrawer()">
+            Leer sobre el estudio (About)
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1539,7 +1689,7 @@
       </div>
     </section>
 
-    <!-- PASO 3: SEPARACIÓN POR CALLES + STREET VIEW + CONTADOR DE PERSONAS -->
+    <!-- PASO 3: CALLES PRESIONABLES DIRECTAMENTE PARA ABRIR SU DESGLOSE -->
     <section class="view view-streets" id="view-3">
       <div class="streets-controls-bar">
         <div class="country-switcher">
@@ -1557,12 +1707,12 @@
       <div class="streets-header">
         <div class="eyebrow" id="streets-country-eyebrow">CHILE · VALPARAÍSO</div>
         <h2>Las 4 calles que componen esta ruta y cuál prefieren las personas</h2>
-        <p>Haz clic en una baldosa para ver cuántas personas la eligieron arriba a la derecha, abrir su <strong>Street View</strong> o <strong>Desglosar</strong> sus 4 capas.</p>
+        <p>Presiona directamente sobre cualquier calle o baldosa para abrir su desglose, o consulta su ubicación en <strong>Street View ↗</strong>.</p>
       </div>
       <div class="streets-grid" id="streets-grid-container"></div>
     </section>
 
-    <!-- PASO 4: DESGLOSE INMERSIVO + SIMULADOR DE CAMINATA + RAYOS X -->
+    <!-- PASO 4: DESGLOSE SIN SALTOS + RITMO DEL CAMINO CLARO (PAUSADO / FLUIDO) -->
     <section class="view view-breakdown" id="view-4">
       <div class="breakdown-visual">
         <span class="tile-caption-top" id="bd-tile-caption">Composición modular de la baldosa</span>
@@ -1572,14 +1722,25 @@
             Encajar capas
           </button>
           <button type="button" class="btn-outline" id="toggle-walk-btn" onclick="toggleWalkSimulation()">
-            ▶ Simular caminata
+            ▶ Demostrar ritmo del camino
           </button>
           <button type="button" class="btn-outline" id="toggle-xray-btn" onclick="toggleXrayGrid()">
-            ⊞ Rayos X 3×3
+            ⊞ Retícula 3×3
           </button>
         </div>
-        <div class="walk-status-banner" id="walk-status-banner">
-          Mueve el cursor sobre la baldosa para explorar sus 4 capas en perspectiva 3D
+
+        <!-- Medidor visual claro del ritmo del camino (Fluido / Moderado / Pausado) -->
+        <div class="rhythm-meter-card">
+          <div class="rhythm-meter-header">
+            <span>Ritmo del camino</span>
+            <span class="rhythm-badge is-fluid" id="rhythm-badge">FLUIDO (4/5)</span>
+          </div>
+          <div class="rhythm-track-bar">
+            <div class="rhythm-runner-dot" id="rhythm-runner-dot"></div>
+          </div>
+          <p class="rhythm-desc-text" id="walk-status-banner">
+            Pulsa "Demostrar ritmo del camino" para observar cómo avanza el paso en esta calle.
+          </p>
         </div>
       </div>
 
@@ -1591,7 +1752,7 @@
         <h2 class="breakdown-title" id="bd-street-name">Serrano</h2>
         <p class="preference-verdict" id="bd-verdict"></p>
 
-        <div class="section-sublabel">Desglose por característica de transitabilidad (pasa el cursor para aislar su capa)</div>
+        <div class="section-sublabel">Desglose por característica (haz clic en una fila para aislar su capa sin que salte)</div>
         <div class="decomposed-bars" id="bd-bars"></div>
 
         <div class="section-sublabel">Registro de campo del pavimento y desplazamientos</div>
@@ -1608,7 +1769,7 @@
       </div>
     </section>
 
-    <!-- PASO 5: COMPARADOR ENTRE CHILE Y ARGENTINA + SUPERPOSICIÓN FANTASMA -->
+    <!-- PASO 5: COMPARADOR ENTRE CHILE Y ARGENTINA -->
     <section class="view view-compare" id="view-5">
       <div class="compare-header">
         <h2>Comparativa entre Rutas: Chile vs. Argentina</h2>
@@ -1658,7 +1819,7 @@
       </div>
     </section>
 
-    <!-- PASO 6: SÍNTESIS DE HALLAZGOS DE GRAN ESCALA -->
+    <!-- PASO 6: SÍNTESIS DE HALLAZGOS -->
     <section class="view view-synthesis" id="view-6">
       <div class="streets-header">
         <div class="eyebrow">Lectura de Resultados</div>
@@ -1689,12 +1850,12 @@
   <footer class="wizard-nav">
     <button type="button" class="nav-btn" id="btn-prev" onclick="prevView()" disabled>← Anterior</button>
     <div class="step-indicator">
-      <span id="step-label">01 · Ruta de 8 Baldosas</span>
+      <span id="step-label">01 · Portada</span>
       <div class="step-pills is-locked" id="step-pills-container">
         <button type="button" class="step-pill active" onclick="goToView(1)" title="01 · Portada"></button>
         <button type="button" class="step-pill" onclick="goToView(2)" title="02 · Chile vs Argentina"></button>
         <button type="button" class="step-pill" onclick="goToView(3)" title="03 · 4 Calles de la Ruta"></button>
-        <button type="button" class="step-pill" onclick="goToView(4)" title="04 · Desglose de Capas"></button>
+        <button type="button" class="step-pill" onclick="goToView(4)" title="04 · Desglose y Ritmo"></button>
         <button type="button" class="step-pill" onclick="goToView(5)" title="05 · Comparar Rutas"></button>
         <button type="button" class="step-pill" onclick="goToView(6)" title="06 · Síntesis"></button>
       </div>
@@ -1703,66 +1864,71 @@
   </footer>
 
   <script>
+    // PALETA CROMÁTICA ÚNICA Y CONSISTENTE PARA LAS 4 DIMENSIONES EN TODA LA WEB
+    const PALETTE = {
+      continuity: '#1E40AF', // Azul Cobalto — Continuidad de paso
+      pavement:   '#0284C7', // Azul Cerúleo — Estado del pavimento
+      stability:  '#0D9488', // Verde Esmeralda / Teal — Estabilidad y relieve
+      rhythm:     '#F59E0B'  // Ámbar Cálido — Ritmo de marcha
+    };
+
     const PAGE_ABOUT_CONTENT = {
       1: {
-        step: 'PÁGINA 01 DE 06 · PORTADA E INVESTIGACIÓN',
-        title: '8 calles: una ruta de 4 calles en cada país',
+        step: 'ACERCA DEL ESTUDIO · METODOLOGÍA Y RUTAS',
+        title: 'Una ruta de 4 calles en Valparaíso y 4 en Buenos Aires',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Las piezas modulares de las 8 calles recombinándose constantemente para formar nuevas configuraciones visuales en portada.',
-          '<strong>Preferencia peatonal:</strong> Al pasar a Chile y Argentina, las baldosas quedan definidas en su orden de ruta: <strong>Serrano, Cochrane, Blanco y Errázuriz</strong> en Valparaíso; y <strong>Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo</strong> en Buenos Aires.'
+          '<strong>¿Qué investiga TRANSITAVILIDAD?</strong> Las 8 calles estudiadas corresponden a <strong>4 calles de una misma ruta en Valparaíso (Chile)</strong> (Serrano, Cochrane, Blanco y Errázuriz) y <strong>4 calles de una misma ruta en Buenos Aires (Argentina)</strong> (Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo). Evaluamos <strong>cuál de las 4 calles prefieren las personas</strong> al caminar.',
+          '<strong>¿Cómo leer cada baldosa?</strong> Cada calle se traduce en una <strong>baldosa modular de 4 capas ortogonales encajadas</strong> con una única gama de 4 colores semánticos. Los nodos circulares (<strong>1/5</strong>) indican cortes o pausas puntuales; los tramos alargados (<strong>2/5 a 5/5</strong>) representan continuidad y estabilidad.'
         ],
-        box: 'Pulsa "Siguiente →" para fijar las 8 baldosas y comparar las rutas de Chile y Argentina.'
+        box: 'Preferidas de cada ruta: En Valparaíso gana Serrano (14 de 25 personas); en Buenos Aires gana Av. Alicia Moreau de Justo (15 de 25 personas).'
       },
       2: {
-        step: 'PÁGINA 02 DE 06 · RUTA CHILE VS. RUTA ARGENTINA',
-        title: 'Dos rutas urbanas de 4 calles ya definidas',
+        step: 'PÁGINA 02 · RUTA CHILE VS. RUTA ARGENTINA',
+        title: 'Dos rutas urbanas de 4 calles definidas',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> A la izquierda, las 4 baldosas definidas de la ruta en Valparaíso (Serrano, Cochrane, Blanco y Errázuriz); a la derecha, las 4 baldosas definidas de la ruta en Buenos Aires (Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo).',
-          '<strong>Interacción:</strong> Haz clic directamente sobre el bloque de <strong>CHILE</strong> o de <strong>ARGENTINA</strong> (o usa las píldoras inferiores) para explorar las calles de esa ruta.'
+          '<strong>¿Qué estás viendo?</strong> A la izquierda, las 4 baldosas de Valparaíso (Serrano, Cochrane, Blanco y Errázuriz); a la derecha, las 4 baldosas de Buenos Aires (Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo).',
+          '<strong>Interacción:</strong> Haz clic directamente sobre el bloque de <strong>CHILE</strong> o de <strong>ARGENTINA</strong> para entrar a sus 4 calles.'
         ],
-        box: 'Cada bloque muestra las 4 calles fijas con su densidad real de transitabilidad.'
+        box: 'Todas las baldosas comparten exactamente los mismos 4 colores para facilitar su comparación visual directa.'
       },
       3: {
-        step: 'PÁGINA 03 DE 06 · LAS 4 CALLES DE LA RUTA',
-        title: 'Cantidad de personas, Street View y orden de ruta',
+        step: 'PÁGINA 03 · LAS 4 CALLES DE LA RUTA',
+        title: 'Selección directa de calles y preferencia peatonal',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Las 4 calles de la ruta en su orden real, con botón directo a <strong>Street View ↗</strong> y botón <strong>Desglosar</strong> en cada tarjeta.',
-          '<strong>Cantidad de personas:</strong> Arriba a la derecha, junto a <em>About</em>, aparece cuántas personas de las 25 encuestadas eligieron la calle seleccionada, representado con la retícula modular de siluetas.'
+          '<strong>¿Qué estás viendo?</strong> Las 4 calles de la ruta seleccionada. Puedes presionar directamente sobre cualquier calle o baldosa para abrir su desglose detallado.',
+          '<strong>Cantidad de personas:</strong> Arriba a la derecha, junto a <em>About</em>, puedes desplegar la retícula de las 25 personas encuestadas para ver cuántas eligieron cada calle.'
         ],
-        box: 'Haz clic en la pastilla de personas arriba a la derecha para desplegar la retícula completa de encuestados.'
+        box: 'Cada tarjeta también cuenta con acceso directo a Google Street View ↗.'
       },
       4: {
-        step: 'PÁGINA 04 DE 06 · DESGLOSE POR CAPAS + SIMULADOR',
-        title: 'Anatomía densa, Simulador de Caminata y Rayos X',
+        step: 'PÁGINA 04 · DESGLOSE Y RITMO DEL CAMINO',
+        title: 'Anatomía de capas y comportamiento del paso',
         paragraphs: [
           '<strong>¿Qué estás viendo?</strong> La baldosa seleccionada descompuesta en sus 4 capas encajadas sobre la retícula 3×3.',
-          '<strong>Herramientas interactivas:</strong> Usa <strong>▶ Simular caminata</strong>, <strong>⊞ Rayos X 3×3</strong>, <strong>Encajar capas</strong> o abre el enlace directo a <strong>Google Street View ↗</strong>.'
+          '<strong>Interacción estable:</strong> Haz clic sobre cualquiera de las 4 filas de factores para aislar esa capa en la baldosa (vuelve a hacer clic para mostrar todas), o pulsa <strong>Demostrar ritmo del camino</strong> para ver si el paso es fluido, moderado o pausado.'
         ],
-        box: 'También puedes revisar la retícula de personas que eligieron esta calle en la esquina superior derecha.'
+        box: 'El color ámbar (#F59E0B) siempre representa el Ritmo de marcha tanto en la baldosa como en el medidor.'
       },
       5: {
-        step: 'PÁGINA 05 DE 06 · CONTRASTE BILATERAL',
+        step: 'PÁGINA 05 · CONTRASTE BILATERAL',
         title: 'Comparador directo y Superposición Fantasma',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Un contraste directo entre una calle de la ruta de Valparaíso y una calle de la ruta de Buenos Aires.',
-          '<strong>Superposición Fantasma:</strong> Pulsa el botón central <strong>Superponer baldosas</strong> para fusionar ambas piezas en una sola retícula translúcida.'
+          '<strong>¿Qué estás viendo?</strong> Un contraste directo entre una calle de Valparaíso y una calle de Buenos Aires bajo el mismo código cromático.',
+          '<strong>Superposición Fantasma:</strong> Pulsa <strong>Superponer baldosas</strong> para fusionar ambas piezas en una sola retícula translúcida.'
         ],
         box: 'Cada lado incluye su enlace directo a Google Street View.'
       },
       6: {
-        step: 'PÁGINA 06 DE 06 · SÍNTESIS DE HALLAZGOS',
+        step: 'PÁGINA 06 · SÍNTESIS DE HALLAZGOS',
         title: 'Por qué las personas prefieren ciertas calles',
         paragraphs: [
           '<strong>¿Qué estás viendo?</strong> Los tres indicadores cuantitativos que explican la preferencia peatonal dentro de cada ruta de 4 calles.',
           '<strong>Hallazgo central:</strong> La continuidad del paso (59%) y la estabilidad del relieve (39%) determinan qué calle eligen las personas al recorrer la ruta.'
         ],
-        box: 'Puedes volver a cualquier página anterior desde la barra inferior.'
+        box: 'Puedes navegar libremente entre todas las etapas desde la barra inferior.'
       }
     };
 
-    // ORDEN CORREGIDO:
-    // CHILE: 1) SERRANO, 2) COCHRANE, 3) BLANCO, 4) ERRÁZURIZ
-    // ARGENTINA: 1) AV. COLÓN, 2) AZOPARDO, 3) AV. HUERGO, 4) AV. ALICIA MOREAU DE JUSTO
     const STREETS_DATA = [
       {
         id: 'serrano',
@@ -1776,31 +1942,31 @@
         peopleCount: 14,
         peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/6fCYt9k6tYcsMVT28',
-        verdict: 'Es la calle que las personas prefieren dentro de la ruta de Valparaíso (14 de 25 encuestados): el tramo Cochrane–Serrano–Plaza Sotomayor presenta baldosas modulares estables (4/5), continuidad casi total (5/5) y un ritmo de marcha constante.',
+        verdict: 'Es la calle que las personas prefieren dentro de la ruta de Valparaíso (14 de 25 encuestados): presenta baldosas modulares estables (4/5), continuidad casi total (5/5) y un ritmo de marcha fluido y constante.',
         factors: [
           {
             label: 'Continuidad de paso',
             score: 5,
-            color: '#17469E',
+            color: PALETTE.continuity,
             note: 'Desplazamiento continuo (5/5) hasta Plaza Sotomayor sin cortes estructurales.'
           },
           {
             label: 'Estado del pavimento',
             score: 4,
-            color: '#7D60AC',
+            color: PALETTE.pavement,
             note: 'Baldosas modulares regulares (4/5) con buen mantenimiento general.'
           },
           {
             label: 'Estabilidad y relieve',
             score: 4,
-            color: '#533B6B',
+            color: PALETTE.stability,
             note: 'Relieve leve/plano (4/5) que permite caminar sin mirar constantemente el suelo.'
           },
           {
             label: 'Ritmo de marcha',
             score: 4,
-            color: '#0D9488',
-            note: 'Ritmo constante (4/5) con esfuerzo físico muy bajo.'
+            color: PALETTE.rhythm,
+            note: 'Ritmo fluido y constante (4/5) con esfuerzo físico muy bajo.'
           }
         ],
         soilMetrics: [
@@ -1821,31 +1987,31 @@
         peopleCount: 6,
         peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/Vrhyu1xL6DeJKfhn6',
-        verdict: 'Segunda calle más elegida de la ruta chilena (6 de 25 personas): muestra una baldosa larga y regular (estado 4/5 y continuidad 4/5 en el tramo Blanco–Cochrane), aunque los peatones realizan desvíos puntuales frente a carteles y paraderos.',
+        verdict: 'Segunda calle más elegida de la ruta chilena (6 de 25 personas): muestra una baldosa larga y regular (estado 4/5 y continuidad 4/5), aunque los peatones realizan desvíos puntuales frente a carteles y paraderos.',
         factors: [
           {
             label: 'Continuidad de paso',
             score: 4,
-            color: '#FF166B',
+            color: PALETTE.continuity,
             note: 'Casi continua (4/5), afectada solo por carteles comerciales en vereda.'
           },
           {
             label: 'Estado del pavimento',
             score: 4,
-            color: '#D90404',
+            color: PALETTE.pavement,
             note: 'Superficie regular en baldosa y hormigón (4/5).'
           },
           {
             label: 'Estabilidad y relieve',
             score: 2,
-            color: '#6E0202',
+            color: PALETTE.stability,
             note: 'Presencia puntual de charcos y bordes en esquinas (2/5).'
           },
           {
             label: 'Ritmo de marcha',
             score: 3,
-            color: '#FF5C9D',
-            note: 'Ritmo variable (3/5) por pausas frente a locales y paraderos.'
+            color: PALETTE.rhythm,
+            note: 'Ritmo moderado (3/5) con breves desaceleraciones frente a locales y paraderos.'
           }
         ],
         soilMetrics: [
@@ -1866,31 +2032,31 @@
         peopleCount: 3,
         peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/cZUd2sDM6ShNTMep8',
-        verdict: 'En el eje San Martín–Blanco–Cochrane la vereda es ancha, pero la baldosa se corta por 3 a 4 cambios bruscos de material (baldosa, adoquín, asfalto), rejillas de alcantarillado y falta de pintura visible en pasos cebra.',
+        verdict: 'La vereda es ancha, pero la baldosa se corta por 3 a 4 cambios bruscos de material (baldosa, adoquín, asfalto), rejillas de alcantarillado y detenciones frecuentes en los cruces vehiculares.',
         factors: [
           {
             label: 'Continuidad de paso',
             score: 3,
-            color: '#1CB5FF',
+            color: PALETTE.continuity,
             note: 'Interrupciones puntuales (3/5) en cruces vehiculares y pasos cebra.'
           },
           {
             label: 'Estado del pavimento',
             score: 3,
-            color: '#E86A00',
-            note: 'Materialidad mixta (3/5) con encuentros entre baldosa amarilla, adoquín y asfalto.'
+            color: PALETTE.pavement,
+            note: 'Materialidad mixta (3/5) con encuentros entre baldosa, adoquín y asfalto.'
           },
           {
             label: 'Estabilidad y relieve',
             score: 2,
-            color: '#8A4B08',
+            color: PALETTE.stability,
             note: 'Tapas y rejillas generan desniveles moderados (2/5).'
           },
           {
             label: 'Ritmo de marcha',
             score: 1,
-            color: '#5E0606',
-            note: 'Pausas obligadas al esperar cruce de micros y autos (1/5).'
+            color: PALETTE.rhythm,
+            note: 'Ritmo pausado (1/5): detenciones obligadas al cruzar intersecciones.'
           }
         ],
         soilMetrics: [
@@ -1911,31 +2077,31 @@
         peopleCount: 2,
         peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/Htb6wgESyoiSejbh7',
-        verdict: 'Es la calle menos elegida de la ruta de Valparaíso (solo 2 de 25 personas): en el tramo Muelle–Mercado Puerto por Errázuriz se registran baldosas rotas, tapas de alcantarillado obstruidas con relieves y paso de bicicletas por la vereda.',
+        verdict: 'Es la calle menos elegida de la ruta de Valparaíso (solo 2 de 25 personas): se registran baldosas rotas, tapas de alcantarillado obstruidas con relieves y paso de bicicletas por la vereda.',
         factors: [
           {
             label: 'Continuidad de paso',
             score: 1,
-            color: '#4DA6FF',
+            color: PALETTE.continuity,
             note: 'Muy interrumpida (1/5) por rampas obstruidas y desniveles.'
           },
           {
             label: 'Estado del pavimento',
             score: 1,
-            color: '#42030B',
-            note: 'Suelo muy irregular/deteriorado (1/5): baldosas rotas y reparaciones de cemento.'
+            color: PALETTE.pavement,
+            note: 'Suelo muy irregular/deteriorado (1/5): baldosas rotas y parches de cemento.'
           },
           {
             label: 'Estabilidad y relieve',
             score: 1,
-            color: '#C20E4D',
+            color: PALETTE.stability,
             note: 'Inestable (1/5): obliga a mantener atención visual casi constante al suelo.'
           },
           {
             label: 'Ritmo de marcha',
             score: 2,
-            color: '#FF85B8',
-            note: 'Marcha lenta e irregular (2/5) por esquivar obstáculos y ciclistas.'
+            color: PALETTE.rhythm,
+            note: 'Ritmo pausado e irregular (2/5) por esquivar obstáculos y ciclistas.'
           }
         ],
         soilMetrics: [
@@ -1956,31 +2122,31 @@
         peopleCount: 6,
         peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/asUoqfPCDfeuxUJ88',
-        verdict: 'Segunda calle más elegida de la ruta de Buenos Aires (6 de 25 personas y 9 fichas positivas en transitabilidad): veredas amplias de baldosa regular que permiten un paso fluido y constante.',
+        verdict: 'Segunda calle más elegida de la ruta de Buenos Aires (6 de 25 personas): veredas amplias de baldosa regular que permiten un paso fluido, moderado únicamente en cruces semaforizados.',
         factors: [
           {
             label: 'Continuidad de paso',
             score: 4,
-            color: '#F25C00',
+            color: PALETTE.continuity,
             note: 'Traza peatonal continua (4/5) a lo largo de la avenida.'
           },
           {
             label: 'Estado del pavimento',
             score: 4,
-            color: '#F50A0A',
+            color: PALETTE.pavement,
             note: 'Baldosas en buen estado general (4/5), con desgaste puntual en esquinas.'
           },
           {
             label: 'Estabilidad y relieve',
             score: 2,
-            color: '#2B4E96',
+            color: PALETTE.stability,
             note: 'Rejillas y accesos vehiculares puntuales (2/5).'
           },
           {
             label: 'Ritmo de marcha',
             score: 3,
-            color: '#FFD000',
-            note: 'Ritmo constante (3/5), moderado únicamente en cruces semaforizados.'
+            color: PALETTE.rhythm,
+            note: 'Ritmo moderado (3/5) por esperas breves en esquinas semaforizadas.'
           }
         ],
         soilMetrics: [
@@ -2001,31 +2167,31 @@
         peopleCount: 1,
         peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/hgiRsd6xMvDDwm9n8',
-        verdict: 'Es la calle menos elegida de la ruta de Buenos Aires (1 de 25 personas): presenta interrupciones frecuentes por accesos de carga, desniveles en el pavimento y tramos con vereda deteriorada que frenan el paso.',
+        verdict: 'Es la calle menos elegida de la ruta de Buenos Aires (1 de 25 personas): presenta interrupciones frecuentes por accesos de carga, desniveles en el pavimento y tramos deteriorados que frenan el paso.',
         factors: [
           {
             label: 'Continuidad de paso',
             score: 1,
-            color: '#A83A00',
+            color: PALETTE.continuity,
             note: 'Recorrido interrumpido (1/5) por entradas de camiones y cortes.'
           },
           {
             label: 'Estado del pavimento',
             score: 2,
-            color: '#DF0000',
+            color: PALETTE.pavement,
             note: 'Pavimento irregular con parches y desgaste vehicular (2/5).'
           },
           {
             label: 'Estabilidad y relieve',
             score: 1,
-            color: '#FF6600',
+            color: PALETTE.stability,
             note: 'Desniveles y encuentros irregulares al pisar (1/5).'
           },
           {
             label: 'Ritmo de marcha',
             score: 1,
-            color: '#8F0000',
-            note: 'Marcha lenta y con pausas frecuentes (1/5).'
+            color: PALETTE.rhythm,
+            note: 'Ritmo muy pausado (1/5) con detenciones constantes.'
           }
         ],
         soilMetrics: [
@@ -2046,31 +2212,31 @@
         peopleCount: 3,
         peopleTotal: 25,
         streetViewUrl: 'https://maps.app.goo.gl/5A8HoTfw8vthg6MC9',
-        verdict: 'Tiene un corredor lineal largo (7 fichas positivas en transitabilidad), pero acumula 7 fichas negativas porque los cruces anchos y los desniveles hacia el bajo obligan a detener el ritmo de marcha (3 de 25 personas).',
+        verdict: 'Tiene un corredor lineal largo, pero los cruces anchos y los desniveles hacia el bajo obligan a detener el ritmo de marcha de forma reiterada (3 de 25 personas).',
         factors: [
           {
             label: 'Continuidad de paso',
             score: 4,
-            color: '#FF007F',
+            color: PALETTE.continuity,
             note: 'Corredor longitudinal amplio (4/5) paralelo al parque lineal.'
           },
           {
             label: 'Estado del pavimento',
             score: 2,
-            color: '#3B5998',
+            color: PALETTE.pavement,
             note: 'Alternancia entre baldosas nuevas y tramos en reparación (2/5).'
           },
           {
             label: 'Estabilidad y relieve',
             score: 1,
-            color: '#38BDF8',
+            color: PALETTE.stability,
             note: 'Pendientes y bordes de cruce marcados (1/5).'
           },
           {
             label: 'Ritmo de marcha',
             score: 1,
-            color: '#E66000',
-            note: 'Largas esperas en cruces vehiculares de alto flujo (1/5).'
+            color: PALETTE.rhythm,
+            note: 'Ritmo pausado (1/5) por largas esperas en cruces de alto flujo.'
           }
         ],
         soilMetrics: [
@@ -2096,26 +2262,26 @@
           {
             label: 'Continuidad de paso',
             score: 5,
-            color: '#3B429F',
+            color: PALETTE.continuity,
             note: 'Paseo peatonal ininterrumpido (5/5) de gran ancho.'
           },
           {
             label: 'Estado del pavimento',
             score: 4,
-            color: '#FF2E7E',
+            color: PALETTE.pavement,
             note: 'Baldosas parejas y bien mantenidas (4/5) sin hoyos.'
           },
           {
             label: 'Estabilidad y relieve',
             score: 4,
-            color: '#FF75B5',
+            color: PALETTE.stability,
             note: 'Superficie plana y estable al pisar (4/5).'
           },
           {
             label: 'Ritmo de marcha',
             score: 4,
-            color: '#E11D48',
-            note: 'Desplazamiento constante y relajado (4/5).'
+            color: PALETTE.rhythm,
+            note: 'Ritmo fluido y relajado (4/5) sin interrupciones.'
           }
         ],
         soilMetrics: [
@@ -2126,59 +2292,87 @@
       }
     ];
 
+    // Siluetas de personas usando exactamente la misma gama cromática armónica del proyecto
     const PEOPLE_SILHOUETTE_PALETTE = [
-      { head: '#0a0a0a', body: '#1264b8' },
-      { head: '#5a230b', body: '#8da9c4' },
-      { head: '#d5e5d8', body: '#092338' },
-      { head: '#2b2d3c', body: '#4b6ba8' },
-      { head: '#8c1d63', body: '#dbe7dc' },
+      { head: '#0f172a', body: PALETTE.continuity },
+      { head: '#1e3a8a', body: PALETTE.pavement },
+      { head: '#115e59', body: PALETTE.stability },
+      { head: '#92400e', body: PALETTE.rhythm },
+      { head: '#1e293b', body: '#60a5fa' },
 
-      { head: '#0b1957', body: '#9ab3cc' },
-      { head: '#2c1810', body: '#d9cbe8' },
-      { head: '#cbbce0', body: '#c8b8db' },
-      { head: '#ffc61a', body: '#23828c' },
-      { head: '#135c7a', body: '#e5e7eb' },
+      { head: PALETTE.continuity, body: '#bae6fd' },
+      { head: '#0f172a', body: '#99f6e4' },
+      { head: '#0369a1', body: '#fde68a' },
+      { head: PALETTE.rhythm, body: PALETTE.stability },
+      { head: PALETTE.stability, body: '#dbeafe' },
 
-      { head: '#8fa9c7', body: '#f3f4f6' },
-      { head: '#b34284', body: '#b8c9d9' },
-      { head: '#622370', body: '#d8cde6' },
-      { head: '#f02b2b', body: '#8973ab' },
-      { head: '#6d8299', body: '#f0f1f4' },
+      { head: '#334155', body: PALETTE.pavement },
+      { head: PALETTE.pavement, body: '#cbd5e1' },
+      { head: '#1e40af', body: '#5eead4' },
+      { head: '#b45309', body: '#93c5fd' },
+      { head: '#0f766e', body: '#fef3c7' },
 
-      { head: '#e4e5f1', body: '#eef2f6' },
-      { head: '#24222e', body: '#d8e7dc' },
-      { head: '#664970', body: '#cee0d2' },
-      { head: '#f8f9fa', body: '#efc3b8' },
-      { head: '#34137a', body: '#241414' },
+      { head: '#1e293b', body: '#e0f2fe' },
+      { head: '#0284c7', body: '#ccfbf1' },
+      { head: '#0d9488', body: '#bfdbfe' },
+      { head: '#d97706', body: '#e2e8f0' },
+      { head: '#1d4ed8', body: '#fde68a' },
 
-      { head: '#0b253c', body: '#e5ebe6' },
-      { head: '#f5c724', body: '#dce8df' },
-      { head: '#2c4c59', body: '#d5e3d8' },
-      { head: '#e6f0e8', body: '#e6a89c' },
-      { head: '#e67373', body: '#e5ebe6' }
+      { head: '#0f172a', body: '#7dd3fc' },
+      { head: '#f59e0b', body: '#1e3a8a' },
+      { head: '#0f766e', body: '#e0f2fe' },
+      { head: '#0369a1', body: '#99f6e4' },
+      { head: '#1e40af', body: '#fef08a' }
     ];
 
     let currentView = 1;
     let selectedCountry = 'CHILE';
-    let selectedStreetIdx = 0; // Serrano (índice 0)
+    let selectedStreetIdx = 0; // Serrano
     let currentSortMode = 'route';
     let clipCounter = 0;
     let walkAnimFrame = null;
     let isWalking = false;
     let introMutationInterval = null;
     let introCycleCounter = 0;
+    let focusedFactorIdx = null;
+    let isTransitioning = false;
 
     const STEP_NAMES = {
-      1: '01 · Ruta de 8 Baldosas',
+      1: '01 · Portada',
       2: '02 · Ruta Chile vs Argentina',
       3: '03 · 4 Calles de la Ruta',
-      4: '04 · Desglose de Transitabilidad',
+      4: '04 · Desglose y Ritmo',
       5: '05 · Comparar Rutas',
-      6: '06 · Síntesis de Preferencia'
+      6: '06 · Síntesis'
     };
 
     /* ======================================================
-       GENERADOR DE VISUALIZACIÓN DE PERSONAS (RETÍCULA 5x5)
+       CORTINA DE TRANSICIÓN CON FORMAS GIGANTES DE BALDOSA
+       ====================================================== */
+    function playTileTransition(onMidpoint) {
+      if (isTransitioning) {
+        onMidpoint();
+        return;
+      }
+      isTransitioning = true;
+      const overlay = document.getElementById('tile-curtain-overlay');
+      overlay.classList.remove('is-active');
+      void overlay.offsetWidth; // Reiniciar keyframes
+      overlay.classList.add('is-active');
+
+      // Justo cuando las formas gigantes cubren el 100% de la pantalla (430ms), cambiamos la vista
+      setTimeout(() => {
+        onMidpoint();
+      }, 430);
+
+      setTimeout(() => {
+        overlay.classList.remove('is-active');
+        isTransitioning = false;
+      }, 980);
+    }
+
+    /* ======================================================
+       VISUALIZACIÓN DE PERSONAS (RETÍCULA 5x5)
        ====================================================== */
     function buildPeopleMosaicSVG(activeCount, totalCount = 25, isMini = false) {
       const cols = 5;
@@ -2193,9 +2387,9 @@
         const isChosen = idx < activeCount;
         const colors = PEOPLE_SILHOUETTE_PALETTE[idx % PEOPLE_SILHOUETTE_PALETTE.length];
 
-        const headColor = isChosen ? colors.head : '#d8dce3';
-        const bodyColor = isChosen ? colors.body : '#eceff4';
-        const cellBg = r % 2 === c % 2 ? '#f4f6f8' : '#ebedf2';
+        const headColor = isChosen ? colors.head : '#cbd5e1';
+        const bodyColor = isChosen ? colors.body : '#e2e8f0';
+        const cellBg = r % 2 === c % 2 ? '#f8fafc' : '#f1f5f9';
 
         const clipCellId = `pcell-${isMini ? 'm' : 'f'}-${idx}-${Math.random().toString(36).slice(2, 6)}`;
         shapes += `
@@ -2206,7 +2400,7 @@
               </clipPath>
             </defs>
             <rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="${cellBg}" />
-            <g clip-path="url(#${clipCellId})" opacity="${isChosen ? '1' : '0.48'}">
+            <g clip-path="url(#${clipCellId})" opacity="${isChosen ? '1' : '0.45'}">
               <circle cx="${cx}" cy="${cy + 23}" r="21" fill="${bodyColor}" />
               <circle cx="${cx}" cy="${cy - 4}" r="11.2" fill="${headColor}" />
             </g>
@@ -2248,7 +2442,7 @@
     }
 
     /* ======================================================
-       CONTROL DE LA PESTAÑA ABOUT EN ESQUINA SUPERIOR DERECHA
+       PESTAÑA ABOUT
        ====================================================== */
     function updateAboutDrawerContent(viewNum) {
       const data = PAGE_ABOUT_CONTENT[viewNum] || PAGE_ABOUT_CONTENT[1];
@@ -2282,16 +2476,16 @@
     }
 
     /* ======================================================
-       INCLINACIÓN 3D MAGNÉTICA + PARALAJE INTERNO DE 4 CAPAS
+       INCLINACIÓN 3D SUAVE EN TARJETAS DE EXPLORACIÓN
        ====================================================== */
-    function attach3DParallax(containerEl, maxTiltDeg = 13, layerDepthPx = 11) {
+    function attach3DParallax(containerEl, maxTiltDeg = 10, layerDepthPx = 8) {
       containerEl.addEventListener('mousemove', (e) => {
         const rect = containerEl.getBoundingClientRect();
         const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
 
         containerEl.classList.add('is-tilting');
-        containerEl.style.transform = `perspective(760px) rotateX(${(-ny * maxTiltDeg).toFixed(2)}deg) rotateY(${(nx * maxTiltDeg).toFixed(2)}deg) scale(1.03)`;
+        containerEl.style.transform = `perspective(760px) rotateX(${(-ny * maxTiltDeg).toFixed(2)}deg) rotateY(${(nx * maxTiltDeg).toFixed(2)}deg) scale(1.02)`;
 
         const glare = containerEl.querySelector('.tile-glare');
         if (glare) {
@@ -2316,7 +2510,7 @@
     }
 
     /* ======================================================
-       GENERADOR DE BALDOSAS DENSAS EN RETÍCULA 3x3 + RAYOS X
+       GENERADOR DE BALDOSAS DENSAS EN RETÍCULA 3x3
        ====================================================== */
     function getIndividualFlightVector(seedIndex, animateMode) {
       if (!animateMode) {
@@ -2426,7 +2620,7 @@
 
       const layersMarkup = f.map((factor, idx) => {
         const blend = idx % 2 === 1 ? 'style="mix-blend-mode: multiply;"' : '';
-        const opacity = factor.score === 1 ? '0.98' : '0.90';
+        const opacity = factor.score === 1 ? '0.96' : '0.88';
         return `
           <g class="layer-group layer-${idx}" ${blend} opacity="${opacity}">
             <g class="parallax-layer" style="transition: transform 0.14s ease-out;">
@@ -2437,7 +2631,7 @@
       }).join('');
 
       const modularCoreDots = `
-        <g opacity="0.22" fill="#9ea3b0">
+        <g opacity="0.22" fill="#94a3b8">
           <circle cx="48" cy="48" r="5" /><circle cx="100" cy="48" r="5" /><circle cx="152" cy="48" r="5" />
           <circle cx="48" cy="100" r="5" /><circle cx="100" cy="100" r="5" /><circle cx="152" cy="100" r="5" />
           <circle cx="48" cy="152" r="5" /><circle cx="100" cy="152" r="5" /><circle cx="152" cy="152" r="5" />
@@ -2446,28 +2640,24 @@
 
       const extrasMarkup = includeInteractiveExtras ? `
         <g class="xray-overlay">
-          <line x1="48" y1="8" x2="48" y2="192" stroke="#111" stroke-width="0.9" stroke-dasharray="3 3" />
-          <line x1="100" y1="8" x2="100" y2="192" stroke="#17469E" stroke-width="1.1" stroke-dasharray="3 3" />
-          <line x1="152" y1="8" x2="152" y2="192" stroke="#111" stroke-width="0.9" stroke-dasharray="3 3" />
-          <line x1="8" y1="48" x2="192" y2="48" stroke="#111" stroke-width="0.9" stroke-dasharray="3 3" />
-          <line x1="8" y1="100" x2="192" y2="100" stroke="#17469E" stroke-width="1.1" stroke-dasharray="3 3" />
-          <line x1="8" y1="152" x2="192" y2="152" stroke="#111" stroke-width="0.9" stroke-dasharray="3 3" />
-          <circle cx="48" cy="48" r="3.5" fill="#111" /><circle cx="100" cy="48" r="3.5" fill="#111" /><circle cx="152" cy="48" r="3.5" fill="#111" />
-          <circle cx="48" cy="100" r="3.5" fill="#111" /><circle cx="100" cy="100" r="4.5" fill="#17469E" /><circle cx="152" cy="100" r="3.5" fill="#111" />
-          <circle cx="48" cy="152" r="3.5" fill="#111" /><circle cx="100" cy="152" r="3.5" fill="#111" /><circle cx="152" cy="152" r="3.5" fill="#111" />
-          <text x="48" y="6" text-anchor="middle" font-size="6.5" font-weight="800" fill="#111">X48</text>
-          <text x="100" y="6" text-anchor="middle" font-size="6.5" font-weight="800" fill="#17469E">X100</text>
-          <text x="152" y="6" text-anchor="middle" font-size="6.5" font-weight="800" fill="#111">X152</text>
-          <text x="100" y="198" text-anchor="middle" font-size="6.5" font-weight="800" fill="#17469E">RETÍCULA 3×3 · GROSOR PISTA 54PX</text>
+          <line x1="48" y1="8" x2="48" y2="192" stroke="#0f172a" stroke-width="0.9" stroke-dasharray="3 3" />
+          <line x1="100" y1="8" x2="100" y2="192" stroke="#1E40AF" stroke-width="1.1" stroke-dasharray="3 3" />
+          <line x1="152" y1="8" x2="152" y2="192" stroke="#0f172a" stroke-width="0.9" stroke-dasharray="3 3" />
+          <line x1="8" y1="48" x2="192" y2="48" stroke="#0f172a" stroke-width="0.9" stroke-dasharray="3 3" />
+          <line x1="8" y1="100" x2="192" y2="100" stroke="#1E40AF" stroke-width="1.1" stroke-dasharray="3 3" />
+          <line x1="8" y1="152" x2="192" y2="152" stroke="#0f172a" stroke-width="0.9" stroke-dasharray="3 3" />
+          <circle cx="48" cy="48" r="3.5" fill="#0f172a" /><circle cx="100" cy="48" r="3.5" fill="#0f172a" /><circle cx="152" cy="48" r="3.5" fill="#0f172a" />
+          <circle cx="48" cy="100" r="3.5" fill="#0f172a" /><circle cx="100" cy="100" r="4.5" fill="#1E40AF" /><circle cx="152" cy="100" r="3.5" fill="#0f172a" />
+          <circle cx="48" cy="152" r="3.5" fill="#0f172a" /><circle cx="100" cy="152" r="3.5" fill="#0f172a" /><circle cx="152" cy="152" r="3.5" fill="#0f172a" />
         </g>
         <g class="walk-pulse-dot" id="walk-pulse-group" transform="translate(48, 48)">
-          <circle r="15" fill="#ffffff" opacity="0.92" />
-          <circle r="9.5" fill="#0a0a0a" />
-          <circle r="3.5" fill="#38BDF8" />
+          <circle r="15" fill="#ffffff" opacity="0.95" />
+          <circle r="9.5" fill="#0f172a" />
+          <circle r="4" fill="#F59E0B" />
         </g>
       ` : '';
 
-      const baseOpacity = street.tier === 'low' ? '0.98' : '0.84';
+      const baseOpacity = street.tier === 'low' ? '0.98' : '0.86';
       const baseClass = animateMode === 'once' ? 'tile-base-rect' : '';
       const clipAttr = animateMode ? '' : `clip-path="url(#${clipId})"`;
 
@@ -2478,7 +2668,7 @@
               <rect x="12" y="12" width="176" height="176" rx="34" />
             </clipPath>
           </defs>
-          <rect class="${baseClass}" x="12" y="12" width="176" height="176" rx="34" fill="#ededf2" stroke="#d8d8e0" stroke-width="1.8" opacity="${baseOpacity}" style="--base-op:${baseOpacity};" />
+          <rect class="${baseClass}" x="12" y="12" width="176" height="176" rx="34" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.8" opacity="${baseOpacity}" style="--base-op:${baseOpacity};" />
           <g ${clipAttr}>
             ${modularCoreDots}
             ${layersMarkup}
@@ -2499,16 +2689,15 @@
       if (animateMode === 'once') {
         setTimeout(() => {
           div.classList.add('is-settled');
-        }, 3100);
+        }, 2500);
       }
 
       if (enable3D) {
-        attach3DParallax(div, 12, 9);
+        attach3DParallax(div, 10, 8);
       }
 
       if (onClick) {
-        div.addEventListener('click', (e) => {
-          e.stopPropagation();
+        div.addEventListener('click', () => {
           onClick(streetIndex);
         });
       }
@@ -2530,13 +2719,10 @@
       if (cycle === 0) return baseStreet;
 
       const mutatedFactors = baseStreet.factors.map((f, fIdx) => {
-        const donorStreet = STREETS_DATA[(slotIndex + cycle + fIdx * 2) % STREETS_DATA.length];
-        const donorFactor = donorStreet.factors[fIdx];
         const newScore = ((f.score + cycle + fIdx) % 5) + 1;
         return {
           ...f,
-          score: newScore,
-          color: donorFactor.color
+          score: newScore
         };
       });
 
@@ -2579,10 +2765,10 @@
       gridAr.innerHTML = '';
 
       [0, 1, 2, 3].forEach((idx) => {
-        gridCl.appendChild(createTileNode(idx, null, 'once', true));
+        gridCl.appendChild(createTileNode(idx, null, false, true));
       });
       [4, 5, 6, 7].forEach((idx) => {
-        gridAr.appendChild(createTileNode(idx, null, 'once', true));
+        gridAr.appendChild(createTileNode(idx, null, false, true));
       });
 
       document.getElementById('synth-tile-1').innerHTML = buildParametricTileSVG(STREETS_DATA[0], 0, false);
@@ -2602,7 +2788,7 @@
     }
 
     /* ======================================================
-       VISTA 3: SELECCIÓN DE PAÍS Y REORDENAMIENTO ANIMADO FLIP
+       VISTA 3: SELECCIÓN DIRECTA DE CADA CALLE
        ====================================================== */
     function getSortedIndicesForCountry(country, sortMode) {
       const baseIndices = country === 'CHILE' ? [0, 1, 2, 3] : [4, 5, 6, 7];
@@ -2639,7 +2825,7 @@
         oldPositions[card.dataset.streetIdx] = card.getBoundingClientRect();
       });
 
-      renderStreetsCards(false);
+      renderStreetsCards();
 
       container.querySelectorAll('.street-item').forEach((card) => {
         const oldRect = oldPositions[card.dataset.streetIdx];
@@ -2651,7 +2837,7 @@
           card.style.transition = 'none';
           card.style.transform = `translate(${dx}px, ${dy}px)`;
           requestAnimationFrame(() => {
-            card.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease';
+            card.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease';
             card.style.transform = '';
           });
         }
@@ -2673,11 +2859,11 @@
         selectedStreetIdx = country === 'CHILE' ? 0 : 7;
       }
 
-      renderStreetsCards('once');
+      renderStreetsCards();
       updatePeopleHUD(selectedStreetIdx);
     }
 
-    function renderStreetsCards(animateMode = 'once') {
+    function renderStreetsCards() {
       const indices = getSortedIndicesForCountry(selectedCountry, currentSortMode);
       const container = document.getElementById('streets-grid-container');
       container.innerHTML = '';
@@ -2688,16 +2874,12 @@
         card.className = 'street-item' + (streetIdx === selectedStreetIdx ? ' is-selected' : '');
         card.dataset.streetIdx = String(streetIdx);
 
-        const handleSelectTile = () => {
-          selectedStreetIdx = streetIdx;
-          document.querySelectorAll('#streets-grid-container .street-item').forEach((el) => {
-            el.classList.remove('is-selected');
-          });
-          card.classList.add('is-selected');
-          updatePeopleHUD(streetIdx);
+        // Al presionar directamente en la calle o en su baldosa, abre su desglose inmediatamente
+        const handleOpenStreet = () => {
+          openStreetBreakdown(streetIdx);
         };
 
-        const tile = createTileNode(streetIdx, handleSelectTile, animateMode, true);
+        const tile = createTileNode(streetIdx, handleOpenStreet, false, true);
 
         const tag = document.createElement('div');
         tag.className = 'street-tile-tag';
@@ -2714,7 +2896,7 @@
         badge.textContent = street.tier === 'favorite'
           ? '★ Preferida de la ruta'
           : street.tier === 'low'
-            ? 'Menos preferida (Fragmentada)'
+            ? 'Menos preferida (Pausada)'
             : 'Opción intermedia de la ruta';
 
         const actionsRow = document.createElement('div');
@@ -2731,10 +2913,10 @@
         const detailBtn = document.createElement('button');
         detailBtn.type = 'button';
         detailBtn.className = 'mini-card-btn is-solid';
-        detailBtn.textContent = 'Desglosar';
+        detailBtn.textContent = 'Abrir desglose →';
         detailBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          openStreetBreakdown(streetIdx);
+          handleOpenStreet();
         });
 
         actionsRow.appendChild(svBtn);
@@ -2745,13 +2927,13 @@
         card.appendChild(label);
         card.appendChild(badge);
         card.appendChild(actionsRow);
-        card.addEventListener('click', handleSelectTile);
+        card.addEventListener('click', handleOpenStreet);
         container.appendChild(card);
       });
     }
 
     /* ======================================================
-       VISTA 4: DESGLOSE + SIMULADOR DE CAMINATA + RAYOS X
+       VISTA 4: DESGLOSE SIN SALTOS + RITMO DEL CAMINO CLARO
        ====================================================== */
     function stopWalkSimulation() {
       isWalking = false;
@@ -2764,14 +2946,39 @@
       const btn = document.getElementById('toggle-walk-btn');
       if (btn) {
         btn.classList.remove('is-active');
-        btn.textContent = '▶ Simular caminata';
+        btn.textContent = '▶ Demostrar ritmo del camino';
+      }
+      const runner = document.getElementById('rhythm-runner-dot');
+      if (runner) {
+        runner.style.left = '4px';
+      }
+    }
+
+    function updateRhythmIndicatorStatic(street) {
+      const rhythmFactor = street.factors.find((f) => f.label === 'Ritmo de marcha') || { score: 2 };
+      const score = rhythmFactor.score;
+      const badge = document.getElementById('rhythm-badge');
+      const banner = document.getElementById('walk-status-banner');
+
+      badge.classList.remove('is-fluid', 'is-moderate', 'is-paused');
+      if (score >= 4) {
+        badge.classList.add('is-fluid');
+        badge.textContent = `FLUIDO (${score}/5)`;
+        banner.textContent = `Camino fluido: avance continuo y constante sin detenciones en ${street.name}.`;
+      } else if (score === 3) {
+        badge.classList.add('is-moderate');
+        badge.textContent = `MODERADO (${score}/5)`;
+        banner.textContent = `Camino moderado: avance regular con desaceleraciones puntuales en ${street.name}.`;
+      } else {
+        badge.classList.add('is-paused');
+        badge.textContent = `PAUSADO (${score}/5)`;
+        banner.textContent = `Camino pausado: detenciones frecuentes por obstáculos o desniveles en ${street.name}.`;
       }
     }
 
     function toggleWalkSimulation() {
       if (isWalking) {
         stopWalkSimulation();
-        document.getElementById('walk-status-banner').textContent = 'Simulación detenida · Mueve el cursor para inclinar la baldosa en 3D';
         return;
       }
 
@@ -2783,27 +2990,19 @@
       stage.classList.add('is-walking');
       const btn = document.getElementById('toggle-walk-btn');
       btn.classList.add('is-active');
-      btn.textContent = '■ Detener caminata';
+      btn.textContent = '■ Detener demostración';
 
       const street = STREETS_DATA[selectedStreetIdx];
       const rhythmScore = street.factors.find((f) => f.label === 'Ritmo de marcha')?.score || 2;
       const continuityScore = street.factors.find((f) => f.label === 'Continuidad de paso')?.score || 2;
 
-      const banner = document.getElementById('walk-status-banner');
-      if (rhythmScore >= 4) {
-        banner.textContent = `Paso fluido y continuo (${rhythmScore}/5): ritmo constante sin detenciones en ${street.name}`;
-      } else if (rhythmScore === 3) {
-        banner.textContent = `Paso moderado (${rhythmScore}/5): avance regular con pausas breves por obstáculos en ${street.name}`;
-      } else {
-        banner.textContent = `Paso interrumpido (${rhythmScore}/5): frenadas frecuentes por desniveles o cortes en ${street.name}`;
-      }
-
       const waypoints = continuityScore >= 4
         ? [[48, 48], [100, 48], [152, 48], [152, 100], [100, 100], [100, 152], [152, 152], [48, 152], [48, 100], [48, 48]]
         : [[48, 48], [100, 48], [100, 100], [48, 152], [152, 152], [48, 48]];
 
-      const speed = 0.00055 + rhythmScore * 0.00038;
+      const baseSpeed = rhythmScore >= 4 ? 0.0018 : rhythmScore === 3 ? 0.0012 : 0.00075;
       let progress = 0;
+      let barPos = 0;
       let lastTime = performance.now();
 
       const stepWalk = (now) => {
@@ -2811,9 +3010,23 @@
         const dt = now - lastTime;
         lastTime = now;
 
-        const localFrac = progress % 1;
-        const pauseFactor = rhythmScore <= 2 && (localFrac < 0.24 || localFrac > 0.76) ? 0.22 : 1;
-        progress += dt * speed * pauseFactor;
+        // Comportamiento claramente diferenciado entre fluido, moderado y pausado
+        let paceMultiplier = 1;
+        if (rhythmScore <= 2) {
+          // Pausado: frena casi a cero en cada tramo
+          const wave = Math.sin(now * 0.006);
+          paceMultiplier = wave > 0.25 ? 0.05 : 1.35;
+        } else if (rhythmScore === 3) {
+          // Moderado: ligera desaceleración periódica
+          const wave = Math.sin(now * 0.004);
+          paceMultiplier = wave > 0.65 ? 0.35 : 1.05;
+        } else {
+          // Fluido: velocidad constante y continua
+          paceMultiplier = 1.0;
+        }
+
+        progress += dt * baseSpeed * paceMultiplier;
+        barPos = (barPos + dt * (baseSpeed * 0.38) * paceMultiplier) % 1;
 
         const segCount = waypoints.length - 1;
         const totalPos = progress % segCount;
@@ -2822,14 +3035,19 @@
         const [x1, y1] = waypoints[segIdx];
         const [x2, y2] = waypoints[segIdx + 1];
 
-        const jitter = continuityScore <= 2 ? Math.sin(now * 0.035) * 2.4 : 0;
-        const cx = x1 + (x2 - x1) * t + jitter;
+        const cx = x1 + (x2 - x1) * t;
         const cy = y1 + (y2 - y1) * t;
 
         const dot = document.getElementById('walk-pulse-group');
         if (dot) {
           dot.setAttribute('transform', `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})`);
         }
+
+        const runner = document.getElementById('rhythm-runner-dot');
+        if (runner) {
+          runner.style.left = `calc(${(barPos * 94).toFixed(1)}% + 4px)`;
+        }
+
         walkAnimFrame = requestAnimationFrame(stepWalk);
       };
 
@@ -2843,8 +3061,25 @@
       btn.classList.toggle('is-active', active);
     }
 
+    function selectFactorLayer(idx, street) {
+      const rows = document.querySelectorAll('#bd-bars .factor-row');
+      if (focusedFactorIdx === idx) {
+        focusedFactorIdx = null;
+        rows.forEach((r) => r.classList.remove('is-focused'));
+        clearHighlightLayer();
+        document.getElementById('bd-verdict').textContent = street.verdict;
+      } else {
+        focusedFactorIdx = idx;
+        rows.forEach((r, rIdx) => r.classList.toggle('is-focused', rIdx === idx));
+        highlightLayer(idx);
+        const factor = street.factors[idx];
+        document.getElementById('bd-verdict').textContent = `${factor.label} (${factor.score}/5): ${factor.note}`;
+      }
+    }
+
     function populateBreakdown(streetIdx) {
       stopWalkSimulation();
+      focusedFactorIdx = null;
       selectedStreetIdx = streetIdx;
       const street = STREETS_DATA[streetIdx];
       selectedCountry = street.country;
@@ -2855,16 +3090,16 @@
       document.getElementById('bd-street-name').textContent = `Baldosa · ${street.name}`;
       document.getElementById('bd-verdict').textContent = street.verdict;
       document.getElementById('bd-streetview-link').href = street.streetViewUrl;
-      document.getElementById('walk-status-banner').textContent = 'Mueve el cursor sobre la baldosa para explorar sus 4 capas en perspectiva 3D';
 
+      updateRhythmIndicatorStatic(street);
       updatePeopleHUD(streetIdx);
 
+      // En el desglose no aplicamos inclinación 3D sobre la baldosa para que las capas no salten ni se peguen
       const stage = document.getElementById('exploded-stage');
       stage.classList.add('is-exploded');
       stage.classList.remove('is-xray');
       document.getElementById('toggle-xray-btn').classList.remove('is-active');
       stage.innerHTML = buildParametricTileSVG(street, streetIdx, false, true);
-      attach3DParallax(stage, 10, 12);
       document.getElementById('toggle-explode-btn').textContent = 'Encajar capas';
 
       const barsContainer = document.getElementById('bd-bars');
@@ -2873,15 +3108,11 @@
       street.factors.forEach((factor, idx) => {
         const row = document.createElement('div');
         row.className = 'factor-row';
-        row.title = factor.note;
+        row.title = 'Haz clic para aislar esta capa';
 
-        row.addEventListener('mouseenter', () => {
-          highlightLayer(idx);
-          document.getElementById('bd-verdict').textContent = `${factor.label} (${factor.score}/5): ${factor.note}`;
-        });
-        row.addEventListener('mouseleave', () => {
-          clearHighlightLayer();
-          document.getElementById('bd-verdict').textContent = street.verdict;
+        // Selección estable por clic (sin eventos mouseenter/mouseleave que provocaban saltos)
+        row.addEventListener('click', () => {
+          selectFactorLayer(idx, street);
         });
 
         const name = document.createElement('div');
@@ -2936,7 +3167,7 @@
 
     function clearHighlightLayer() {
       document.querySelectorAll('#exploded-stage .layer-group').forEach((g) => {
-        g.style.opacity = '0.92';
+        g.style.opacity = '0.90';
       });
     }
 
@@ -2990,13 +3221,12 @@
       });
     }
 
-    function goToView(num) {
-      if (num < 1) num = 1;
-      if (num > 6) num = 6;
+    function applyViewState(num) {
       stopWalkSimulation();
+      closePeoplePopover();
+      closeAboutDrawer();
       currentView = num;
 
-      // Bloquear selección directa solo en la página 1; desbloquearla desde la página 2 en adelante
       const pillsContainer = document.getElementById('step-pills-container');
       pillsContainer.classList.toggle('is-locked', num === 1);
 
@@ -3033,6 +3263,16 @@
 
       updatePeopleHUD(selectedStreetIdx);
       updateAboutDrawerContent(num);
+    }
+
+    function goToView(num) {
+      if (num < 1) num = 1;
+      if (num > 6) num = 6;
+      if (num === currentView) return;
+
+      playTileTransition(() => {
+        applyViewState(num);
+      });
     }
 
     function nextView() {
