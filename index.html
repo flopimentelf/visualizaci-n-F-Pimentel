@@ -514,7 +514,6 @@
       opacity: 1;
     }
 
-    /* Vuelo desde muy lejos en las 4 esquinas y bordes extremos */
     @keyframes flyIndividualShapeDelicate {
       0% {
         opacity: 0;
@@ -571,16 +570,17 @@
       z-index: 10;
     }
 
-    /* VISTA 1: PORTADA SIN ENCUADRE, BALDOSAS GRANDES Y PEGADAS */
+    /* VISTA 1: PORTADA ALINEADA MÁS A LA IZQUIERDA */
     .view.active.view-intro {
       display: grid !important;
-      grid-template-columns: minmax(440px, 48vh) minmax(0, 650px);
-      justify-content: center;
+      grid-template-columns: minmax(420px, 46vh) minmax(0, 680px);
+      justify-content: start;
       align-items: center;
-      gap: 4.5vw;
+      padding-left: 3.5vw;
+      gap: 3.8vw;
     }
 
-    /* VISTA 2: CHILE | ARGENTINA SIN ENCUADRE Y BALDOSAS GRANDES PEGADAS */
+    /* VISTA 2: CHILE | ARGENTINA */
     .view.active.view-countries {
       display: grid !important;
       grid-template-columns: 1fr 2px 1fr;
@@ -590,7 +590,7 @@
       padding: 1.6vh 2.5vw 74px 2.5vw;
     }
 
-    /* VISTA 3: CALLES DE LA RUTA SIN ENCUADRE EXTERIOR */
+    /* VISTA 3: CALLES DE LA RUTA */
     .view.active.view-streets {
       display: flex !important;
       flex-direction: column;
@@ -658,7 +658,7 @@
       align-items: flex-start;
       justify-content: center;
       width: 100%;
-      gap: 1.35rem;
+      gap: 1.15rem;
     }
 
     .kicker {
@@ -669,20 +669,53 @@
       color: var(--c-continuity);
     }
 
+    /* TÍTULO CON EFECTO OLA AL HOVER */
     .hero-title {
-      font-size: clamp(3rem, 5.6vw, 5.4rem);
+      font-size: clamp(2.95rem, 5.4vw, 5.2rem);
       font-weight: 900;
       letter-spacing: -0.04em;
-      line-height: 0.94;
+      line-height: 0.96;
       text-transform: uppercase;
+      cursor: default;
+      display: inline-flex;
+      flex-wrap: nowrap;
+      padding: 0.15em 0;
+    }
+
+    .wave-char {
+      display: inline-block;
+      will-change: transform, color;
+      transition: color 0.25s ease;
+    }
+
+    @keyframes titleLetterWave {
+      0%   { transform: translateY(0); }
+      28%  { transform: translateY(-13px); color: var(--c-continuity); }
+      58%  { transform: translateY(3px); color: var(--c-pavement); }
+      100% { transform: translateY(0); color: var(--ink); }
+    }
+
+    .hero-title.is-waving .wave-char {
+      animation: titleLetterWave 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(var(--char-idx) * 0.042s);
+    }
+
+    /* PREGUNTA DE INVESTIGACIÓN DEBAJO DEL TÍTULO */
+    .research-question {
+      font-size: clamp(1.02rem, 1.32vw, 1.24rem);
+      line-height: 1.42;
+      font-weight: 700;
+      color: var(--c-continuity);
+      max-width: 600px;
+      letter-spacing: -0.01em;
     }
 
     .hero-lead {
-      font-size: clamp(1rem, 1.25vw, 1.18rem);
+      font-size: clamp(0.96rem, 1.18vw, 1.12rem);
       line-height: 1.55;
       font-weight: 500;
       color: #334155;
-      max-width: 560px;
+      max-width: 580px;
     }
 
     .hero-lead strong {
@@ -690,14 +723,13 @@
       font-weight: 700;
     }
 
-    /* Leyenda sin encuadre ni fondo */
     .palette-legend-bar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.7rem 1.4rem;
       background: transparent;
       border: none;
-      padding: 0.25rem 0;
+      padding: 0.2rem 0;
       width: 100%;
       max-width: 560px;
     }
@@ -768,7 +800,6 @@
       color: #ffffff;
     }
 
-    /* Botón pequeño de Street View para página 5 */
     .btn-sv-small {
       padding: 0.34rem 0.8rem;
       background: transparent;
@@ -793,7 +824,7 @@
       color: var(--ink);
     }
 
-    /* --- VISTA 2: CHILE | ARGENTINA SIN ENCUADRE, BALDOSAS GRANDES Y JUNTAS --- */
+    /* --- VISTA 2: CHILE | ARGENTINA --- */
     .divider-line {
       width: 2px;
       height: 80vh;
@@ -846,7 +877,7 @@
       line-height: 1.45;
     }
 
-    /* --- VISTA 3: CALLES DE LA RUTA (SIN ENCUADRE EXTERIOR) --- */
+    /* --- VISTA 3: CALLES DE LA RUTA --- */
     .country-switcher {
       display: inline-flex;
       gap: 0.35rem;
@@ -996,7 +1027,6 @@
       animation: stepRipplePulse 0.85s ease-out infinite;
     }
 
-    /* Opciones en una sola fila horizontal */
     .stage-tools-row {
       display: flex;
       flex-wrap: nowrap;
@@ -1134,7 +1164,7 @@
       margin-top: 0.25rem;
     }
 
-    /* --- VISTA 5: COMPARADOR LADO A LADO CON BALDOSAS GRANDES Y SIN ENCUADRE EN EL VS --- */
+    /* --- VISTA 5: COMPARADOR LADO A LADO --- */
     .compare-header {
       text-align: center;
       display: flex;
@@ -1229,7 +1259,6 @@
       color: var(--ink);
     }
 
-    /* Sin encuadre ni fondo */
     .compare-summary-pill {
       font-size: 0.86rem;
       font-weight: 800;
@@ -1406,7 +1435,7 @@
   </aside>
 
   <main id="app">
-    <!-- PASO 1: PORTADA SIN ENCUADRE, BALDOSAS GRANDES PEGADAS, LEYENDA SIN ENCUADRE -->
+    <!-- PASO 1: PORTADA ALINEADA A LA IZQUIERDA, TÍTULO CON OLA Y PREGUNTA DE INVESTIGACIÓN -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar-wrap">
         <div class="unified-pillar" id="unified-pillar"></div>
@@ -1415,13 +1444,17 @@
 
       <div class="intro-content">
         <span class="kicker reveal-after-tiles" style="animation-delay: 2.55s;">Valparaíso &amp; Buenos Aires</span>
-        <h1 class="hero-title reveal-after-tiles" style="animation-delay: 2.7s;">TRANSITAVILIDAD</h1>
+        <h1 class="hero-title reveal-after-tiles" id="hero-wave-title" style="animation-delay: 2.7s;" aria-label="TRANSITAVILIDAD"></h1>
 
-        <p class="hero-lead reveal-after-tiles" style="animation-delay: 2.85s;">
+        <p class="research-question reveal-after-tiles" style="animation-delay: 2.8s;">
+          ¿Cómo y por qué las condiciones físicas de una calle frente a otra definen la ruta que eligen las personas al caminar?
+        </p>
+
+        <p class="hero-lead reveal-after-tiles" style="animation-delay: 2.9s;">
           Visualización comparada de <strong>dos rutas urbanas de 4 calles</strong>. Cada baldosa traduce en cuatro capas cromáticas la experiencia real de caminar y qué calle prefieren las personas.
         </p>
 
-        <div class="palette-legend-bar reveal-after-tiles" style="animation-delay: 3.0s;">
+        <div class="palette-legend-bar reveal-after-tiles" style="animation-delay: 3.05s;">
           <div class="legend-item"><span class="legend-dot" style="background:var(--c-continuity);"></span>Continuidad de paso</div>
           <div class="legend-item"><span class="legend-dot" style="background:var(--c-pavement);"></span>Estado del pavimento</div>
           <div class="legend-item"><span class="legend-dot" style="background:var(--c-stability);"></span>Estabilidad y relieve</div>
@@ -1430,7 +1463,7 @@
       </div>
     </section>
 
-    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA SIN ENCUADRE, BALDOSAS GRANDES Y JUNTAS -->
+    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA -->
     <section class="view view-countries" id="view-2">
       <div class="country-panel" onclick="openCountryStreets('CHILE')">
         <div class="country-grid-4" id="country-grid-chile"></div>
@@ -1447,7 +1480,7 @@
       </div>
     </section>
 
-    <!-- PASO 3: CALLES DE LA RUTA SIN ENCUADRE EXTERIOR -->
+    <!-- PASO 3: CALLES DE LA RUTA -->
     <section class="view view-streets" id="view-3">
       <div class="country-switcher">
         <button type="button" class="country-switch-btn active" id="switch-cl-btn" onclick="selectCountryInPlace('CHILE')">Ruta Chile · Valparaíso</button>
@@ -1461,7 +1494,7 @@
       <div class="streets-grid" id="streets-grid-container"></div>
     </section>
 
-    <!-- PASO 4: DESGLOSE Y RITMO (OPCIONES EN UNA FILA Y SIN EMOJI EN SONIDO) -->
+    <!-- PASO 4: DESGLOSE Y RITMO -->
     <section class="view view-breakdown" id="view-4">
       <div class="breakdown-visual">
         <span class="tile-caption-top" id="bd-tile-caption">Composición modular de la baldosa</span>
@@ -1503,7 +1536,7 @@
       </div>
     </section>
 
-    <!-- PASO 5: COMPARADOR LADO A LADO (STREET VIEW PEQUEÑO SIN FLECHA, BALDOSAS GRANDES, SIN ENCUADRE EN EL VS) -->
+    <!-- PASO 5: COMPARADOR LADO A LADO -->
     <section class="view view-compare" id="view-5">
       <div class="compare-header">
         <h2>Comparativa entre Rutas: Chile vs. Argentina</h2>
@@ -2039,6 +2072,58 @@
     };
 
     /* ======================================================
+       EFECTO OLA EN EL TÍTULO TRANSITAVILIDAD (PÁGINA 1)
+       ====================================================== */
+    function initWaveTitle() {
+      const titleEl = document.getElementById('hero-wave-title');
+      if (!titleEl) return;
+      const word = 'TRANSITAVILIDAD';
+      titleEl.innerHTML = word.split('').map((ch, idx) => (
+        `<span class="wave-char" style="--char-idx:${idx};">${ch}</span>`
+      )).join('');
+
+      let isHovered = false;
+      let waveActive = false;
+      let repeatTimeout = null;
+      let finishTimeout = null;
+
+      // Duración total de una pasada de ola (~1.25s con el stagger de las 15 letras)
+      const singleWaveDurationMs = 1260;
+
+      const triggerWaveCycle = () => {
+        if (!isHovered || waveActive) return;
+        waveActive = true;
+        titleEl.classList.remove('is-waving');
+        void titleEl.offsetWidth;
+        titleEl.classList.add('is-waving');
+
+        finishTimeout = setTimeout(() => {
+          titleEl.classList.remove('is-waving');
+          waveActive = false;
+          if (isHovered) {
+            repeatTimeout = setTimeout(() => {
+              triggerWaveCycle();
+            }, 1000);
+          }
+        }, singleWaveDurationMs);
+      };
+
+      titleEl.addEventListener('mouseenter', () => {
+        isHovered = true;
+        clearTimeout(repeatTimeout);
+        triggerWaveCycle();
+      });
+
+      titleEl.addEventListener('mouseleave', () => {
+        isHovered = false;
+        clearTimeout(repeatTimeout);
+        clearTimeout(finishTimeout);
+        titleEl.classList.remove('is-waving');
+        waveActive = false;
+      });
+    }
+
+    /* ======================================================
        SONIDO DE PASOS SUAVE (WEB AUDIO API) PARA DINAMISMO EN VISTA 4
        ====================================================== */
     function playFootstepSound(rhythmScore) {
@@ -2468,7 +2553,7 @@
     }
 
     /* ======================================================
-       VISTA 3: CALLES DE LA RUTA (SIN ENCUADRE EXTERIOR)
+       VISTA 3: CALLES DE LA RUTA
        ====================================================== */
     function selectCountryInPlace(country) {
       selectedCountry = country;
@@ -2817,6 +2902,7 @@
       goToView(currentView - 1);
     }
 
+    initWaveTitle();
     initIntroMosaic();
     initCountriesAnimated();
     renderComparison();
