@@ -592,7 +592,7 @@
       z-index: 10;
     }
 
-    /* VISTA 1: PORTADA CON TEXTOS UN POCO MÁS GRANDES Y MÁS A LA DERECHA */
+    /* VISTA 1: PORTADA CON TEXTOS MÁS GRANDES Y MÁS A LA DERECHA */
     .view.active.view-intro {
       display: grid !important;
       grid-template-columns: minmax(410px, 45vh) minmax(0, 820px);
@@ -654,7 +654,7 @@
       margin: 0 auto;
     }
 
-    /* VISTA 5: COMPARADOR LADO A LADO EN BLANCO Y NEGRO */
+    /* VISTA 5: COMPARADOR LADO A LADO */
     .view.active.view-compare {
       display: flex !important;
       flex-direction: column;
@@ -1037,11 +1037,13 @@
       pointer-events: none;
     }
 
-    .exploded-stage.is-walking .walk-pulse-dot {
+    .exploded-stage.is-walking .walk-pulse-dot,
+    .compare-tile-box.is-walking .walk-pulse-dot {
       opacity: 1;
     }
 
-    .exploded-stage.is-walking .walk-ripple-ring {
+    .exploded-stage.is-walking .walk-ripple-ring,
+    .compare-tile-box.is-walking .walk-ripple-ring {
       animation: stepRipplePulse 0.85s ease-out infinite;
     }
 
@@ -1186,7 +1188,7 @@
       margin-top: 0.2rem;
     }
 
-    /* --- VISTA 5: COMPARADOR LADO A LADO EN BLANCO Y NEGRO --- */
+    /* --- VISTA 5: COMPARADOR LADO A LADO --- */
     .compare-header {
       text-align: center;
       display: flex;
@@ -1212,7 +1214,7 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 2.8vw;
+      gap: 2.6vw;
       width: 100%;
       max-width: 1520px;
     }
@@ -1230,21 +1232,22 @@
       font-weight: 700;
       padding: 0.52rem 1.2rem;
       border-radius: 999px;
-      border: 1.5px solid var(--ink);
+      border: 1.5px solid var(--c-continuity);
       background: #ffffff;
       color: var(--ink);
       cursor: pointer;
     }
 
     .compare-select.is-bw-secondary {
-      border-color: #475569;
-      color: #1e293b;
+      border-color: #3f3f46;
+      color: #18181b;
       background: #f8fafc;
     }
 
     .compare-tile-box {
-      width: min(33vw, 43vh);
+      width: min(32vw, 42vh);
       aspect-ratio: 1 / 1;
+      position: relative;
     }
 
     .compare-bars {
@@ -1274,13 +1277,41 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.65rem;
+      justify-content: center;
+      gap: 0.85rem;
+      min-width: 165px;
     }
 
     .vs-badge {
       font-size: 1.75rem;
       font-weight: 900;
       color: var(--ink);
+    }
+
+    .btn-compare-walk {
+      padding: 0.62rem 1.05rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .btn-compare-walk:hover,
+    .btn-compare-walk.is-active {
+      background: var(--ink);
+      color: #ffffff;
     }
 
     .compare-summary-pill {
@@ -1413,7 +1444,7 @@
     <div class="curtain-shape curtain-shape-4"></div>
   </div>
 
-  <!-- BARRA SUPERIOR DERECHA: CONTADOR DE PERSONAS + ÚNICO ABOUT -->
+  <!-- BARRA SUPERIOR DERECHA: CONTADOR DE PERSONAS (SOLO EN PÁG. 4) + ABOUT -->
   <div class="top-right-controls">
     <button type="button" class="people-hud-pill" id="people-hud-pill" onclick="togglePeoplePopover()" title="Ver visualización de personas que eligieron esta calle">
       <div class="people-hud-mini-grid" id="people-hud-mini-grid"></div>
@@ -1462,7 +1493,7 @@
   </aside>
 
   <main id="app">
-    <!-- PASO 1: PORTADA CON TEXTOS MÁS GRANDES, MÁS A LA DERECHA Y SIN TEXTO DEBAJO DE LAS BALDOSAS -->
+    <!-- PASO 1: PORTADA -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar-wrap">
         <div class="unified-pillar" id="unified-pillar"></div>
@@ -1489,7 +1520,7 @@
       </div>
     </section>
 
-    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA CON "SELECCIONA UNO" MÁS ARRIBA -->
+    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA -->
     <section class="view view-countries" id="view-2">
       <span class="countries-hint-top">Selecciona uno</span>
 
@@ -1510,7 +1541,7 @@
       </div>
     </section>
 
-    <!-- PASO 3: CALLES DE LA RUTA (SIN ETIQUETA AZUL SUPERIOR) -->
+    <!-- PASO 3: CALLES DE LA RUTA (SIN CANTIDAD DE PERSONAS EN ESQUINA SUPERIOR) -->
     <section class="view view-streets" id="view-3">
       <div class="country-switcher">
         <button type="button" class="country-switch-btn active" id="switch-cl-btn" onclick="selectCountryInPlace('CHILE')">Ruta Chile · Valparaíso</button>
@@ -1524,7 +1555,7 @@
       <div class="streets-grid" id="streets-grid-container"></div>
     </section>
 
-    <!-- PASO 4: DESGLOSE Y RITMO (SIN "(VER)" Y CON STREET VIEW MÁS PEQUEÑO) -->
+    <!-- PASO 4: DESGLOSE Y RITMO -->
     <section class="view view-breakdown" id="view-4">
       <div class="breakdown-visual">
         <span class="tile-caption-top" id="bd-tile-caption">Composición modular de la baldosa</span>
@@ -1560,7 +1591,7 @@
       </div>
     </section>
 
-    <!-- PASO 5: COMPARADOR LADO A LADO EN BLANCO Y NEGRO -->
+    <!-- PASO 5: COMPARADOR LADO A LADO (CHILE EN COLORES ORIGINALES VS ARGENTINA EN B/N + BOTÓN CENTRAL DE PASOS) -->
     <section class="view view-compare" id="view-5">
       <div class="compare-header">
         <h2 class="wave-text-target" id="compare-main-title" data-wave-text="COMPARATIVA ENTRE RUTAS: CHILE VS. ARGENTINA" aria-label="COMPARATIVA ENTRE RUTAS: CHILE VS. ARGENTINA"></h2>
@@ -1582,6 +1613,9 @@
 
         <div class="vs-column">
           <div class="vs-badge">VS</div>
+          <button type="button" class="btn-compare-walk" id="btn-compare-walk" onclick="toggleCompareWalkSimulation()">
+            Caminar ambas
+          </button>
         </div>
 
         <div class="compare-card">
@@ -1625,14 +1659,7 @@
       rhythm:     '#F59E0B'  // Ámbar Cálido — Ritmo de marcha
     };
 
-    // ESCALA MONOCROMÁTICA EN BLANCO Y NEGRO PARA LA COMPARATIVA (PÁGINA 5)
-    const MONOCHROME_CL_PALETTE = [
-      '#0f172a', // Negro Pizarra — Continuidad de paso
-      '#334155', // Gris Carbón — Estado del pavimento
-      '#64748b', // Gris Medio — Estabilidad y relieve
-      '#94a3b8'  // Gris Claro — Ritmo de marcha
-    ];
-
+    // ESCALA MONOCROMÁTICA EN BLANCO Y NEGRO PARA LA SEGUNDA BALDOSA DE LA COMPARATIVA (PÁGINA 5)
     const MONOCHROME_AR_PALETTE = [
       '#18181b', // Negro Intenso — Continuidad de paso
       '#3f3f46', // Gris Grafito — Estado del pavimento
@@ -1666,7 +1693,7 @@
           '<strong>¿Qué estás viendo?</strong> Las 4 calles que conforman la ruta seleccionada en Valparaíso o Buenos Aires.',
           '<strong>Interacción:</strong> Presiona directamente sobre cualquier baldosa o nombre de calle para explorar su desglose; luego puedes volver atrás para revisar las demás.'
         ],
-        box: 'En la esquina superior derecha puedes consultar cuántas de las 25 personas encuestadas eligieron cada calle.'
+        box: 'Al abrir una calle específica podrás consultar también la proporción de personas que la eligieron.'
       },
       4: {
         step: 'PÁGINA 04 · COMPOSICIÓN DE LA BALDOSA Y ANÁLISIS',
@@ -1678,11 +1705,11 @@
         box: 'Haz clic sobre cualquier fila del desglose para aislar su capa en la baldosa y verificar cómo cada puntaje construye la figura.'
       },
       5: {
-        step: 'PÁGINA 05 · CONTRASTE BILATERAL',
-        title: 'Comparador directo en blanco y negro',
+        step: 'PÁGINA 05 · CONTRASTE BILATERAL Y FLUIDEZ',
+        title: 'Comparador directo en color y blanco/negro',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Un contraste monocromático en escala de grises y negro entre una calle de Valparaíso y una calle de Buenos Aires para comparar exclusivamente sus formas, longitudes y puntajes sin distracciones cromáticas.',
-          '<strong>Lectura rápida:</strong> Selecciona cualquier par de calles en los desplegables superiores para comparar puntaje por puntaje y abrir sus recorridos en Street View.'
+          '<strong>¿Qué estás viendo?</strong> A la izquierda, la baldosa de Valparaíso mantiene los <strong>4 colores originales</strong> del estudio; a la derecha, la baldosa de Buenos Aires se presenta en <strong>escala monocromática en blanco y negro</strong> para diferenciar ambas rutas visualmente.',
+          '<strong>Simulación simultánea de pasos:</strong> Presiona el botón central <strong>«Caminar ambas»</strong> para observar en tiempo real cómo avanza el paso sobre cada baldosa y comparar su fluidez.'
         ],
         box: 'Las rutas en Street View parten desde Plaza Sotomayor (Valparaíso) y Av. Independencia (Buenos Aires).'
       }
@@ -1700,7 +1727,6 @@
         preferenceRank: 1,
         peopleCount: 14,
         peopleTotal: 25,
-        // Desde Plaza Sotomayor hacia Calle Serrano, Valparaíso
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.03892,-71.62925&heading=215&pitch=0',
         verdict: 'Es la calle que las personas prefieren dentro de la ruta de Valparaíso (14 de 25 encuestados): presenta baldosas modulares estables (4/5), continuidad casi total (5/5) y un ritmo de marcha fluido y constante desde Plaza Sotomayor.',
         factors: [
@@ -1746,7 +1772,6 @@
         preferenceRank: 2,
         peopleCount: 6,
         peopleTotal: 25,
-        // Desde Plaza Sotomayor hacia Calle Cochrane, Valparaíso
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.03935,-71.62845&heading=135&pitch=0',
         verdict: 'Segunda calle más elegida de la ruta chilena (6 de 25 personas): muestra una baldosa larga y regular (estado 4/5 y continuidad 4/5) partiendo desde Plaza Sotomayor, aunque los peatones realizan desvíos puntuales frente a carteles y paraderos.',
         factors: [
@@ -1792,7 +1817,6 @@
         preferenceRank: 3,
         peopleCount: 3,
         peopleTotal: 25,
-        // Desde Plaza Sotomayor hacia Calle Blanco, Valparaíso
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.03865,-71.62795&heading=125&pitch=0',
         verdict: 'Partiendo desde Plaza Sotomayor por Blanco, la vereda es ancha, pero la baldosa se corta por 3 a 4 cambios bruscos de material (baldosa, adoquín, asfalto), rejillas de alcantarillado y detenciones frecuentes en los cruces vehiculares.',
         factors: [
@@ -1838,7 +1862,6 @@
         preferenceRank: 4,
         peopleCount: 2,
         peopleTotal: 25,
-        // Desde Plaza Sotomayor hacia Av. Errázuriz, Valparaíso
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.03795,-71.62765&heading=125&pitch=0',
         verdict: 'Es la calle menos elegida de la ruta de Valparaíso (solo 2 de 25 personas) desde Plaza Sotomayor: se registran baldosas rotas, tapas de alcantarillado obstruidas con relieves y paso de bicicletas por la vereda.',
         factors: [
@@ -1884,7 +1907,6 @@
         preferenceRank: 2,
         peopleCount: 6,
         peopleTotal: 25,
-        // Desde Av. Independencia esquina Av. Paseo Colón, Buenos Aires
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.61775,-58.36980&heading=0&pitch=0',
         verdict: 'Segunda calle más elegida de la ruta de Buenos Aires (6 de 25 personas) desde Av. Independencia: veredas amplias de baldosa regular que permiten un paso fluido, moderado únicamente en cruces semaforizados.',
         factors: [
@@ -1930,7 +1952,6 @@
         preferenceRank: 4,
         peopleCount: 1,
         peopleTotal: 25,
-        // Desde Av. Independencia esquina Azopardo, Buenos Aires
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.61778,-58.36825&heading=0&pitch=0',
         verdict: 'Es la calle menos elegida de la ruta de Buenos Aires (1 de 25 personas) desde Av. Independencia: presenta interrupciones frecuentes por accesos de carga, desniveles en el pavimento y tramos deteriorados que frenan el paso.',
         factors: [
@@ -1976,7 +1997,6 @@
         preferenceRank: 3,
         peopleCount: 3,
         peopleTotal: 25,
-        // Desde Av. Independencia esquina Av. Ing. Huergo, Buenos Aires
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.61782,-58.36695&heading=0&pitch=0',
         verdict: 'Partiendo desde Av. Independencia por Av. Huergo, tiene un corredor lineal largo, pero los cruces anchos y los desniveles hacia el bajo obligan a detener el ritmo de marcha de forma reiterada (3 de 25 personas).',
         factors: [
@@ -2022,7 +2042,6 @@
         preferenceRank: 1,
         peopleCount: 15,
         peopleTotal: 25,
-        // Desde Av. Independencia esquina Av. Alicia Moreau de Justo, Buenos Aires
         streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.61788,-58.36520&heading=0&pitch=0',
         verdict: 'Es la calle que las personas prefieren dentro de la ruta de Buenos Aires (15 de 25 encuestados) desde Av. Independencia: ofrece una superficie continua, nivelada y libre de obstáculos a lo largo del dique, permitiendo caminar con un ritmo fluido.',
         factors: [
@@ -2097,6 +2116,8 @@
     let clipCounter = 0;
     let walkAnimFrame = null;
     let isWalking = false;
+    let compareWalkAnimFrame = null;
+    let isCompareWalking = false;
     let isStepSoundOn = false;
     let audioCtx = null;
     let lastFootstepTime = 0;
@@ -2175,7 +2196,7 @@
     }
 
     /* ======================================================
-       SONIDO DE PASOS SUAVE (WEB AUDIO API) PARA DINAMISMO EN VISTA 4
+       SONIDO DE PASOS SUAVE (WEB AUDIO API)
        ====================================================== */
     function playFootstepSound(rhythmScore) {
       if (!isStepSoundOn) return;
@@ -2241,7 +2262,7 @@
     }
 
     /* ======================================================
-       VISUALIZACIÓN DE PERSONAS (RETÍCULA 5x5)
+       VISUALIZACIÓN DE PERSONAS (SOLO VISIBLE EN PÁGINA 4)
        ====================================================== */
     function buildPeopleMosaicSVG(activeCount, totalCount = 25, isMini = false) {
       const cols = 5;
@@ -2283,7 +2304,8 @@
     function updatePeopleHUD(streetIdx) {
       const street = STREETS_DATA[streetIdx] || STREETS_DATA[0];
       const hudPill = document.getElementById('people-hud-pill');
-      const shouldShow = currentView === 3 || currentView === 4;
+      // Solo mostrar en la Página 4 (quitado de Página 3)
+      const shouldShow = currentView === 4;
 
       hudPill.classList.toggle('is-visible', shouldShow);
       if (!shouldShow) {
@@ -2311,7 +2333,7 @@
     }
 
     /* ======================================================
-       PESTAÑA ABOUT (INCLUYE CÓMO SE COMPONE LA BALDOSA POR PUNTOS EN PÁG. 4)
+       PESTAÑA ABOUT
        ====================================================== */
     function updateAboutDrawerContent(viewNum) {
       if (viewNum === 4) {
@@ -2417,7 +2439,7 @@
       };
     }
 
-    function buildParametricTileSVG(street, streetIndex = 0, animateMode = false, includeWalkDot = false, paletteOverride = null, isMonochrome = false) {
+    function buildParametricTileSVG(street, streetIndex = 0, animateMode = false, walkDotId = null, paletteOverride = null, isMonochrome = false) {
       const f = street.factors;
       let shapeCounter = streetIndex * 7 + 1;
       clipCounter += 1;
@@ -2506,12 +2528,12 @@
         `;
       }).join('');
 
-      const walkDotMarkup = includeWalkDot ? `
-        <g class="walk-pulse-dot" id="walk-pulse-group" transform="translate(48, 48)">
-          <circle class="walk-ripple-ring" r="14" fill="none" stroke="#F59E0B" stroke-width="2.5" />
+      const walkDotMarkup = walkDotId ? `
+        <g class="walk-pulse-dot" id="${walkDotId}" transform="translate(48, 48)">
+          <circle class="walk-ripple-ring" r="14" fill="none" stroke="${isMonochrome ? '#0f172a' : '#F59E0B'}" stroke-width="2.5" />
           <circle r="15" fill="#ffffff" opacity="0.95" />
           <circle r="9.5" fill="#0f172a" />
-          <circle r="4" fill="#F59E0B" />
+          <circle r="4" fill="${isMonochrome ? '#ffffff' : '#F59E0B'}" />
         </g>
       ` : '';
 
@@ -2538,12 +2560,12 @@
       `;
     }
 
-    function createTileNode(streetIndex, onClick = null, animateMode = false, enable3D = true, paletteOverride = null, isMonochrome = false) {
+    function createTileNode(streetIndex, onClick = null, animateMode = false, enable3D = true, paletteOverride = null, isMonochrome = false, walkDotId = null) {
       const street = STREETS_DATA[streetIndex];
       const div = document.createElement('div');
       div.className = 'tile-unit' + (animateMode ? '' : ' is-settled') + (onClick ? ' is-selectable' : '');
       div.title = `${street.name} (${street.city})`;
-      div.innerHTML = buildParametricTileSVG(street, streetIndex, animateMode, false, paletteOverride, isMonochrome);
+      div.innerHTML = buildParametricTileSVG(street, streetIndex, animateMode, walkDotId, paletteOverride, isMonochrome);
 
       if (animateMode) {
         setTimeout(() => {
@@ -2564,7 +2586,7 @@
     }
 
     /* ======================================================
-       PORTADA: ARMADO INICIAL Y REPETICIÓN CADA 3 SEGUNDOS
+       PORTADA: ARMADO INICIAL Y REPETICIÓN
        ====================================================== */
     function stopIntroAssemblyLoop() {
       if (introAssemblyInterval) {
@@ -2620,7 +2642,7 @@
     }
 
     /* ======================================================
-       VISTA 3: CALLES DE LA RUTA (SIN TEXTO AZUL SUPERIOR)
+       VISTA 3: CALLES DE LA RUTA
        ====================================================== */
     function selectCountryInPlace(country) {
       selectedCountry = country;
@@ -2781,7 +2803,7 @@
       updateAboutDrawerContent(4);
 
       const stage = document.getElementById('exploded-stage');
-      stage.innerHTML = buildParametricTileSVG(street, streetIdx, true, true);
+      stage.innerHTML = buildParametricTileSVG(street, streetIdx, true, 'walk-pulse-group');
       stage.onclick = () => {
         if (focusedFactorIdx !== null) {
           focusedFactorIdx = null;
@@ -2852,14 +2874,111 @@
     }
 
     /* ======================================================
-       VISTA 5: COMPARADOR LADO A LADO EN BLANCO Y NEGRO
+       VISTA 5: COMPARADOR LADO A LADO + SIMULADOR SIMULTÁNEO DE PASOS
        ====================================================== */
+    function stopCompareWalkSimulation() {
+      isCompareWalking = false;
+      if (compareWalkAnimFrame) {
+        cancelAnimationFrame(compareWalkAnimFrame);
+        compareWalkAnimFrame = null;
+      }
+      const boxCl = document.getElementById('compare-tile-cl');
+      const boxAr = document.getElementById('compare-tile-ar');
+      if (boxCl) boxCl.classList.remove('is-walking');
+      if (boxAr) boxAr.classList.remove('is-walking');
+      const btn = document.getElementById('btn-compare-walk');
+      if (btn) {
+        btn.classList.remove('is-active');
+        btn.textContent = 'Caminar ambas';
+      }
+    }
+
+    function toggleCompareWalkSimulation() {
+      if (isCompareWalking) {
+        stopCompareWalkSimulation();
+        return;
+      }
+
+      const boxCl = document.getElementById('compare-tile-cl');
+      const boxAr = document.getElementById('compare-tile-ar');
+      isCompareWalking = true;
+      boxCl.classList.add('is-walking');
+      boxAr.classList.add('is-walking');
+
+      const btn = document.getElementById('btn-compare-walk');
+      btn.classList.add('is-active');
+      btn.textContent = 'Detener pasos';
+
+      const idxCl = Number(document.getElementById('select-chile').value);
+      const idxAr = Number(document.getElementById('select-arg').value);
+      const streetCl = STREETS_DATA[idxCl];
+      const streetAr = STREETS_DATA[idxAr];
+
+      const getWalkParams = (st) => {
+        const rhythmScore = st.factors.find((f) => f.label === 'Ritmo de marcha')?.score || 2;
+        const continuityScore = st.factors.find((f) => f.label === 'Continuidad de paso')?.score || 2;
+        const waypoints = continuityScore >= 4
+          ? [[48, 48], [100, 48], [152, 48], [152, 100], [100, 100], [100, 152], [152, 152], [48, 152], [48, 100], [48, 48]]
+          : [[48, 48], [100, 48], [100, 100], [48, 152], [152, 152], [48, 48]];
+        const baseSpeed = rhythmScore >= 4 ? 0.0019 : rhythmScore === 3 ? 0.0012 : 0.00075;
+        return { rhythmScore, waypoints, baseSpeed, progress: 0 };
+      };
+
+      const stateCl = getWalkParams(streetCl);
+      const stateAr = getWalkParams(streetAr);
+      let lastTime = performance.now();
+
+      const updateWalkerDot = (state, dotId, dt, now, phaseOffset = 0) => {
+        let paceMultiplier = 1;
+        if (state.rhythmScore <= 2) {
+          const wave = Math.sin(now * 0.006 + phaseOffset);
+          paceMultiplier = wave > 0.25 ? 0.05 : 1.35;
+        } else if (state.rhythmScore === 3) {
+          const wave = Math.sin(now * 0.004 + phaseOffset);
+          paceMultiplier = wave > 0.65 ? 0.35 : 1.05;
+        }
+
+        state.progress += dt * state.baseSpeed * paceMultiplier;
+
+        const segCount = state.waypoints.length - 1;
+        const totalPos = state.progress % segCount;
+        const segIdx = Math.floor(totalPos);
+        const t = totalPos - segIdx;
+        const [x1, y1] = state.waypoints[segIdx];
+        const [x2, y2] = state.waypoints[segIdx + 1];
+
+        const cx = x1 + (x2 - x1) * t;
+        const cy = y1 + (y2 - y1) * t;
+
+        const dot = document.getElementById(dotId);
+        if (dot) {
+          dot.setAttribute('transform', `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})`);
+        }
+      };
+
+      const stepBoth = (now) => {
+        if (!isCompareWalking) return;
+        const dt = now - lastTime;
+        lastTime = now;
+
+        updateWalkerDot(stateCl, 'compare-walk-dot-cl', dt, now, 0);
+        updateWalkerDot(stateAr, 'compare-walk-dot-ar', dt, now, 1.1);
+
+        compareWalkAnimFrame = requestAnimationFrame(stepBoth);
+      };
+
+      compareWalkAnimFrame = requestAnimationFrame(stepBoth);
+    }
+
     function renderComparison() {
+      stopCompareWalkSimulation();
       const idxCl = Number(document.getElementById('select-chile').value);
       const idxAr = Number(document.getElementById('select-arg').value);
 
-      renderCompareSide(idxCl, 'compare-tile-cl', 'compare-bars-cl', 'compare-sv-cl', MONOCHROME_CL_PALETTE);
-      renderCompareSide(idxAr, 'compare-tile-ar', 'compare-bars-ar', 'compare-sv-ar', MONOCHROME_AR_PALETTE);
+      // Izquierda (Chile): conserva los 4 colores originales
+      renderCompareSide(idxCl, 'compare-tile-cl', 'compare-bars-cl', 'compare-sv-cl', null, false, 'compare-walk-dot-cl');
+      // Derecha (Argentina): mantiene escala blanco y negro
+      renderCompareSide(idxAr, 'compare-tile-ar', 'compare-bars-ar', 'compare-sv-ar', MONOCHROME_AR_PALETTE, true, 'compare-walk-dot-ar');
 
       const streetCl = STREETS_DATA[idxCl];
       const streetAr = STREETS_DATA[idxAr];
@@ -2870,11 +2989,11 @@
       summaryEl.textContent = `${streetCl.name} (${sumCl}/20 pts · ${streetCl.peopleCount}/25 personas) vs. ${streetAr.name} (${sumAr}/20 pts · ${streetAr.peopleCount}/25 personas)`;
     }
 
-    function renderCompareSide(streetIdx, tileBoxId, barsBoxId, svLinkId, paletteOverride) {
+    function renderCompareSide(streetIdx, tileBoxId, barsBoxId, svLinkId, paletteOverride, isMonochrome, walkDotId) {
       const street = STREETS_DATA[streetIdx];
       const tileBox = document.getElementById(tileBoxId);
       tileBox.innerHTML = '';
-      tileBox.appendChild(createTileNode(streetIdx, null, true, true, paletteOverride, true));
+      tileBox.appendChild(createTileNode(streetIdx, null, true, true, paletteOverride, isMonochrome, walkDotId));
 
       document.getElementById(svLinkId).href = street.streetViewUrl;
 
@@ -2897,6 +3016,7 @@
 
     function applyViewState(num) {
       stopWalkSimulation();
+      stopCompareWalkSimulation();
       stopIntroAssemblyLoop();
       closePeoplePopover();
       closeAboutDrawer();
