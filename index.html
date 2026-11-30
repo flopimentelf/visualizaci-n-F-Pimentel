@@ -474,6 +474,17 @@
       font-weight: 600;
     }
 
+    .about-repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--c-continuity);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .about-drawer-footer {
       font-size: 0.72rem;
       font-weight: 600;
@@ -762,19 +773,6 @@
     }
 
     .hero-lead strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .tile-explain-lead {
-      font-size: clamp(0.94rem, 1.14vw, 1.08rem);
-      line-height: 1.55;
-      font-weight: 500;
-      color: #475569;
-      max-width: 660px;
-    }
-
-    .tile-explain-lead strong {
       color: var(--ink);
       font-weight: 700;
     }
@@ -1673,9 +1671,12 @@
         <div class="palette-chip"><span class="palette-swatch" style="background:var(--c-rhythm);"></span>Ritmo de marcha</div>
       </div>
       <div class="about-drawer-note" id="about-box"></div>
+      <a class="about-repo-link" href="https://flopimentelf.github.io/Tramas-de-elecci-n/" target="_blank" rel="noopener noreferrer">
+        Ver resultados completos de las fichas de transitabilidad ↗
+      </a>
     </div>
     <div class="about-drawer-footer">
-      TRANSITABILIDAD · Estudio comparado de rutas de 4 calles y preferencia peatonal (Valparaíso &amp; Buenos Aires).
+      TRANSITABILIDAD · Escala normalizada 1 (peor) a 5 (mejor) · Valparaíso &amp; Buenos Aires.
     </div>
   </aside>
 
@@ -1695,7 +1696,7 @@
         </p>
 
         <p class="hero-lead reveal-after-tiles" style="animation-delay: 2.55s;">
-          Visualización comparada de <strong>dos rutas urbanas de 4 calles</strong>. Cada <strong>baldosa modular</strong> representa una calle de la ruta y traduce en <strong>4 capas geométricas superpuestas</strong> la experiencia real de caminar: las barras continuas indican fluidez, mientras que los círculos aislados revelan cortes, obstáculos o pausas en el paso.
+          Visualización comparada de <strong>dos rutas urbanas de 4 calles</strong> con datos reales de campo (escala <strong>1 peor a 5 mejor</strong>). Cada <strong>baldosa modular</strong> traduce en <strong>4 capas geométricas superpuestas</strong> la calidad de la calle: las barras continuas y los nodos dobles expresan fluidez y ritmo constante, mientras que los círculos aislados revelan cortes u obstáculos.
         </p>
 
         <div class="palette-legend-bar reveal-after-tiles" style="animation-delay: 2.7s;">
@@ -1764,7 +1765,7 @@
         </div>
         <h2 class="breakdown-title" id="bd-street-name">Serrano</h2>
 
-        <div class="section-sublabel">Desglose por característica (haz clic en una fila para aislar su capa)</div>
+        <div class="section-sublabel">Desglose por característica · Escala 1 (peor) a 5 (mejor)</div>
         <div class="decomposed-bars" id="bd-bars"></div>
 
         <div class="section-sublabel">Registro de campo del pavimento y desplazamientos</div>
@@ -1783,7 +1784,7 @@
     <section class="view view-compare" id="view-5">
       <div class="compare-header">
         <h2 class="wave-text-target" id="compare-main-title" data-wave-text="COMPARATIVA ENTRE RUTAS: CHILE VS. ARGENTINA" aria-label="COMPARATIVA ENTRE RUTAS: CHILE VS. ARGENTINA"></h2>
-        <p>Contrasta directamente cualquier calle de Valparaíso con cualquier calle de Buenos Aires</p>
+        <p>Contrasta directamente cualquier calle de Valparaíso con cualquier calle de Buenos Aires (5 = mejor)</p>
       </div>
 
       <div class="compare-arena">
@@ -1852,8 +1853,8 @@
         step: 'ACERCA DEL PROYECTO · TRAVESÍA COORDENADAS PORTUARIAS',
         title: '¿De dónde nace TRANSITABILIDAD y cómo se componen sus baldosas?',
         paragraphs: [
-          '<strong>Origen del proyecto:</strong> Nace en el <strong>Taller de Diseño de Servicios (e[ad] PUCV)</strong> durante la travesía comparada entre dos ciudades portuarias del Cono Sur: <strong>Valparaíso (Barrio Puerto)</strong> y <strong>Buenos Aires (eje Puerto Madero / Centro)</strong>. En terreno instalamos dispositivos ciudadanos para observar cómo las condiciones físicas de cuatro calles paralelas definen qué ruta eligen las personas al caminar.',
-          '<strong>Composición geométrica (1 a 5 puntos):</strong> Cada baldosa superpone <strong>4 capas de color</strong>. Cada puntaje transforma la figura: <strong>1/5</strong> es un nodo circular aislado (corte o pausa), <strong>2/5</strong> es un tramo corto, <strong>3/5</strong> cruza de borde a borde, <strong>4/5</strong> articula un ángulo continuo y <strong>5/5</strong> forma una cruz central completa de fluidez total.'
+          '<strong>Origen del proyecto:</strong> Nace en el <strong>Taller de Diseño de Servicios (e[ad] PUCV)</strong> durante la travesía comparada entre dos ciudades portuarias del Cono Sur: <strong>Valparaíso (Barrio Puerto)</strong> y <strong>Buenos Aires (eje Plaza Perón – Puerto Madero)</strong>. Cruzamos las <strong>fichas cuantitativas de suelo y tránsito</strong> con <strong>146 fichas de percepción ciudadana (73 personas encuestadas)</strong>.',
+          '<strong>Escala normalizada (1 peor a 5 mejor):</strong> Cada baldosa superpone <strong>4 capas de color</strong>. Un puntaje de <strong>1/5</strong> dibuja un nodo aislado (obstáculos o cortes); <strong>2/5</strong> y <strong>3/5</strong> generan tramos medios; <strong>4/5</strong> articula barras continuas (y en ritmo amarillo activa los <strong>dos nodos circulares</strong>); y <strong>5/5</strong> forma una cruz central de fluidez total.'
         ],
         box: 'Preferidas por los peatones: En Valparaíso gana Serrano (14/25 personas); en Buenos Aires gana Av. Alicia Moreau de Justo (15/25 personas).'
       },
@@ -1863,7 +1864,7 @@
         title: '¿Qué estoy viendo en esta pantalla?',
         paragraphs: [
           'Estás viendo frente a frente las <strong>dos rutas completas de 4 calles</strong> levantadas en terreno: a la izquierda las 4 baldosas de <strong>Valparaíso (Chile)</strong> y a la derecha las 4 baldosas de <strong>Buenos Aires (Argentina)</strong>.',
-          'Mientras más llenas y continuas se ven las formas dentro de cada grupo, más fluida y cómoda resulta esa ruta para los peatones. <strong>Haz clic sobre Chile o Argentina</strong> para entrar a ver sus 4 calles por separado.'
+          'Mientras más continuas son las barras y más presentes los dos nodos amarillos de ritmo constante, mejor evaluada fue la calle (escala <strong>1 peor a 5 mejor</strong>). <strong>Haz clic sobre Chile o Argentina</strong> para entrar a sus 4 calles.'
         ],
         box: 'Puedes pasar el cursor sobre las baldosas para apreciar sus 4 capas en relieve.'
       },
@@ -1873,7 +1874,7 @@
         title: '¿Qué estoy viendo en esta pantalla?',
         paragraphs: [
           'Estás viendo las <strong>4 calles alternativas</strong> que forman parte de una misma ruta peatonal en la ciudad seleccionada.',
-          'Cada baldosa resume en sus 4 colores la calidad del suelo y el ritmo de marcha de esa calle. <strong>Haz clic sobre cualquiera de las 4 baldosas</strong> para abrir su desglose detallado, simular los pasos sobre ella y ver cuántas personas la eligieron.'
+          'Cada baldosa resume en sus 4 colores los puntajes reales de suelo y tránsito (donde <strong>5 es mejor y 1 es peor</strong>). <strong>Haz clic sobre cualquiera de las 4 baldosas</strong> para abrir su desglose detallado, simular los pasos y revisar su registro de campo.'
         ],
         box: 'Usa el selector superior para cambiar rápidamente entre la ruta de Valparaíso y la de Buenos Aires.'
       },
@@ -1882,8 +1883,8 @@
         step: 'GUÍA VISUAL · DESGLOSE DE LA CALLE',
         title: '¿Qué estoy viendo en este desglose?',
         paragraphs: [
-          'Estás viendo la <strong>radiografía individual de una calle</strong>: a la izquierda su baldosa armada y a la derecha el puntaje (de 1 a 5) de cada una de sus 4 características físicas.',
-          'Puedes <strong>hacer clic sobre cualquier fila de color</strong> para aislar esa capa en la baldosa, activar <strong>«Caminar la baldosa»</strong> para sentir su ritmo de marcha, o abrir el contador superior derecho para ver cuántas de las 25 personas eligieron esta calle.'
+          'Estás viendo la <strong>radiografía individual de una calle</strong> con los datos invertidos a escala positiva (<strong>1 = peor condición, 5 = mejor condición</strong>).',
+          'Puedes <strong>hacer clic sobre cualquier fila de color</strong> para aislar esa capa en la baldosa, activar <strong>«Caminar la baldosa»</strong> para sentir su ritmo de marcha, o abrir el contador superior derecho para ver cuántas personas eligieron esta calle.'
         ],
         box: 'Usa «← Volver a las 4 calles» para regresar a la vista general de la ruta.'
       },
@@ -1892,18 +1893,19 @@
         step: 'GUÍA VISUAL · COMPARADOR ENTRE RUTAS',
         title: '¿Qué estoy viendo en el comparador?',
         paragraphs: [
-          'Estás viendo un <strong>contraste directo cara a cara</strong> entre cualquier calle de <strong>Valparaíso (izquierda)</strong> y cualquier calle de <strong>Buenos Aires (derecha)</strong>, ambas representadas con sus colores originales.',
-          'Usa los menús desplegables superiores para cambiar de calle y presiona el botón central <strong>«Caminar ambas»</strong> para observar simultáneamente cómo avanza el paso sobre cada baldosa y comparar su fluidez.'
+          'Estás viendo un <strong>contraste directo cara a cara</strong> entre cualquier calle de <strong>Valparaíso (izquierda)</strong> y cualquier calle de <strong>Buenos Aires (derecha)</strong>, ambas representadas a color completo con la escala <strong>1 (peor) a 5 (mejor)</strong>.',
+          'Usa los menús desplegables superiores para cambiar de calle y presiona el botón central <strong>«Caminar ambas»</strong> para observar simultáneamente cómo avanza el paso sobre cada baldosa.'
         ],
         box: 'Abajo se muestra el puntaje total sobre 20 puntos y la preferencia ciudadana (sobre 25 personas).'
       }
     };
 
+    // DATOS REALES EXTRAÍDOS DE LAS FICHAS (INVERTIDOS A ESCALA 1 = PEOR, 5 = MEJOR)
     const STREETS_DATA = [
       {
         id: 'serrano',
         name: 'Serrano',
-        tileTitle: 'Baldosa Serrano · Tramo 01 (Preferida de la ruta)',
+        tileTitle: 'Baldosa Serrano · Tramo T5–T6 (Preferida de la ruta)',
         country: 'CHILE',
         city: 'Valparaíso',
         rankLabel: '★ Calle preferida en Valparaíso · 14 de 25 personas la eligieron',
@@ -1915,7 +1917,7 @@
         factors: [
           {
             label: 'Continuidad de paso',
-            score: 5,
+            score: 4,
             color: PALETTE.continuity
           },
           {
@@ -1935,15 +1937,15 @@
           }
         ],
         soilMetrics: [
-          { label: 'Materialidad', value: 'Baldosas modulares / Adoquín' },
-          { label: 'Desniveles / Hoyos', value: 'Mínimos (relieve leve)' },
-          { label: 'Atención al suelo', value: 'Ocasional (2/5)' }
+          { label: 'Materialidad', value: 'Baldosas modulares + Adoquín' },
+          { label: 'Desniveles / Pausas', value: '4 desniveles · 5 desvíos por carteles' },
+          { label: 'Ancho / Atención suelo', value: '3 personas · Ocasional (4/5)' }
         ]
       },
       {
         id: 'cochrane',
         name: 'Cochrane',
-        tileTitle: 'Baldosa Cochrane · Tramo 02 de la ruta',
+        tileTitle: 'Baldosa Cochrane · Tramo T4–T5 de la ruta',
         country: 'CHILE',
         city: 'Valparaíso',
         rankLabel: '2ª preferencia en la ruta · 6 de 25 personas la eligieron',
@@ -1955,35 +1957,35 @@
         factors: [
           {
             label: 'Continuidad de paso',
-            score: 4,
+            score: 5,
             color: PALETTE.continuity
           },
           {
             label: 'Estado del pavimento',
-            score: 4,
+            score: 5,
             color: PALETTE.pavement
           },
           {
             label: 'Estabilidad y relieve',
-            score: 2,
+            score: 4,
             color: PALETTE.stability
           },
           {
             label: 'Ritmo de marcha',
-            score: 3,
+            score: 4,
             color: PALETTE.rhythm
           }
         ],
         soilMetrics: [
-          { label: 'Materialidad', value: 'Baldosa / Hormigón' },
-          { label: 'Pausas / Desvíos', value: '5 desvíos por carteles' },
-          { label: 'Ancho efectivo', value: '3 personas lado a lado' }
+          { label: 'Materialidad', value: 'Baldosa modular + Adoquín' },
+          { label: 'Cambios de material', value: '3 cambios · 3 pausas en cruce' },
+          { label: 'Ancho / Esfuerzo', value: '3 personas · Esfuerzo bajo (4/5)' }
         ]
       },
       {
         id: 'blanco',
         name: 'Blanco',
-        tileTitle: 'Baldosa Blanco · Tramo 03 de la ruta',
+        tileTitle: 'Baldosa Blanco · Tramo T3–T4 de la ruta',
         country: 'CHILE',
         city: 'Valparaíso',
         rankLabel: '3ª preferencia en la ruta · 3 de 25 personas la eligieron',
@@ -1995,35 +1997,35 @@
         factors: [
           {
             label: 'Continuidad de paso',
-            score: 3,
+            score: 4,
             color: PALETTE.continuity
           },
           {
             label: 'Estado del pavimento',
-            score: 3,
+            score: 4,
             color: PALETTE.pavement
           },
           {
             label: 'Estabilidad y relieve',
-            score: 2,
+            score: 3,
             color: PALETTE.stability
           },
           {
             label: 'Ritmo de marcha',
-            score: 1,
+            score: 3,
             color: PALETTE.rhythm
           }
         ],
         soilMetrics: [
-          { label: 'Materialidad', value: 'Baldosa + Adoquín + Asfalto' },
-          { label: 'Cambios de material', value: '4 cambios registrados' },
-          { label: 'Atención al suelo', value: 'Frecuente (4/5)' }
+          { label: 'Materialidad', value: 'Baldosa + Hormigón + Asfalto' },
+          { label: 'Cambios / Desniveles', value: '3 a 4 cambios · 6 desniveles' },
+          { label: 'Observación terreno', value: 'Cruces sin paso cebra visible' }
         ]
       },
       {
         id: 'errazuriz',
         name: 'Errázuriz',
-        tileTitle: 'Baldosa Errázuriz · Tramo 04 (Menos preferida)',
+        tileTitle: 'Baldosa Errázuriz · Tramo T1–T2 (Menos preferida)',
         country: 'CHILE',
         city: 'Valparaíso',
         rankLabel: 'Menos preferida en la ruta · 2 de 25 personas la eligieron',
@@ -2035,12 +2037,12 @@
         factors: [
           {
             label: 'Continuidad de paso',
-            score: 1,
+            score: 3,
             color: PALETTE.continuity
           },
           {
             label: 'Estado del pavimento',
-            score: 1,
+            score: 3,
             color: PALETTE.pavement
           },
           {
@@ -2055,15 +2057,15 @@
           }
         ],
         soilMetrics: [
-          { label: 'Materialidad', value: 'Baldosa rota + Hormigón + Táctil' },
-          { label: 'Desniveles / Hoyos', value: '5 a 7 desniveles por tramo' },
-          { label: 'Atención al suelo', value: 'Casi constante (5/5)' }
+          { label: 'Materialidad', value: 'Baldosa rota + Tapas + Táctil' },
+          { label: 'Desniveles / Hoyos', value: '5 a 12 tapas con relieve marcado' },
+          { label: 'Observación terreno', value: 'Rampa obstruida y bicis en vereda' }
         ]
       },
       {
         id: 'av-colon',
         name: 'Av. Colón',
-        tileTitle: 'Baldosa Av. Colón · Tramo 01 de la ruta',
+        tileTitle: 'Baldosa Av. Colón · Tramo T1 (Plaza Perón – Paseo Colón)',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
         rankLabel: '2ª preferencia en la ruta · 6 de 25 personas la eligieron',
@@ -2080,7 +2082,87 @@
           },
           {
             label: 'Estado del pavimento',
+            score: 3,
+            color: PALETTE.pavement
+          },
+          {
+            label: 'Estabilidad y relieve',
+            score: 2,
+            color: PALETTE.stability
+          },
+          {
+            label: 'Ritmo de marcha',
             score: 4,
+            color: PALETTE.rhythm
+          }
+        ],
+        soilMetrics: [
+          { label: 'Fichas transitabilidad', value: '9 positivas / 5 negativas (44 total)' },
+          { label: 'Materialidad', value: 'Baldosa modular + Táctil amarillo' },
+          { label: 'Ancho / Desniveles', value: '4–5 personas · Bajadas marcadas' }
+        ]
+      },
+      {
+        id: 'azopardo',
+        name: 'Azopardo',
+        tileTitle: 'Baldosa Azopardo · Tramo T2 (Paseo Colón – Azopardo)',
+        country: 'ARGENTINA',
+        city: 'Buenos Aires',
+        rankLabel: 'Menos preferida en la ruta · 1 de 25 personas la eligió',
+        tier: 'low',
+        preferenceRank: 4,
+        peopleCount: 1,
+        peopleTotal: 25,
+        streetViewUrl: 'https://maps.app.goo.gl/GSs3KmWzmgueamsD8',
+        factors: [
+          {
+            label: 'Continuidad de paso',
+            score: 3,
+            color: PALETTE.continuity
+          },
+          {
+            label: 'Estado del pavimento',
+            score: 2,
+            color: PALETTE.pavement
+          },
+          {
+            label: 'Estabilidad y relieve',
+            score: 1,
+            color: PALETTE.stability
+          },
+          {
+            label: 'Ritmo de marcha',
+            score: 3,
+            color: PALETTE.rhythm
+          }
+        ],
+        soilMetrics: [
+          { label: 'Fichas transitabilidad', value: '5 positivas / 4 negativas (30 total)' },
+          { label: 'Materialidad', value: 'Hormigón + Adoquín + Baldosas sueltas' },
+          { label: 'Observación terreno', value: '5 cambios de material y bicis en vereda' }
+        ]
+      },
+      {
+        id: 'av-huergo',
+        name: 'Av. Huergo',
+        tileTitle: 'Baldosa Av. Huergo · Tramo T3 (Azopardo – Av. Huergo)',
+        country: 'ARGENTINA',
+        city: 'Buenos Aires',
+        rankLabel: '3ª preferencia en la ruta · 3 de 25 personas la eligieron',
+        tier: 'medium',
+        preferenceRank: 3,
+        peopleCount: 3,
+        peopleTotal: 25,
+        streetViewUrl: 'https://maps.app.goo.gl/hzt56btUDyiiGrUJ9',
+        factors: [
+          {
+            label: 'Continuidad de paso',
+            score: 3,
+            color: PALETTE.continuity
+          },
+          {
+            label: 'Estado del pavimento',
+            score: 3,
             color: PALETTE.pavement
           },
           {
@@ -2095,95 +2177,15 @@
           }
         ],
         soilMetrics: [
-          { label: 'Fichas transitabilidad', value: '9 positivas / 5 negativas' },
-          { label: 'Superficie dominante', value: 'Baldosa urbana regular' },
-          { label: 'Fluidez peatonal', value: 'Alta (4/5)' }
-        ]
-      },
-      {
-        id: 'azopardo',
-        name: 'Azopardo',
-        tileTitle: 'Baldosa Azopardo · Tramo 02 (Menos preferida)',
-        country: 'ARGENTINA',
-        city: 'Buenos Aires',
-        rankLabel: 'Menos preferida en la ruta · 1 de 25 personas la eligió',
-        tier: 'low',
-        preferenceRank: 4,
-        peopleCount: 1,
-        peopleTotal: 25,
-        streetViewUrl: 'https://maps.app.goo.gl/GSs3KmWzmgueamsD8',
-        factors: [
-          {
-            label: 'Continuidad de paso',
-            score: 1,
-            color: PALETTE.continuity
-          },
-          {
-            label: 'Estado del pavimento',
-            score: 2,
-            color: PALETTE.pavement
-          },
-          {
-            label: 'Estabilidad y relieve',
-            score: 1,
-            color: PALETTE.stability
-          },
-          {
-            label: 'Ritmo de marcha',
-            score: 1,
-            color: PALETTE.rhythm
-          }
-        ],
-        soilMetrics: [
-          { label: 'Fichas transitabilidad', value: '5 positivas / 4 negativas' },
-          { label: 'Superficie dominante', value: 'Hormigón / Parches mixtos' },
-          { label: 'Fluidez peatonal', value: 'Baja / Interrumpida (1/5)' }
-        ]
-      },
-      {
-        id: 'av-huergo',
-        name: 'Av. Huergo',
-        tileTitle: 'Baldosa Av. Huergo · Tramo 03 de la ruta',
-        country: 'ARGENTINA',
-        city: 'Buenos Aires',
-        rankLabel: '3ª preferencia en la ruta · 3 de 25 personas la eligieron',
-        tier: 'medium',
-        preferenceRank: 3,
-        peopleCount: 3,
-        peopleTotal: 25,
-        streetViewUrl: 'https://maps.app.goo.gl/hzt56btUDyiiGrUJ9',
-        factors: [
-          {
-            label: 'Continuidad de paso',
-            score: 4,
-            color: PALETTE.continuity
-          },
-          {
-            label: 'Estado del pavimento',
-            score: 2,
-            color: PALETTE.pavement
-          },
-          {
-            label: 'Estabilidad y relieve',
-            score: 1,
-            color: PALETTE.stability
-          },
-          {
-            label: 'Ritmo de marcha',
-            score: 1,
-            color: PALETTE.rhythm
-          }
-        ],
-        soilMetrics: [
-          { label: 'Fichas transitabilidad', value: '7 positivas / 7 negativas' },
-          { label: 'Superficie dominante', value: 'Baldosa + Hormigón' },
-          { label: 'Fluidez peatonal', value: 'Mixta (3/5)' }
+          { label: 'Fichas transitabilidad', value: '7 positivas / 7 negativas (32 total)' },
+          { label: 'Materialidad', value: 'Baldosa modular + Rejillas + Táctil' },
+          { label: 'Observación terreno', value: 'Reparaciones angostan la vereda' }
         ]
       },
       {
         id: 'av-alicia',
         name: 'Av. Alicia Moreau de Justo',
-        tileTitle: 'Baldosa Av. Alicia · Tramo 04 (Preferida de la ruta)',
+        tileTitle: 'Baldosa Av. Alicia · Tramo T4–T5 (Preferida de la ruta)',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
         rankLabel: '★ Calle preferida en Buenos Aires · 15 de 25 personas la eligieron',
@@ -2215,9 +2217,9 @@
           }
         ],
         soilMetrics: [
-          { label: 'Fichas transitabilidad', value: 'Continuidad destacada' },
-          { label: 'Superficie dominante', value: 'Baldosas modulares niveladas' },
-          { label: 'Fluidez peatonal', value: 'Muy alta (5/5)' }
+          { label: 'Fichas transitabilidad', value: '4 positivas / 2 negativas (40 total)' },
+          { label: 'Materialidad', value: 'Baldosa modular + Losas niveladas' },
+          { label: 'Ancho / Flujo', value: '5 personas lado a lado · Paseo arbolado' }
         ]
       }
     ];
@@ -2527,8 +2529,8 @@
 
       const demoStates = [
         {
-          badge: 'Puntaje 5/5 · Fluidez máxima',
-          text: 'Cruces y barras continuas que atraviesan la baldosa sin interrupciones al caminar.',
+          badge: 'Puntaje 5/5 y 4/5 · Fluidez y 2 nodos',
+          text: 'Cruces y barras continuas junto a los dos nodos amarillos de ritmo constante (Av. Alicia, Serrano).',
           s: {
             a1a: [73, 21, 54, 158], a1b: [21, 73, 158, 54],
             a2a: [21, 21, 158, 54], a2b: [125, 21, 54, 106],
@@ -2538,17 +2540,17 @@
         },
         {
           badge: 'Puntaje 3/5 · Tramos medios',
-          text: 'Barras acortadas que reflejan desvíos puntuales o cruces semaforizados.',
+          text: 'Barras acortadas que reflejan desvíos puntuales o cruces semaforizados (Blanco, Av. Huergo).',
           s: {
             a1a: [73, 21, 54, 106], a1b: [73, 21, 54, 54],
             a2a: [21, 21, 158, 54], a2b: [21, 21, 54, 54],
             a3a: [73, 125, 106, 54], a3b: [125, 125, 54, 54],
-            a4a: [125, 125, 54, 54], a4b: [125, 125, 54, 54]
+            a4a: [73, 73, 54, 54],  a4b: [125, 125, 54, 54]
           }
         },
         {
           badge: 'Puntaje 1/5 · Obstáculos y cortes',
-          text: 'Nodos circulares aislados en las esquinas cuando el suelo está roto o interrumpido.',
+          text: 'Nodos circulares aislados cuando el suelo está roto o con desniveles (Errázuriz, Azopardo).',
           s: {
             a1a: [21, 21, 54, 54],   a1b: [21, 21, 54, 54],
             a2a: [125, 21, 54, 54],  a2b: [125, 21, 54, 54],
@@ -2700,6 +2702,7 @@
       };
 
       const renderLayerShape = (idx, score, color) => {
+        // Capa 0: Continuidad de paso (Azul Cobalto)
         if (idx === 0) {
           if (score === 5) {
             return (
@@ -2719,6 +2722,7 @@
           return wrapShape(`<circle cx="48" cy="48" r="27" fill="${color}" />`);
         }
 
+        // Capa 1: Estado del pavimento (Azul Cerúleo)
         if (idx === 1) {
           if (score >= 4) {
             return (
@@ -2735,6 +2739,7 @@
           return wrapShape(`<circle cx="152" cy="48" r="27" fill="${color}" />`);
         }
 
+        // Capa 2: Estabilidad y relieve (Verde Esmeralda)
         if (idx === 2) {
           if (score >= 4) {
             return (
@@ -2751,6 +2756,7 @@
           return wrapShape(`<circle cx="48" cy="152" r="27" fill="${color}" />`);
         }
 
+        // Capa 3: Ritmo de marcha (Ámbar Cálido — 2 nodos cuando score >= 3, incluyendo Alicia = 4)
         if (score >= 3) {
           return (
             wrapShape(`<circle cx="100" cy="100" r="27" fill="${color}" />`) +
