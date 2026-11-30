@@ -547,21 +547,6 @@
       animation: baseTileMaterialize 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    @keyframes containerFadeInBlank {
-      0%, 55% {
-        background: transparent;
-        border-color: transparent;
-      }
-      100% {
-        background: #f8fafc;
-        border-color: var(--border-soft);
-      }
-    }
-
-    .pillar-appear-blank {
-      animation: containerFadeInBlank 2.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
     @keyframes fadeSlideUpDelicate {
       0% { opacity: 0; transform: translateY(18px); }
       100% { opacity: 1; transform: translateY(0); }
@@ -581,59 +566,59 @@
       width: 100%;
       height: 100%;
       display: none !important;
-      padding: 2vh 3.5vw 76px 3.5vw;
+      padding: 1.6vh 3.5vw 74px 3.5vw;
       background: #ffffff;
       z-index: 10;
     }
 
-    /* VISTA 1: PORTADA CON BALDOSAS MÁS GRANDES */
+    /* VISTA 1: PORTADA SIN ENCUADRE, BALDOSAS GRANDES Y PEGADAS */
     .view.active.view-intro {
       display: grid !important;
-      grid-template-columns: minmax(420px, 50vh) minmax(0, 650px);
+      grid-template-columns: minmax(440px, 48vh) minmax(0, 650px);
       justify-content: center;
       align-items: center;
-      gap: 4.8vw;
+      gap: 4.5vw;
     }
 
-    /* VISTA 2: CHILE | ARGENTINA */
+    /* VISTA 2: CHILE | ARGENTINA SIN ENCUADRE Y BALDOSAS GRANDES PEGADAS */
     .view.active.view-countries {
       display: grid !important;
       grid-template-columns: 1fr 2px 1fr;
       align-items: center;
       justify-items: center;
       width: 100%;
-      padding: 2vh 2.5vw 76px 2.5vw;
+      padding: 1.6vh 2.5vw 74px 2.5vw;
     }
 
-    /* VISTA 3: CALLES DE LA RUTA (LIMPIA, SIN BARRA DE FILTROS) */
+    /* VISTA 3: CALLES DE LA RUTA SIN ENCUADRE EXTERIOR */
     .view.active.view-streets {
       display: flex !important;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2.4vh;
-      padding: 2vh 2.5vw 76px 2.5vw;
+      gap: 2.2vh;
+      padding: 1.8vh 2.5vw 74px 2.5vw;
     }
 
     /* VISTA 4: DESGLOSE Y RITMO DINÁMICO */
     .view.active.view-breakdown {
       display: grid !important;
-      grid-template-columns: 1.05fr 1.15fr;
+      grid-template-columns: 1.08fr 1.12fr;
       align-items: center;
       justify-content: center;
-      gap: 3.5vw;
-      max-width: 1580px;
+      gap: 3vw;
+      max-width: 1620px;
       margin: 0 auto;
     }
 
-    /* VISTA 5: COMPARADOR CHILE vs ARGENTINA (LADO A LADO) */
+    /* VISTA 5: COMPARADOR LADO A LADO CHILE vs ARGENTINA */
     .view.active.view-compare {
       display: flex !important;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2vh;
-      padding: 2vh 2.5vw 76px 2.5vw;
+      gap: 1.5vh;
+      padding: 1.6vh 2.5vw 74px 2.5vw;
     }
 
     /* --- VISTA 1: PORTADA --- */
@@ -642,20 +627,19 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.65rem;
+      gap: 0.45rem;
     }
 
     .unified-pillar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(4, 1fr);
-      gap: 12px;
-      height: 87vh;
-      width: 47vh;
-      padding: 14px;
-      border-radius: 34px;
+      gap: 2px;
+      height: 89vh;
+      width: 44.5vh;
+      padding: 0;
       background: transparent;
-      border: 1px solid transparent;
+      border: none;
       overflow: visible;
     }
 
@@ -674,7 +658,7 @@
       align-items: flex-start;
       justify-content: center;
       width: 100%;
-      gap: 1.3rem;
+      gap: 1.35rem;
     }
 
     .kicker {
@@ -706,14 +690,14 @@
       font-weight: 700;
     }
 
+    /* Leyenda sin encuadre ni fondo */
     .palette-legend-bar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.65rem 1.2rem;
-      background: #f8fafc;
-      border: 1px solid var(--border-soft);
-      padding: 0.95rem 1.15rem;
-      border-radius: 18px;
+      gap: 0.7rem 1.4rem;
+      background: transparent;
+      border: none;
+      padding: 0.25rem 0;
       width: 100%;
       max-width: 560px;
     }
@@ -721,15 +705,15 @@
     .legend-item {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
+      gap: 0.55rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--ink);
     }
 
     .legend-dot {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -759,13 +743,13 @@
     }
 
     .btn-outline {
-      padding: 0.76rem 1.25rem;
+      padding: 0.65rem 1.05rem;
       background: #ffffff;
       color: var(--ink);
       border: 1.5px solid var(--ink);
       border-radius: 999px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -773,7 +757,8 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      justify-content: center;
+      white-space: nowrap;
       transition: all 0.25s ease;
     }
 
@@ -783,10 +768,35 @@
       color: #ffffff;
     }
 
-    /* --- VISTA 2: CHILE | ARGENTINA --- */
+    /* Botón pequeño de Street View para página 5 */
+    .btn-sv-small {
+      padding: 0.34rem 0.8rem;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-sv-small:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* --- VISTA 2: CHILE | ARGENTINA SIN ENCUADRE, BALDOSAS GRANDES Y JUNTAS --- */
     .divider-line {
       width: 2px;
-      height: 78vh;
+      height: 80vh;
       background: var(--ink);
       justify-self: center;
     }
@@ -796,30 +806,27 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.5vh;
-      padding: 1.4vh 2vw;
+      gap: 1.3vh;
+      padding: 0.8vh 1.5vw;
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       text-align: center;
-      border-radius: 34px;
       cursor: pointer;
-      transition: background 0.3s ease, transform 0.3s ease;
+      transition: transform 0.3s ease;
     }
 
     .country-panel:hover {
-      background: #f8fafc;
       transform: translateY(-4px);
     }
 
     .country-grid-4 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      padding: 14px;
-      border-radius: 34px;
-      background: #f8fafc;
-      border: 1px solid var(--border-soft);
-      width: min(41vw, 54vh);
+      gap: 3px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      width: min(44vw, 59vh);
       aspect-ratio: 1 / 1;
       overflow: visible;
     }
@@ -835,11 +842,11 @@
       font-size: 0.86rem;
       font-weight: 600;
       color: var(--muted);
-      margin-top: -0.5vh;
+      margin-top: -0.4vh;
       line-height: 1.45;
     }
 
-    /* --- VISTA 3: CALLES DE LA RUTA (SIN BARRA DE ORDENAMIENTO) --- */
+    /* --- VISTA 3: CALLES DE LA RUTA (SIN ENCUADRE EXTERIOR) --- */
     .country-switcher {
       display: inline-flex;
       gap: 0.35rem;
@@ -892,9 +899,9 @@
     .streets-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 2vw;
+      gap: 1.8vw;
       width: 100%;
-      max-width: 1520px;
+      max-width: 1560px;
       justify-items: center;
     }
 
@@ -902,29 +909,26 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.1vh;
+      gap: 1.2vh;
       cursor: pointer;
       width: 100%;
-      max-width: 350px;
-      padding: 1.15rem;
-      border-radius: 28px;
-      border: 1.5px solid var(--border-soft);
-      background: #ffffff;
-      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      max-width: 370px;
+      padding: 0.35rem;
+      border: none;
+      background: transparent;
+      transition: transform 0.28s ease;
     }
 
     .street-item:hover {
-      border-color: var(--c-continuity);
-      transform: translateY(-5px);
-      box-shadow: 0 16px 34px rgba(30, 64, 175, 0.08);
+      transform: translateY(-6px);
     }
 
     .street-item .tile-unit {
-      width: 94%;
+      width: 100%;
     }
 
     .street-label {
-      font-size: clamp(1.1rem, 1.55vw, 1.48rem);
+      font-size: clamp(1.12rem, 1.55vw, 1.5rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       text-align: center;
@@ -973,7 +977,6 @@
     .exploded-stage.is-exploded .layer-2 { transform: translate(-13px, 15px); }
     .exploded-stage.is-exploded .layer-3 { transform: translate(15px, 15px); }
 
-    /* Onda dinámica de pisada en el simulador de caminata */
     @keyframes stepRipplePulse {
       0%   { r: 8; opacity: 0.85; }
       100% { r: 28; opacity: 0; }
@@ -993,11 +996,13 @@
       animation: stepRipplePulse 0.85s ease-out infinite;
     }
 
+    /* Opciones en una sola fila horizontal */
     .stage-tools-row {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      align-items: center;
       justify-content: center;
-      gap: 0.55rem;
+      gap: 0.45rem;
     }
 
     .breakdown-info {
@@ -1129,13 +1134,13 @@
       margin-top: 0.25rem;
     }
 
-    /* --- VISTA 5: COMPARADOR LADO A LADO CHILE vs ARGENTINA --- */
+    /* --- VISTA 5: COMPARADOR LADO A LADO CON BALDOSAS GRANDES Y SIN ENCUADRE EN EL VS --- */
     .compare-header {
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.25rem;
     }
 
     .compare-header h2 {
@@ -1146,7 +1151,7 @@
     }
 
     .compare-header p {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--muted);
     }
@@ -1155,23 +1160,23 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 3vw;
+      gap: 2.8vw;
       width: 100%;
-      max-width: 1440px;
+      max-width: 1520px;
     }
 
     .compare-card {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.75rem;
     }
 
     .compare-select {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      padding: 0.5rem 1.15rem;
+      padding: 0.52rem 1.2rem;
       border-radius: 999px;
       border: 1.5px solid var(--ink);
       background: #fff;
@@ -1184,29 +1189,29 @@
     }
 
     .compare-tile-box {
-      width: min(29vw, 37vh);
+      width: min(33vw, 43vh);
       aspect-ratio: 1 / 1;
     }
 
     .compare-bars {
       width: 100%;
-      max-width: 440px;
+      max-width: 490px;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.48rem;
     }
 
     .mini-bar-row {
       display: grid;
-      grid-template-columns: 175px 1fr 40px;
+      grid-template-columns: 185px 1fr 44px;
       align-items: center;
-      gap: 0.6rem;
-      font-size: 0.75rem;
+      gap: 0.65rem;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
     .mini-bar-pill {
-      height: 14px;
+      height: 16px;
       border-radius: 999px;
       transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -1219,19 +1224,19 @@
     }
 
     .vs-badge {
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       font-weight: 900;
       color: var(--ink);
     }
 
+    /* Sin encuadre ni fondo */
     .compare-summary-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: #f8fafc;
-      border: 1px solid var(--border-soft);
-      padding: 0.55rem 1.25rem;
-      border-radius: 999px;
-      color: #334155;
+      font-size: 0.86rem;
+      font-weight: 800;
+      background: transparent;
+      border: none;
+      padding: 0.2rem 0;
+      color: var(--ink);
       text-align: center;
     }
 
@@ -1319,7 +1324,7 @@
       }
       .unified-pillar {
         height: 48vh;
-        width: 25vh;
+        width: 24vh;
       }
       .view.active.view-countries {
         grid-template-columns: 1fr;
@@ -1331,6 +1336,9 @@
       }
       .streets-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .stage-tools-row {
+        flex-wrap: wrap;
       }
       .compare-arena {
         grid-template-columns: 1fr;
@@ -1398,10 +1406,10 @@
   </aside>
 
   <main id="app">
-    <!-- PASO 1: PORTADA EN BLANCO -> FIGURAS ENTRAN DESDE TODAS LAS ESQUINAS -> BALDOSAS MÁS GRANDES -> TEXTO -->
+    <!-- PASO 1: PORTADA SIN ENCUADRE, BALDOSAS GRANDES PEGADAS, LEYENDA SIN ENCUADRE -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar-wrap">
-        <div class="unified-pillar pillar-appear-blank" id="unified-pillar"></div>
+        <div class="unified-pillar" id="unified-pillar"></div>
         <span class="pillar-caption reveal-after-tiles" style="animation-delay: 2.55s;">8 Baldosas modulares · Valparaíso &amp; Buenos Aires</span>
       </div>
 
@@ -1422,7 +1430,7 @@
       </div>
     </section>
 
-    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA -->
+    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA SIN ENCUADRE, BALDOSAS GRANDES Y JUNTAS -->
     <section class="view view-countries" id="view-2">
       <div class="country-panel" onclick="openCountryStreets('CHILE')">
         <div class="country-grid-4" id="country-grid-chile"></div>
@@ -1439,7 +1447,7 @@
       </div>
     </section>
 
-    <!-- PASO 3: CALLES DE LA RUTA (SIN ORDEN DE RUTA, POR PREFERENCIA, ETC.) -->
+    <!-- PASO 3: CALLES DE LA RUTA SIN ENCUADRE EXTERIOR -->
     <section class="view view-streets" id="view-3">
       <div class="country-switcher">
         <button type="button" class="country-switch-btn active" id="switch-cl-btn" onclick="selectCountryInPlace('CHILE')">Ruta Chile · Valparaíso</button>
@@ -1453,7 +1461,7 @@
       <div class="streets-grid" id="streets-grid-container"></div>
     </section>
 
-    <!-- PASO 4: DESGLOSE Y RITMO DINÁMICO (SIN ABOUT ABAJO, CON SIMULADOR DE PASOS SONORO Y REARMADO) -->
+    <!-- PASO 4: DESGLOSE Y RITMO (OPCIONES EN UNA FILA Y SIN EMOJI EN SONIDO) -->
     <section class="view view-breakdown" id="view-4">
       <div class="breakdown-visual">
         <span class="tile-caption-top" id="bd-tile-caption">Composición modular de la baldosa</span>
@@ -1463,13 +1471,13 @@
             Encajar capas
           </button>
           <button type="button" class="btn-outline" id="toggle-walk-btn" onclick="toggleWalkSimulation()">
-            ▶ Caminar la baldosa
+            Caminar la baldosa
           </button>
           <button type="button" class="btn-outline" id="toggle-sound-btn" onclick="toggleStepSound()">
-            🔇 Sonido de pasos
+            Sonido de pasos
           </button>
           <button type="button" class="btn-outline" onclick="replayTileAssembly()">
-            ↻ Rearmar piezas
+            Rearmar piezas
           </button>
         </div>
       </div>
@@ -1495,7 +1503,7 @@
       </div>
     </section>
 
-    <!-- PASO 5: COMPARADOR LADO A LADO CHILE (AZUL/TEAL) VS ARGENTINA (PALETA ROSADA) -->
+    <!-- PASO 5: COMPARADOR LADO A LADO (STREET VIEW PEQUEÑO SIN FLECHA, BALDOSAS GRANDES, SIN ENCUADRE EN EL VS) -->
     <section class="view view-compare" id="view-5">
       <div class="compare-header">
         <h2>Comparativa entre Rutas: Chile vs. Argentina</h2>
@@ -1512,7 +1520,7 @@
           </select>
           <div class="compare-tile-box" id="compare-tile-cl"></div>
           <div class="compare-bars" id="compare-bars-cl"></div>
-          <a class="btn-outline" id="compare-sv-cl" href="#" target="_blank" rel="noopener noreferrer">Street View Chile ↗</a>
+          <a class="btn-sv-small" id="compare-sv-cl" href="#" target="_blank" rel="noopener noreferrer">Street View Chile</a>
         </div>
 
         <div class="vs-column">
@@ -1528,7 +1536,7 @@
           </select>
           <div class="compare-tile-box" id="compare-tile-ar"></div>
           <div class="compare-bars" id="compare-bars-ar"></div>
-          <a class="btn-outline" id="compare-sv-ar" href="#" target="_blank" rel="noopener noreferrer">Street View Argentina ↗</a>
+          <a class="btn-sv-small" id="compare-sv-ar" href="#" target="_blank" rel="noopener noreferrer">Street View Argentina</a>
         </div>
       </div>
 
@@ -2046,7 +2054,6 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        // Tono más cálido y suave en calles fluidas, ligeramente más grave en calles irregulares
         const baseFreq = rhythmScore >= 4 ? 145 : rhythmScore === 3 ? 120 : 95;
         osc.frequency.setValueAtTime(baseFreq, now);
         osc.frequency.exponentialRampToValueAtTime(42, now + 0.08);
@@ -2067,7 +2074,7 @@
       isStepSoundOn = !isStepSoundOn;
       const btn = document.getElementById('toggle-sound-btn');
       btn.classList.toggle('is-active', isStepSoundOn);
-      btn.textContent = isStepSoundOn ? '🔊 Sonido activo' : '🔇 Sonido de pasos';
+      btn.textContent = isStepSoundOn ? 'Sonido activo' : 'Sonido de pasos';
       if (isStepSoundOn && !isWalking) {
         toggleWalkSimulation();
       }
@@ -2256,7 +2263,6 @@
       if (!animateMode) {
         return { fx: '0px', fy: '0px', frot: '0deg', delay: '0s' };
       }
-      // Dispersión desde las 4 esquinas diagonales y bordes muy lejanos (950px a 1650px)
       const cornerAngles = [38, 142, 218, 322, 22, 158, 202, 338, 55, 125, 235, 305];
       const angle = cornerAngles[seedIndex % cornerAngles.length] + ((seedIndex * 19) % 24 - 12);
       const rad = (angle * Math.PI) / 180;
@@ -2382,10 +2388,10 @@
         <svg viewBox="0 0 200 200" aria-label="Baldosa de ${street.name}">
           <defs>
             <clipPath id="${clipId}">
-              <rect x="12" y="12" width="176" height="176" rx="34" />
+              <rect x="6" y="6" width="188" height="188" rx="34" />
             </clipPath>
           </defs>
-          <rect class="${baseClass}" x="12" y="12" width="176" height="176" rx="34" fill="${baseFill}" stroke="${baseStroke}" stroke-width="1.8" opacity="${baseOpacity}" style="--base-op:${baseOpacity};" />
+          <rect class="${baseClass}" x="6" y="6" width="188" height="188" rx="34" fill="${baseFill}" stroke="${baseStroke}" stroke-width="1.8" opacity="${baseOpacity}" style="--base-op:${baseOpacity};" />
           <g ${clipAttr}>
             ${layersMarkup}
           </g>
@@ -2428,10 +2434,6 @@
       if (!pillar) return;
       pillar.innerHTML = '';
 
-      pillar.classList.remove('pillar-appear-blank');
-      void pillar.offsetWidth;
-      pillar.classList.add('pillar-appear-blank');
-
       STREETS_DATA.forEach((_, idx) => {
         pillar.appendChild(createTileNode(idx, null, true, true));
       });
@@ -2466,7 +2468,7 @@
     }
 
     /* ======================================================
-       VISTA 3: CALLES DE LA RUTA (SIN FILTROS)
+       VISTA 3: CALLES DE LA RUTA (SIN ENCUADRE EXTERIOR)
        ====================================================== */
     function selectCountryInPlace(country) {
       selectedCountry = country;
@@ -2529,7 +2531,7 @@
       const btn = document.getElementById('toggle-walk-btn');
       if (btn) {
         btn.classList.remove('is-active');
-        btn.textContent = '▶ Caminar la baldosa';
+        btn.textContent = 'Caminar la baldosa';
       }
     }
 
@@ -2559,7 +2561,7 @@
       stage.classList.add('is-walking');
       const btn = document.getElementById('toggle-walk-btn');
       btn.classList.add('is-active');
-      btn.textContent = '■ Detener caminata';
+      btn.textContent = 'Detener caminata';
 
       const street = STREETS_DATA[selectedStreetIdx];
       const rhythmScore = street.factors.find((f) => f.label === 'Ritmo de marcha')?.score || 2;
@@ -2720,7 +2722,7 @@
     }
 
     /* ======================================================
-       VISTA 5: COMPARADOR LADO A LADO CHILE vs ARGENTINA (PALETA ROSADA)
+       VISTA 5: COMPARADOR LADO A LADO CHILE vs ARGENTINA
        ====================================================== */
     function renderComparison() {
       const idxCl = Number(document.getElementById('select-chile').value);
