@@ -20,12 +20,6 @@
       --c-pavement:   #0284C7; /* Azul Cerúleo — Estado del pavimento */
       --c-stability:  #0D9488; /* Verde Esmeralda / Teal — Estabilidad y relieve */
       --c-rhythm:     #F59E0B; /* Ámbar Cálido — Ritmo de marcha */
-
-      /* PALETA ROSADA PARA ARGENTINA EN COMPARACIÓN */
-      --ar-continuity: #9D174D; /* Frambuesa Profundo */
-      --ar-pavement:   #DB2777; /* Magenta Intenso */
-      --ar-stability:  #F43F5E; /* Coral Rosado */
-      --ar-rhythm:     #FB7185; /* Rosa Suave */
     }
 
     * {
@@ -328,7 +322,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(470px, 92vw);
+      width: min(490px, 92vw);
       background: #ffffff;
       border-left: 1.5px solid var(--ink);
       z-index: 100;
@@ -598,31 +592,34 @@
       z-index: 10;
     }
 
-    /* VISTA 1: PORTADA */
+    /* VISTA 1: PORTADA CON TEXTOS UN POCO MÁS GRANDES Y MÁS A LA DERECHA */
     .view.active.view-intro {
       display: grid !important;
-      grid-template-columns: minmax(410px, 45vh) minmax(0, 760px);
+      grid-template-columns: minmax(410px, 45vh) minmax(0, 820px);
       justify-content: start;
       align-items: center;
       padding-left: 3.5vw;
-      gap: 3.5vw;
+      gap: 6.2vw;
     }
 
-    /* VISTA 2: CHILE | ARGENTINA */
+    /* VISTA 2: CHILE | ARGENTINA CON "SELECCIONA UNO" MÁS ARRIBA */
     .view.active.view-countries {
       display: flex !important;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 1.2vh;
+      justify-content: flex-start;
+      padding-top: 2.2vh;
+      gap: 3.2vh;
       width: 100%;
-      padding: 1.6vh 2.5vw 74px 2.5vw;
+      padding-left: 2.5vw;
+      padding-right: 2.5vw;
+      padding-bottom: 74px;
     }
 
     .countries-hint-top {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -633,6 +630,7 @@
       align-items: center;
       justify-items: center;
       width: 100%;
+      margin: auto 0;
     }
 
     /* VISTA 3: CALLES DE LA RUTA */
@@ -656,7 +654,7 @@
       margin: 0 auto;
     }
 
-    /* VISTA 5: COMPARADOR LADO A LADO CHILE vs ARGENTINA */
+    /* VISTA 5: COMPARADOR LADO A LADO EN BLANCO Y NEGRO */
     .view.active.view-compare {
       display: flex !important;
       flex-direction: column;
@@ -672,7 +670,6 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
     }
 
     .unified-pillar {
@@ -688,35 +685,25 @@
       overflow: visible;
     }
 
-    .pillar-caption {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-align: center;
-    }
-
     .intro-content {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
       width: 100%;
-      gap: 1.15rem;
+      gap: 1.3rem;
     }
 
     .kicker {
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--c-continuity);
     }
 
-    /* TÍTULO PRINCIPAL EN UNA SOLA LÍNEA PARA QUE LA 'D' NO BAJE */
     .hero-title {
-      font-size: clamp(2.45rem, 4.3vw, 4.45rem);
+      font-size: clamp(2.7rem, 4.7vw, 4.85rem);
       font-weight: 900;
       letter-spacing: -0.04em;
       line-height: 0.98;
@@ -724,24 +711,24 @@
       flex-wrap: nowrap;
       white-space: nowrap;
       justify-content: flex-start;
-      padding: 0.15em 0;
+      padding: 0.12em 0;
     }
 
     .research-question {
-      font-size: clamp(1.02rem, 1.32vw, 1.24rem);
+      font-size: clamp(1.12rem, 1.48vw, 1.38rem);
       line-height: 1.42;
       font-weight: 700;
       color: var(--c-continuity);
-      max-width: 620px;
+      max-width: 680px;
       letter-spacing: -0.01em;
     }
 
     .hero-lead {
-      font-size: clamp(0.96rem, 1.18vw, 1.12rem);
+      font-size: clamp(1.04rem, 1.28vw, 1.22rem);
       line-height: 1.55;
       font-weight: 500;
       color: #334155;
-      max-width: 600px;
+      max-width: 660px;
     }
 
     .hero-lead strong {
@@ -752,52 +739,52 @@
     .palette-legend-bar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.7rem 1.4rem;
+      gap: 0.8rem 1.6rem;
       background: transparent;
       border: none;
-      padding: 0.2rem 0;
+      padding: 0.25rem 0;
       width: 100%;
-      max-width: 580px;
+      max-width: 640px;
     }
 
     .legend-item {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-      font-size: 0.82rem;
+      gap: 0.6rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--ink);
     }
 
     .legend-dot {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .btn-primary {
-      padding: 0.85rem 1.75rem;
+    .btn-sv-compact {
+      padding: 0.52rem 1.1rem;
       background: var(--ink);
       color: #ffffff;
       border: none;
       border-radius: 999px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.35rem;
       transition: transform 0.25s ease, background 0.25s ease;
     }
 
-    .btn-primary:hover {
+    .btn-sv-compact:hover {
       background: var(--c-continuity);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     .btn-outline {
@@ -853,7 +840,7 @@
     /* --- VISTA 2: CHILE | ARGENTINA --- */
     .divider-line {
       width: 2px;
-      height: 76vh;
+      height: 74vh;
       background: var(--ink);
       justify-self: center;
     }
@@ -883,7 +870,7 @@
       padding: 0;
       background: transparent;
       border: none;
-      width: min(42vw, 56vh);
+      width: min(41vw, 55vh);
       aspect-ratio: 1 / 1;
       overflow: visible;
     }
@@ -939,14 +926,6 @@
       flex-direction: column;
       align-items: center;
       gap: 0.25rem;
-    }
-
-    .streets-header .eyebrow {
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--c-continuity);
     }
 
     .streets-header h2 {
@@ -1077,7 +1056,7 @@
     .breakdown-info {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.85rem;
       max-width: 740px;
     }
 
@@ -1121,11 +1100,11 @@
 
     .factor-row {
       display: grid;
-      grid-template-columns: 205px 1fr 96px;
+      grid-template-columns: 205px 1fr 52px;
       align-items: center;
       gap: 0.85rem;
       cursor: pointer;
-      padding: 0.5rem 0.8rem;
+      padding: 0.52rem 0.85rem;
       border-radius: 14px;
       border: 1.5px solid #e2e8f0;
       background: #ffffff;
@@ -1161,33 +1140,6 @@
       height: 20px;
       border-radius: 999px;
       transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .factor-right-meta {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.45rem;
-    }
-
-    .factor-pill-cta {
-      font-size: 0.62rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--c-continuity);
-      background: #eff6ff;
-      padding: 0.2rem 0.45rem;
-      border-radius: 999px;
-      opacity: 0.72;
-      transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .factor-row:hover .factor-pill-cta,
-    .factor-row.is-focused .factor-pill-cta {
-      opacity: 1;
-      background: var(--c-continuity);
-      color: #ffffff;
     }
 
     .factor-score {
@@ -1231,10 +1183,10 @@
       align-items: center;
       gap: 0.75rem;
       flex-wrap: wrap;
-      margin-top: 0.25rem;
+      margin-top: 0.2rem;
     }
 
-    /* --- VISTA 5: COMPARADOR LADO A LADO --- */
+    /* --- VISTA 5: COMPARADOR LADO A LADO EN BLANCO Y NEGRO --- */
     .compare-header {
       text-align: center;
       display: flex;
@@ -1279,13 +1231,15 @@
       padding: 0.52rem 1.2rem;
       border-radius: 999px;
       border: 1.5px solid var(--ink);
-      background: #fff;
+      background: #ffffff;
+      color: var(--ink);
       cursor: pointer;
     }
 
-    .compare-select.is-pink {
-      border-color: var(--ar-continuity);
-      color: var(--ar-continuity);
+    .compare-select.is-bw-secondary {
+      border-color: #475569;
+      color: #1e293b;
+      background: #f8fafc;
     }
 
     .compare-tile-box {
@@ -1508,11 +1462,10 @@
   </aside>
 
   <main id="app">
-    <!-- PASO 1: PORTADA CON REARMADO CADA 3 SEGUNDOS Y TÍTULO EN UNA SOLA LÍNEA -->
+    <!-- PASO 1: PORTADA CON TEXTOS MÁS GRANDES, MÁS A LA DERECHA Y SIN TEXTO DEBAJO DE LAS BALDOSAS -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar-wrap">
         <div class="unified-pillar" id="unified-pillar"></div>
-        <span class="pillar-caption reveal-after-tiles" style="animation-delay: 2.55s;">8 Baldosas modulares · Valparaíso &amp; Buenos Aires</span>
       </div>
 
       <div class="intro-content">
@@ -1536,7 +1489,7 @@
       </div>
     </section>
 
-    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA CON "SELECCIONA UNO" Y OLA EN PAÍSES -->
+    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA CON "SELECCIONA UNO" MÁS ARRIBA -->
     <section class="view view-countries" id="view-2">
       <span class="countries-hint-top">Selecciona uno</span>
 
@@ -1557,7 +1510,7 @@
       </div>
     </section>
 
-    <!-- PASO 3: CALLES DE LA RUTA CON ARMADO DE BALDOSAS, OLA EN TÍTULO Y NOMBRES E INDICACIÓN -->
+    <!-- PASO 3: CALLES DE LA RUTA (SIN ETIQUETA AZUL SUPERIOR) -->
     <section class="view view-streets" id="view-3">
       <div class="country-switcher">
         <button type="button" class="country-switch-btn active" id="switch-cl-btn" onclick="selectCountryInPlace('CHILE')">Ruta Chile · Valparaíso</button>
@@ -1565,14 +1518,13 @@
       </div>
 
       <div class="streets-header">
-        <div class="eyebrow" id="streets-country-eyebrow">RUTA CHILE · VALPARAÍSO</div>
         <h2 class="wave-text-target" id="streets-main-title" data-wave-text="LAS 4 CALLES DE LA RUTA" aria-label="LAS 4 CALLES DE LA RUTA"></h2>
         <p class="streets-guide-note">Selecciona la calle que quieres visualizar; después puedes volver atrás y ver las demás</p>
       </div>
       <div class="streets-grid" id="streets-grid-container"></div>
     </section>
 
-    <!-- PASO 4: DESGLOSE Y RITMO (ARMADO INICIAL FIJO, SIN REARMAR NI DESGLOSAR CAPAS) -->
+    <!-- PASO 4: DESGLOSE Y RITMO (SIN "(VER)" Y CON STREET VIEW MÁS PEQUEÑO) -->
     <section class="view view-breakdown" id="view-4">
       <div class="breakdown-visual">
         <span class="tile-caption-top" id="bd-tile-caption">Composición modular de la baldosa</span>
@@ -1601,14 +1553,14 @@
         <div class="transit-soil-box" id="bd-soil-box"></div>
 
         <div class="breakdown-actions">
-          <a class="btn-primary" id="bd-streetview-link" href="#" target="_blank" rel="noopener noreferrer">
-            Observar esta calle en Google Street View ↗
+          <a class="btn-sv-compact" id="bd-streetview-link" href="#" target="_blank" rel="noopener noreferrer">
+            Ver en Google Street View ↗
           </a>
         </div>
       </div>
     </section>
 
-    <!-- PASO 5: COMPARADOR LADO A LADO CON OLA EN TÍTULO Y ARMADO DE BALDOSAS -->
+    <!-- PASO 5: COMPARADOR LADO A LADO EN BLANCO Y NEGRO -->
     <section class="view view-compare" id="view-5">
       <div class="compare-header">
         <h2 class="wave-text-target" id="compare-main-title" data-wave-text="COMPARATIVA ENTRE RUTAS: CHILE VS. ARGENTINA" aria-label="COMPARATIVA ENTRE RUTAS: CHILE VS. ARGENTINA"></h2>
@@ -1633,7 +1585,7 @@
         </div>
 
         <div class="compare-card">
-          <select class="compare-select is-pink" id="select-arg" onchange="renderComparison()">
+          <select class="compare-select is-bw-secondary" id="select-arg" onchange="renderComparison()">
             <option value="7">Baldosa Av. Alicia Moreau de Justo (Buenos Aires — Preferida · 15/25)</option>
             <option value="4">Baldosa Av. Colón (Buenos Aires · 6/25)</option>
             <option value="6">Baldosa Av. Huergo (Buenos Aires · 3/25)</option>
@@ -1673,11 +1625,19 @@
       rhythm:     '#F59E0B'  // Ámbar Cálido — Ritmo de marcha
     };
 
-    const PINK_PALETTE = [
-      '#9D174D', // Continuidad de paso (Argentina)
-      '#DB2777', // Estado del pavimento (Argentina)
-      '#F43F5E', // Estabilidad y relieve (Argentina)
-      '#FB7185'  // Ritmo de marcha (Argentina)
+    // ESCALA MONOCROMÁTICA EN BLANCO Y NEGRO PARA LA COMPARATIVA (PÁGINA 5)
+    const MONOCHROME_CL_PALETTE = [
+      '#0f172a', // Negro Pizarra — Continuidad de paso
+      '#334155', // Gris Carbón — Estado del pavimento
+      '#64748b', // Gris Medio — Estabilidad y relieve
+      '#94a3b8'  // Gris Claro — Ritmo de marcha
+    ];
+
+    const MONOCHROME_AR_PALETTE = [
+      '#18181b', // Negro Intenso — Continuidad de paso
+      '#3f3f46', // Gris Grafito — Estado del pavimento
+      '#71717a', // Gris Acero — Estabilidad y relieve
+      '#a1a1aa'  // Gris Plata — Ritmo de marcha
     ];
 
     const PAGE_ABOUT_CONTENT = {
@@ -1685,7 +1645,7 @@
         step: 'ACERCA DEL ESTUDIO · METODOLOGÍA Y RUTAS',
         title: 'Una ruta de 4 calles en Valparaíso y 4 en Buenos Aires',
         paragraphs: [
-          '<strong>¿Qué investiga TRANSITAVILIDAD?</strong> Las 8 calles estudiadas corresponden a <strong>4 calles de una misma ruta en Valparaíso (Chile)</strong> (Serrano, Cochrane, Blanco y Errázuriz) y <strong>4 calles de una misma ruta en Buenos Aires (Argentina)</strong> (Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo). Evaluamos <strong>cuál de las 4 calles prefieren las personas</strong> al caminar.',
+          '<strong>¿Qué investiga TRANSITAVILIDAD?</strong> Las 8 calles estudiadas corresponden a <strong>4 calles de una misma ruta en Valparaíso (Chile)</strong> (Serrano, Cochrane, Blanco y Errázuriz desde Plaza Sotomayor) y <strong>4 calles de una misma ruta en Buenos Aires (Argentina)</strong> (Av. Colón, Azopardo, Av. Huergo y Av. Alicia Moreau de Justo desde Av. Independencia). Evaluamos <strong>cuál de las 4 calles prefieren las personas</strong> al caminar.',
           '<strong>¿Cómo leer cada baldosa?</strong> Cada calle se traduce en una <strong>baldosa modular de 4 capas ortogonales encajadas</strong>. Los nodos circulares (<strong>1/5</strong>) indican cortes o pausas puntuales; los tramos alargados (<strong>2/5 a 5/5</strong>) representan continuidad y estabilidad.'
         ],
         box: 'Preferidas de cada ruta: En Valparaíso gana Serrano (14 de 25 personas); en Buenos Aires gana Av. Alicia Moreau de Justo (15 de 25 personas).'
@@ -1709,22 +1669,22 @@
         box: 'En la esquina superior derecha puedes consultar cuántas de las 25 personas encuestadas eligieron cada calle.'
       },
       4: {
-        step: 'PÁGINA 04 · ANÁLISIS DE LA CALLE SELECCIONADA',
-        title: 'Explicación detallada del suelo y preferencia',
+        step: 'PÁGINA 04 · COMPOSICIÓN DE LA BALDOSA Y ANÁLISIS',
+        title: 'Cómo se compone una baldosa a partir de los puntos',
         paragraphs: [
-          '<strong>Diagnóstico:</strong> Esta sección descompone la baldosa en sus 4 dimensiones físicas y de desplazamiento.',
-          '<strong>Interacción:</strong> Haz clic sobre cualquiera de las 4 filas de factores para aislar esa capa en la baldosa o activa <strong>Caminar la baldosa</strong> (con opción de sonido de pasos).'
+          '<strong>Regla de traducción geométrica (1 a 5 puntos):</strong> Cada uno de los 4 indicadores recibe un puntaje de <strong>1 a 5</strong> que determina el largo y la forma de su pieza dentro de la baldosa:',
+          '<strong>• 1 punto (1/5):</strong> Se dibuja como un <strong>nodo circular aislado</strong> en una esquina, representando un recorrido cortado o interrumpido.<br/><strong>• 2 puntos (2/5):</strong> Se transforma en un <strong>tramo corto</strong> de media baldosa.<br/><strong>• 3 puntos (3/5):</strong> Extiende una <strong>barra continua</strong> de borde a borde (o dos nodos alineados en ritmo).<br/><strong>• 4 puntos (4/5):</strong> Forma un <strong>trazo completo o ángulo en L</strong> que articula dos ejes de la baldosa.<br/><strong>• 5 puntos (5/5):</strong> Genera una <strong>cruz central completa</strong>, expresando continuidad y fluidez total.'
         ],
-        box: 'También puedes abrir la calle directamente en Google Street View desde el botón inferior.'
+        box: 'Haz clic sobre cualquier fila del desglose para aislar su capa en la baldosa y verificar cómo cada puntaje construye la figura.'
       },
       5: {
         step: 'PÁGINA 05 · CONTRASTE BILATERAL',
-        title: 'Comparador directo entre Chile y Argentina',
+        title: 'Comparador directo en blanco y negro',
         paragraphs: [
-          '<strong>¿Qué estás viendo?</strong> Un contraste directo entre una calle de Valparaíso (gama azul/esmeralda) y una calle de Buenos Aires (gama rosada).',
-          '<strong>Lectura rápida:</strong> Selecciona cualquier par de calles en los desplegables superiores para comparar puntaje por puntaje y abrir sus vistas en Street View.'
+          '<strong>¿Qué estás viendo?</strong> Un contraste monocromático en escala de grises y negro entre una calle de Valparaíso y una calle de Buenos Aires para comparar exclusivamente sus formas, longitudes y puntajes sin distracciones cromáticas.',
+          '<strong>Lectura rápida:</strong> Selecciona cualquier par de calles en los desplegables superiores para comparar puntaje por puntaje y abrir sus recorridos en Street View.'
         ],
-        box: 'La diferencia cromática facilita distinguir de inmediato el comportamiento de cada ruta.'
+        box: 'Las rutas en Street View parten desde Plaza Sotomayor (Valparaíso) y Av. Independencia (Buenos Aires).'
       }
     };
 
@@ -1740,14 +1700,15 @@
         preferenceRank: 1,
         peopleCount: 14,
         peopleTotal: 25,
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.03932,-71.62958',
-        verdict: 'Es la calle que las personas prefieren dentro de la ruta de Valparaíso (14 de 25 encuestados): presenta baldosas modulares estables (4/5), continuidad casi total (5/5) y un ritmo de marcha fluido y constante.',
+        // Desde Plaza Sotomayor hacia Calle Serrano, Valparaíso
+        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.03892,-71.62925&heading=215&pitch=0',
+        verdict: 'Es la calle que las personas prefieren dentro de la ruta de Valparaíso (14 de 25 encuestados): presenta baldosas modulares estables (4/5), continuidad casi total (5/5) y un ritmo de marcha fluido y constante desde Plaza Sotomayor.',
         factors: [
           {
             label: 'Continuidad de paso',
             score: 5,
             color: PALETTE.continuity,
-            note: 'Desplazamiento continuo (5/5) hasta Plaza Sotomayor sin cortes estructurales.'
+            note: 'Desplazamiento continuo (5/5) desde Plaza Sotomayor sin cortes estructurales.'
           },
           {
             label: 'Estado del pavimento',
@@ -1785,8 +1746,9 @@
         preferenceRank: 2,
         peopleCount: 6,
         peopleTotal: 25,
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.04015,-71.62835',
-        verdict: 'Segunda calle más elegida de la ruta chilena (6 de 25 personas): muestra una baldosa larga y regular (estado 4/5 y continuidad 4/5), aunque los peatones realizan desvíos puntuales frente a carteles y paraderos.',
+        // Desde Plaza Sotomayor hacia Calle Cochrane, Valparaíso
+        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.03935,-71.62845&heading=135&pitch=0',
+        verdict: 'Segunda calle más elegida de la ruta chilena (6 de 25 personas): muestra una baldosa larga y regular (estado 4/5 y continuidad 4/5) partiendo desde Plaza Sotomayor, aunque los peatones realizan desvíos puntuales frente a carteles y paraderos.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -1830,8 +1792,9 @@
         preferenceRank: 3,
         peopleCount: 3,
         peopleTotal: 25,
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.04145,-71.62580',
-        verdict: 'La vereda es ancha, pero la baldosa se corta por 3 a 4 cambios bruscos de material (baldosa, adoquín, asfalto), rejillas de alcantarillado y detenciones frecuentes en los cruces vehiculares.',
+        // Desde Plaza Sotomayor hacia Calle Blanco, Valparaíso
+        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.03865,-71.62795&heading=125&pitch=0',
+        verdict: 'Partiendo desde Plaza Sotomayor por Blanco, la vereda es ancha, pero la baldosa se corta por 3 a 4 cambios bruscos de material (baldosa, adoquín, asfalto), rejillas de alcantarillado y detenciones frecuentes en los cruces vehiculares.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -1875,8 +1838,9 @@
         preferenceRank: 4,
         peopleCount: 2,
         peopleTotal: 25,
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.04085,-71.62490',
-        verdict: 'Es la calle menos elegida de la ruta de Valparaíso (solo 2 de 25 personas): se registran baldosas rotas, tapas de alcantarillado obstruidas con relieves y paso de bicicletas por la vereda.',
+        // Desde Plaza Sotomayor hacia Av. Errázuriz, Valparaíso
+        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-33.03795,-71.62765&heading=125&pitch=0',
+        verdict: 'Es la calle menos elegida de la ruta de Valparaíso (solo 2 de 25 personas) desde Plaza Sotomayor: se registran baldosas rotas, tapas de alcantarillado obstruidas con relieves y paso de bicicletas por la vereda.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -1920,8 +1884,9 @@
         preferenceRank: 2,
         peopleCount: 6,
         peopleTotal: 25,
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.61185,-58.36985',
-        verdict: 'Segunda calle más elegida de la ruta de Buenos Aires (6 de 25 personas): veredas amplias de baldosa regular que permiten un paso fluido, moderado únicamente en cruces semaforizados.',
+        // Desde Av. Independencia esquina Av. Paseo Colón, Buenos Aires
+        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.61775,-58.36980&heading=0&pitch=0',
+        verdict: 'Segunda calle más elegida de la ruta de Buenos Aires (6 de 25 personas) desde Av. Independencia: veredas amplias de baldosa regular que permiten un paso fluido, moderado únicamente en cruces semaforizados.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -1965,8 +1930,9 @@
         preferenceRank: 4,
         peopleCount: 1,
         peopleTotal: 25,
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.61215,-58.36835',
-        verdict: 'Es la calle menos elegida de la ruta de Buenos Aires (1 de 25 personas): presenta interrupciones frecuentes por accesos de carga, desniveles en el pavimento y tramos deteriorados que frenan el paso.',
+        // Desde Av. Independencia esquina Azopardo, Buenos Aires
+        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.61778,-58.36825&heading=0&pitch=0',
+        verdict: 'Es la calle menos elegida de la ruta de Buenos Aires (1 de 25 personas) desde Av. Independencia: presenta interrupciones frecuentes por accesos de carga, desniveles en el pavimento y tramos deteriorados que frenan el paso.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -2010,8 +1976,9 @@
         preferenceRank: 3,
         peopleCount: 3,
         peopleTotal: 25,
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.61240,-58.36695',
-        verdict: 'Tiene un corredor lineal largo, pero los cruces anchos y los desniveles hacia el bajo obligan a detener el ritmo de marcha de forma reiterada (3 de 25 personas).',
+        // Desde Av. Independencia esquina Av. Ing. Huergo, Buenos Aires
+        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.61782,-58.36695&heading=0&pitch=0',
+        verdict: 'Partiendo desde Av. Independencia por Av. Huergo, tiene un corredor lineal largo, pero los cruces anchos y los desniveles hacia el bajo obligan a detener el ritmo de marcha de forma reiterada (3 de 25 personas).',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -2055,8 +2022,9 @@
         preferenceRank: 1,
         peopleCount: 15,
         peopleTotal: 25,
-        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.61265,-58.36545',
-        verdict: 'Es la calle que las personas prefieren dentro de la ruta de Buenos Aires (15 de 25 encuestados): ofrece una superficie continua, nivelada y libre de obstáculos a lo largo del dique, permitiendo caminar con un ritmo fluido.',
+        // Desde Av. Independencia esquina Av. Alicia Moreau de Justo, Buenos Aires
+        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-34.61788,-58.36520&heading=0&pitch=0',
+        verdict: 'Es la calle que las personas prefieren dentro de la ruta de Buenos Aires (15 de 25 encuestados) desde Av. Independencia: ofrece una superficie continua, nivelada y libre de obstáculos a lo largo del dique, permitiendo caminar con un ritmo fluido.',
         factors: [
           {
             label: 'Continuidad de paso',
@@ -2343,19 +2311,20 @@
     }
 
     /* ======================================================
-       PESTAÑA ABOUT
+       PESTAÑA ABOUT (INCLUYE CÓMO SE COMPONE LA BALDOSA POR PUNTOS EN PÁG. 4)
        ====================================================== */
     function updateAboutDrawerContent(viewNum) {
       if (viewNum === 4) {
         const street = STREETS_DATA[selectedStreetIdx];
+        const compInfo = PAGE_ABOUT_CONTENT[4];
         const factorNotes = street.factors.map((f) => `<strong>${f.label} (${f.score}/5):</strong> ${f.note}`).join('<br/>');
-        document.getElementById('about-step-tag').textContent = `ANÁLISIS DETALLADO · ${street.city.toUpperCase()}`;
-        document.getElementById('about-title').textContent = `Calle ${street.name}`;
+        document.getElementById('about-step-tag').textContent = `COMPOSICIÓN Y ANÁLISIS · ${street.city.toUpperCase()}`;
+        document.getElementById('about-title').textContent = `Baldosa ${street.name}: Cómo se arma según los puntos`;
         document.getElementById('about-body').innerHTML = `
-          <p>${street.verdict}</p>
-          <p>${factorNotes}</p>
+          ${compInfo.paragraphs.map((p) => `<p>${p}</p>`).join('')}
+          <p><strong>Puntajes aplicados en ${street.name}:</strong><br/>${factorNotes}</p>
         `;
-        document.getElementById('about-box').textContent = `${street.rankLabel}. Haz clic sobre cualquier barra del desglose para aislar su capa en la baldosa.`;
+        document.getElementById('about-box').textContent = compInfo.box;
         return;
       }
 
@@ -2448,7 +2417,7 @@
       };
     }
 
-    function buildParametricTileSVG(street, streetIndex = 0, animateMode = false, includeWalkDot = false, paletteOverride = null) {
+    function buildParametricTileSVG(street, streetIndex = 0, animateMode = false, includeWalkDot = false, paletteOverride = null, isMonochrome = false) {
       const f = street.factors;
       let shapeCounter = streetIndex * 7 + 1;
       clipCounter += 1;
@@ -2549,8 +2518,8 @@
       const baseOpacity = street.tier === 'low' ? '0.98' : '0.88';
       const baseClass = animateMode ? 'tile-base-rect' : '';
       const clipAttr = animateMode ? '' : `clip-path="url(#${clipId})"`;
-      const baseFill = paletteOverride ? '#fff1f2' : '#f1f5f9';
-      const baseStroke = paletteOverride ? '#fecdd3' : '#cbd5e1';
+      const baseFill = isMonochrome ? '#f8fafc' : '#f1f5f9';
+      const baseStroke = isMonochrome ? '#94a3b8' : '#cbd5e1';
 
       return `
         <svg viewBox="0 0 200 200" aria-label="Baldosa de ${street.name}">
@@ -2569,12 +2538,12 @@
       `;
     }
 
-    function createTileNode(streetIndex, onClick = null, animateMode = false, enable3D = true, paletteOverride = null) {
+    function createTileNode(streetIndex, onClick = null, animateMode = false, enable3D = true, paletteOverride = null, isMonochrome = false) {
       const street = STREETS_DATA[streetIndex];
       const div = document.createElement('div');
       div.className = 'tile-unit' + (animateMode ? '' : ' is-settled') + (onClick ? ' is-selectable' : '');
       div.title = `${street.name} (${street.city})`;
-      div.innerHTML = buildParametricTileSVG(street, streetIndex, animateMode, false, paletteOverride);
+      div.innerHTML = buildParametricTileSVG(street, streetIndex, animateMode, false, paletteOverride, isMonochrome);
 
       if (animateMode) {
         setTimeout(() => {
@@ -2651,17 +2620,12 @@
     }
 
     /* ======================================================
-       VISTA 3: CALLES DE LA RUTA (ARMADO DE BALDOSAS + OLA EN NOMBRES)
+       VISTA 3: CALLES DE LA RUTA (SIN TEXTO AZUL SUPERIOR)
        ====================================================== */
     function selectCountryInPlace(country) {
       selectedCountry = country;
       document.getElementById('switch-cl-btn').classList.toggle('active', country === 'CHILE');
       document.getElementById('switch-ar-btn').classList.toggle('active', country === 'ARGENTINA');
-
-      const eyebrowEl = document.getElementById('streets-country-eyebrow');
-      eyebrowEl.textContent = country === 'CHILE'
-        ? 'RUTA CHILE · VALPARAÍSO'
-        : 'RUTA ARGENTINA · BUENOS AIRES';
 
       const indices = country === 'CHILE' ? [0, 1, 2, 3] : [4, 5, 6, 7];
       if (!indices.includes(selectedStreetIdx)) {
@@ -2701,7 +2665,7 @@
     }
 
     /* ======================================================
-       VISTA 4: DESGLOSE DINÁMICO (ARMADO INICIAL FIJO) Y SIMULADOR DE PASOS
+       VISTA 4: DESGLOSE DINÁMICO Y SIMULADOR DE PASOS
        ====================================================== */
     function stopWalkSimulation() {
       isWalking = false;
@@ -2852,16 +2816,13 @@
 
         track.appendChild(shape);
 
-        const rightMeta = document.createElement('div');
-        rightMeta.className = 'factor-right-meta';
-        rightMeta.innerHTML = `
-          <span class="factor-pill-cta">Ver</span>
-          <span class="factor-score">${factor.score}/5</span>
-        `;
+        const score = document.createElement('div');
+        score.className = 'factor-score';
+        score.textContent = `${factor.score}/5`;
 
         row.appendChild(name);
         row.appendChild(track);
-        row.appendChild(rightMeta);
+        row.appendChild(score);
         barsContainer.appendChild(row);
       });
 
@@ -2891,14 +2852,14 @@
     }
 
     /* ======================================================
-       VISTA 5: COMPARADOR LADO A LADO CON ARMADO DE BALDOSAS
+       VISTA 5: COMPARADOR LADO A LADO EN BLANCO Y NEGRO
        ====================================================== */
     function renderComparison() {
       const idxCl = Number(document.getElementById('select-chile').value);
       const idxAr = Number(document.getElementById('select-arg').value);
 
-      renderCompareSide(idxCl, 'compare-tile-cl', 'compare-bars-cl', 'compare-sv-cl', null);
-      renderCompareSide(idxAr, 'compare-tile-ar', 'compare-bars-ar', 'compare-sv-ar', PINK_PALETTE);
+      renderCompareSide(idxCl, 'compare-tile-cl', 'compare-bars-cl', 'compare-sv-cl', MONOCHROME_CL_PALETTE);
+      renderCompareSide(idxAr, 'compare-tile-ar', 'compare-bars-ar', 'compare-sv-ar', MONOCHROME_AR_PALETTE);
 
       const streetCl = STREETS_DATA[idxCl];
       const streetAr = STREETS_DATA[idxAr];
@@ -2913,7 +2874,7 @@
       const street = STREETS_DATA[streetIdx];
       const tileBox = document.getElementById(tileBoxId);
       tileBox.innerHTML = '';
-      tileBox.appendChild(createTileNode(streetIdx, null, true, true, paletteOverride));
+      tileBox.appendChild(createTileNode(streetIdx, null, true, true, paletteOverride, true));
 
       document.getElementById(svLinkId).href = street.streetViewUrl;
 
