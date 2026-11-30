@@ -458,6 +458,34 @@
     }
 
     /* ======================================================
+       EFECTO OLA REUTILIZABLE PARA TÍTULOS Y NOMBRES DE CALLE
+       ====================================================== */
+    .wave-text-target {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .wave-char {
+      display: inline-block;
+      will-change: transform, color;
+      transition: color 0.25s ease;
+    }
+
+    @keyframes titleLetterWave {
+      0%   { transform: translateY(0); }
+      28%  { transform: translateY(-11px); color: var(--c-continuity); }
+      58%  { transform: translateY(3px); color: var(--c-pavement); }
+      100% { transform: translateY(0); color: inherit; }
+    }
+
+    .wave-text-target.is-waving .wave-char {
+      animation: titleLetterWave 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(var(--char-idx) * 0.036s);
+    }
+
+    /* ======================================================
        BALDOSAS VECTORIALES 3D MAGNÉTICAS Y ANIMACIÓN DE ENSAMBLE
        ====================================================== */
     .tile-unit {
@@ -570,7 +598,7 @@
       z-index: 10;
     }
 
-    /* VISTA 1: PORTADA ALINEADA MÁS A LA IZQUIERDA */
+    /* VISTA 1: PORTADA */
     .view.active.view-intro {
       display: grid !important;
       grid-template-columns: minmax(420px, 46vh) minmax(0, 680px);
@@ -582,12 +610,29 @@
 
     /* VISTA 2: CHILE | ARGENTINA */
     .view.active.view-countries {
-      display: grid !important;
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2vh;
+      width: 100%;
+      padding: 1.6vh 2.5vw 74px 2.5vw;
+    }
+
+    .countries-hint-top {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .countries-split-row {
+      display: grid;
       grid-template-columns: 1fr 2px 1fr;
       align-items: center;
       justify-items: center;
       width: 100%;
-      padding: 1.6vh 2.5vw 74px 2.5vw;
     }
 
     /* VISTA 3: CALLES DE LA RUTA */
@@ -596,7 +641,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2.2vh;
+      gap: 1.8vh;
       padding: 1.8vh 2.5vw 74px 2.5vw;
     }
 
@@ -669,38 +714,16 @@
       color: var(--c-continuity);
     }
 
-    /* TÍTULO CON EFECTO OLA AL HOVER */
     .hero-title {
       font-size: clamp(2.95rem, 5.4vw, 5.2rem);
       font-weight: 900;
       letter-spacing: -0.04em;
       line-height: 0.96;
       text-transform: uppercase;
-      cursor: default;
-      display: inline-flex;
-      flex-wrap: nowrap;
+      justify-content: flex-start;
       padding: 0.15em 0;
     }
 
-    .wave-char {
-      display: inline-block;
-      will-change: transform, color;
-      transition: color 0.25s ease;
-    }
-
-    @keyframes titleLetterWave {
-      0%   { transform: translateY(0); }
-      28%  { transform: translateY(-13px); color: var(--c-continuity); }
-      58%  { transform: translateY(3px); color: var(--c-pavement); }
-      100% { transform: translateY(0); color: var(--ink); }
-    }
-
-    .hero-title.is-waving .wave-char {
-      animation: titleLetterWave 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(var(--char-idx) * 0.042s);
-    }
-
-    /* PREGUNTA DE INVESTIGACIÓN DEBAJO DEL TÍTULO */
     .research-question {
       font-size: clamp(1.02rem, 1.32vw, 1.24rem);
       line-height: 1.42;
@@ -827,7 +850,7 @@
     /* --- VISTA 2: CHILE | ARGENTINA --- */
     .divider-line {
       width: 2px;
-      height: 80vh;
+      height: 76vh;
       background: var(--ink);
       justify-self: center;
     }
@@ -837,8 +860,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.3vh;
-      padding: 0.8vh 1.5vw;
+      gap: 1.2vh;
+      padding: 0.6vh 1.5vw;
       width: 100%;
       max-width: 720px;
       text-align: center;
@@ -857,7 +880,7 @@
       padding: 0;
       background: transparent;
       border: none;
-      width: min(44vw, 59vh);
+      width: min(42vw, 56vh);
       aspect-ratio: 1 / 1;
       overflow: visible;
     }
@@ -908,7 +931,11 @@
 
     .streets-header {
       text-align: center;
-      max-width: 900px;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
     }
 
     .streets-header .eyebrow {
@@ -917,7 +944,6 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--c-continuity);
-      margin-bottom: 0.2rem;
     }
 
     .streets-header h2 {
@@ -925,6 +951,13 @@
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -0.025em;
+    }
+
+    .streets-guide-note {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 0.1rem;
     }
 
     .streets-grid {
@@ -943,7 +976,7 @@
       gap: 1.2vh;
       cursor: pointer;
       width: 100%;
-      max-width: 370px;
+      max-width: 365px;
       padding: 0.35rem;
       border: none;
       background: transparent;
@@ -990,6 +1023,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      border-radius: 17%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .exploded-stage:hover {
+      transform: scale(1.018);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
     }
 
     .exploded-stage svg {
@@ -1000,13 +1041,8 @@
     }
 
     .layer-group {
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+      transition: opacity 0.32s ease;
     }
-
-    .exploded-stage.is-exploded .layer-0 { transform: translate(-15px, -15px); }
-    .exploded-stage.is-exploded .layer-1 { transform: translate(15px, -13px); }
-    .exploded-stage.is-exploded .layer-2 { transform: translate(-13px, 15px); }
-    .exploded-stage.is-exploded .layer-3 { transform: translate(15px, 15px); }
 
     @keyframes stepRipplePulse {
       0%   { r: 8; opacity: 0.85; }
@@ -1032,7 +1068,7 @@
       flex-wrap: nowrap;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
+      gap: 0.55rem;
     }
 
     .breakdown-info {
@@ -1080,26 +1116,31 @@
       gap: 0.55rem;
     }
 
+    /* Botones interactivos del desglose con feedback claro al pasar el cursor */
     .factor-row {
       display: grid;
-      grid-template-columns: 215px 1fr 52px;
+      grid-template-columns: 205px 1fr 96px;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.85rem;
       cursor: pointer;
-      padding: 0.42rem 0.7rem;
-      border-radius: 12px;
-      border: 1.5px solid transparent;
+      padding: 0.5rem 0.8rem;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
       background: #ffffff;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .factor-row:hover {
       background: #f8fafc;
+      border-color: var(--c-continuity);
+      transform: translateX(4px);
+      box-shadow: 0 6px 16px rgba(30, 64, 175, 0.08);
     }
 
     .factor-row.is-focused {
       background: #eff6ff;
       border-color: var(--c-continuity);
+      box-shadow: 0 6px 18px rgba(30, 64, 175, 0.12);
     }
 
     .factor-name {
@@ -1118,6 +1159,33 @@
       height: 20px;
       border-radius: 999px;
       transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .factor-right-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.45rem;
+    }
+
+    .factor-pill-cta {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--c-continuity);
+      background: #eff6ff;
+      padding: 0.2rem 0.45rem;
+      border-radius: 999px;
+      opacity: 0.72;
+      transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .factor-row:hover .factor-pill-cta,
+    .factor-row.is-focused .factor-pill-cta {
+      opacity: 1;
+      background: var(--c-continuity);
+      color: #ffffff;
     }
 
     .factor-score {
@@ -1174,7 +1242,7 @@
     }
 
     .compare-header h2 {
-      font-size: clamp(1.55rem, 2.5vw, 2.35rem);
+      font-size: clamp(1.45rem, 2.35vw, 2.2rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -0.02em;
@@ -1355,7 +1423,7 @@
         height: 48vh;
         width: 24vh;
       }
-      .view.active.view-countries {
+      .countries-split-row {
         grid-template-columns: 1fr;
         grid-template-rows: 1fr 2px 1fr;
       }
@@ -1435,7 +1503,7 @@
   </aside>
 
   <main id="app">
-    <!-- PASO 1: PORTADA ALINEADA A LA IZQUIERDA, TÍTULO CON OLA Y PREGUNTA DE INVESTIGACIÓN -->
+    <!-- PASO 1: PORTADA CON REARMADO CADA 3 SEGUNDOS Y TÍTULO CON OLA -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar-wrap">
         <div class="unified-pillar" id="unified-pillar"></div>
@@ -1444,7 +1512,7 @@
 
       <div class="intro-content">
         <span class="kicker reveal-after-tiles" style="animation-delay: 2.55s;">Valparaíso &amp; Buenos Aires</span>
-        <h1 class="hero-title reveal-after-tiles" id="hero-wave-title" style="animation-delay: 2.7s;" aria-label="TRANSITAVILIDAD"></h1>
+        <h1 class="hero-title wave-text-target reveal-after-tiles" id="hero-wave-title" data-wave-text="TRANSITAVILIDAD" style="animation-delay: 2.7s;" aria-label="TRANSITAVILIDAD"></h1>
 
         <p class="research-question reveal-after-tiles" style="animation-delay: 2.8s;">
           ¿Cómo y por qué las condiciones físicas de una calle frente a otra definen la ruta que eligen las personas al caminar?
@@ -1463,24 +1531,28 @@
       </div>
     </section>
 
-    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA -->
+    <!-- PASO 2: CONJUNTO CHILE | CONJUNTO ARGENTINA CON "SELECCIONA UNO" Y OLA EN PAÍSES -->
     <section class="view view-countries" id="view-2">
-      <div class="country-panel" onclick="openCountryStreets('CHILE')">
-        <div class="country-grid-4" id="country-grid-chile"></div>
-        <h2 class="country-title">CHILE</h2>
-        <p class="country-sub">Ruta Valparaíso · Serrano, Cochrane, Blanco y Errázuriz</p>
-      </div>
+      <span class="countries-hint-top">Selecciona uno</span>
 
-      <div class="divider-line"></div>
+      <div class="countries-split-row">
+        <div class="country-panel" onclick="openCountryStreets('CHILE')">
+          <div class="country-grid-4" id="country-grid-chile"></div>
+          <h2 class="country-title wave-text-target" data-wave-text="CHILE" aria-label="CHILE"></h2>
+          <p class="country-sub">Ruta Valparaíso · Serrano, Cochrane, Blanco y Errázuriz</p>
+        </div>
 
-      <div class="country-panel" onclick="openCountryStreets('ARGENTINA')">
-        <div class="country-grid-4" id="country-grid-argentina"></div>
-        <h2 class="country-title">ARGENTINA</h2>
-        <p class="country-sub">Ruta Buenos Aires · Av. Colón, Azopardo, Av. Huergo y Av. Alicia</p>
+        <div class="divider-line"></div>
+
+        <div class="country-panel" onclick="openCountryStreets('ARGENTINA')">
+          <div class="country-grid-4" id="country-grid-argentina"></div>
+          <h2 class="country-title wave-text-target" data-wave-text="ARGENTINA" aria-label="ARGENTINA"></h2>
+          <p class="country-sub">Ruta Buenos Aires · Av. Colón, Azopardo, Av. Huergo y Av. Alicia</p>
+        </div>
       </div>
     </section>
 
-    <!-- PASO 3: CALLES DE LA RUTA -->
+    <!-- PASO 3: CALLES DE LA RUTA CON ARMADO DE BALDOSAS, OLA EN TÍTULO Y NOMBRES E INDICACIÓN -->
     <section class="view view-streets" id="view-3">
       <div class="country-switcher">
         <button type="button" class="country-switch-btn active" id="switch-cl-btn" onclick="selectCountryInPlace('CHILE')">Ruta Chile · Valparaíso</button>
@@ -1489,28 +1561,23 @@
 
       <div class="streets-header">
         <div class="eyebrow" id="streets-country-eyebrow">RUTA CHILE · VALPARAÍSO</div>
-        <h2>Las 4 calles de la ruta</h2>
+        <h2 class="wave-text-target" id="streets-main-title" data-wave-text="LAS 4 CALLES DE LA RUTA" aria-label="LAS 4 CALLES DE LA RUTA"></h2>
+        <p class="streets-guide-note">Selecciona la calle que quieres visualizar; después puedes volver atrás y ver las demás</p>
       </div>
       <div class="streets-grid" id="streets-grid-container"></div>
     </section>
 
-    <!-- PASO 4: DESGLOSE Y RITMO -->
+    <!-- PASO 4: DESGLOSE Y RITMO (ARMADO INICIAL FIJO, SIN REARMAR NI DESGLOSAR CAPAS) -->
     <section class="view view-breakdown" id="view-4">
       <div class="breakdown-visual">
         <span class="tile-caption-top" id="bd-tile-caption">Composición modular de la baldosa</span>
-        <div class="exploded-stage is-exploded" id="exploded-stage"></div>
+        <div class="exploded-stage" id="exploded-stage" title="Haz clic para mostrar todas las capas"></div>
         <div class="stage-tools-row">
-          <button type="button" class="btn-outline" id="toggle-explode-btn" onclick="toggleExplode()">
-            Encajar capas
-          </button>
           <button type="button" class="btn-outline" id="toggle-walk-btn" onclick="toggleWalkSimulation()">
             Caminar la baldosa
           </button>
           <button type="button" class="btn-outline" id="toggle-sound-btn" onclick="toggleStepSound()">
             Sonido de pasos
-          </button>
-          <button type="button" class="btn-outline" onclick="replayTileAssembly()">
-            Rearmar piezas
           </button>
         </div>
       </div>
@@ -1536,10 +1603,10 @@
       </div>
     </section>
 
-    <!-- PASO 5: COMPARADOR LADO A LADO -->
+    <!-- PASO 5: COMPARADOR LADO A LADO CON OLA EN TÍTULO Y ARMADO DE BALDOSAS -->
     <section class="view view-compare" id="view-5">
       <div class="compare-header">
-        <h2>Comparativa entre Rutas: Chile vs. Argentina</h2>
+        <h2 class="wave-text-target" id="compare-main-title" data-wave-text="COMPARATIVA ENTRE RUTAS: CHILE VS. ARGENTINA" aria-label="COMPARATIVA ENTRE RUTAS: CHILE VS. ARGENTINA"></h2>
         <p>Contrasta directamente cualquier calle de Valparaíso con cualquier calle de Buenos Aires</p>
       </div>
 
@@ -1632,7 +1699,7 @@
         title: 'Selección directa de cada calle de la ruta',
         paragraphs: [
           '<strong>¿Qué estás viendo?</strong> Las 4 calles que conforman la ruta seleccionada en Valparaíso o Buenos Aires.',
-          '<strong>Interacción:</strong> Presiona directamente sobre cualquier baldosa o nombre de calle para explorar su desglose.'
+          '<strong>Interacción:</strong> Presiona directamente sobre cualquier baldosa o nombre de calle para explorar su desglose; luego puedes volver atrás para revisar las demás.'
         ],
         box: 'En la esquina superior derecha puedes consultar cuántas de las 25 personas encuestadas eligieron cada calle.'
       },
@@ -1641,7 +1708,7 @@
         title: 'Explicación detallada del suelo y preferencia',
         paragraphs: [
           '<strong>Diagnóstico:</strong> Esta sección descompone la baldosa en sus 4 dimensiones físicas y de desplazamiento.',
-          '<strong>Interacción:</strong> Haz clic sobre cualquiera de las 4 filas de factores para aislar esa capa, activa <strong>Caminar la baldosa</strong> (con opción de sonido de pasos) o pulsa <strong>Rearmar piezas</strong> para ver cómo se ensambla.'
+          '<strong>Interacción:</strong> Haz clic sobre cualquiera de las 4 filas de factores para aislar esa capa en la baldosa o activa <strong>Caminar la baldosa</strong> (con opción de sonido de pasos).'
         ],
         box: 'También puedes abrir la calle directamente en Google Street View desde el botón inferior.'
       },
@@ -2062,6 +2129,7 @@
     let lastFootstepTime = 0;
     let focusedFactorIdx = null;
     let isTransitioning = false;
+    let introAssemblyInterval = null;
 
     const STEP_NAMES = {
       1: '01 · Portada',
@@ -2072,33 +2140,37 @@
     };
 
     /* ======================================================
-       EFECTO OLA EN EL TÍTULO TRANSITAVILIDAD (PÁGINA 1)
+       EFECTO OLA GENÉRICO PARA CUALQUIER TEXTO / TÍTULO
        ====================================================== */
-    function initWaveTitle() {
-      const titleEl = document.getElementById('hero-wave-title');
-      if (!titleEl) return;
-      const word = 'TRANSITAVILIDAD';
-      titleEl.innerHTML = word.split('').map((ch, idx) => (
-        `<span class="wave-char" style="--char-idx:${idx};">${ch}</span>`
-      )).join('');
+    function bindWaveEffectToElement(el, textValue) {
+      if (!el) return;
+      const text = textValue || el.dataset.waveText || el.textContent;
+      el.dataset.waveText = text;
+      el.innerHTML = text.split('').map((ch, idx) => {
+        const displayChar = ch === ' ' ? '&nbsp;' : ch;
+        return `<span class="wave-char" style="--char-idx:${idx};">${displayChar}</span>`;
+      }).join('');
+
+      if (el.dataset.waveBound === 'true') return;
+      el.dataset.waveBound = 'true';
 
       let isHovered = false;
       let waveActive = false;
       let repeatTimeout = null;
       let finishTimeout = null;
 
-      // Duración total de una pasada de ola (~1.25s con el stagger de las 15 letras)
-      const singleWaveDurationMs = 1260;
-
       const triggerWaveCycle = () => {
         if (!isHovered || waveActive) return;
+        const currentLen = (el.dataset.waveText || '').length || 12;
+        const singleWaveDurationMs = Math.max(850, currentLen * 36 + 680);
+
         waveActive = true;
-        titleEl.classList.remove('is-waving');
-        void titleEl.offsetWidth;
-        titleEl.classList.add('is-waving');
+        el.classList.remove('is-waving');
+        void el.offsetWidth;
+        el.classList.add('is-waving');
 
         finishTimeout = setTimeout(() => {
-          titleEl.classList.remove('is-waving');
+          el.classList.remove('is-waving');
           waveActive = false;
           if (isHovered) {
             repeatTimeout = setTimeout(() => {
@@ -2108,18 +2180,24 @@
         }, singleWaveDurationMs);
       };
 
-      titleEl.addEventListener('mouseenter', () => {
+      el.addEventListener('mouseenter', () => {
         isHovered = true;
         clearTimeout(repeatTimeout);
         triggerWaveCycle();
       });
 
-      titleEl.addEventListener('mouseleave', () => {
+      el.addEventListener('mouseleave', () => {
         isHovered = false;
         clearTimeout(repeatTimeout);
         clearTimeout(finishTimeout);
-        titleEl.classList.remove('is-waving');
+        el.classList.remove('is-waving');
         waveActive = false;
+      });
+    }
+
+    function initAllStaticWaveTexts() {
+      document.querySelectorAll('.wave-text-target').forEach((el) => {
+        bindWaveEffectToElement(el, el.dataset.waveText || el.textContent);
       });
     }
 
@@ -2512,16 +2590,32 @@
     }
 
     /* ======================================================
-       PORTADA: FIGURAS ENTRAN DESDE TODAS LAS ESQUINAS LEJANAS
+       PORTADA: ARMADO INICIAL Y REPETICIÓN CADA 3 SEGUNDOS
        ====================================================== */
-    function initIntroMosaic() {
+    function stopIntroAssemblyLoop() {
+      if (introAssemblyInterval) {
+        clearInterval(introAssemblyInterval);
+        introAssemblyInterval = null;
+      }
+    }
+
+    function renderIntroTilesOnce() {
       const pillar = document.getElementById('unified-pillar');
       if (!pillar) return;
       pillar.innerHTML = '';
-
       STREETS_DATA.forEach((_, idx) => {
         pillar.appendChild(createTileNode(idx, null, true, true));
       });
+    }
+
+    function initIntroMosaic() {
+      stopIntroAssemblyLoop();
+      renderIntroTilesOnce();
+      // Después de terminar el armado (2.6s) + 3 segundos de pausa = cada 5.6s vuelve a armarse
+      introAssemblyInterval = setInterval(() => {
+        if (currentView !== 1) return;
+        renderIntroTilesOnce();
+      }, 5600);
     }
 
     /* ======================================================
@@ -2553,7 +2647,7 @@
     }
 
     /* ======================================================
-       VISTA 3: CALLES DE LA RUTA
+       VISTA 3: CALLES DE LA RUTA (ARMADO DE BALDOSAS + OLA EN NOMBRES)
        ====================================================== */
     function selectCountryInPlace(country) {
       selectedCountry = country;
@@ -2589,11 +2683,12 @@
           openStreetBreakdown(streetIdx);
         };
 
-        const tile = createTileNode(streetIdx, handleOpenStreet, false, true);
+        // animateMode = true para que las baldosas hagan el efecto de armado
+        const tile = createTileNode(streetIdx, handleOpenStreet, true, true);
 
         const label = document.createElement('div');
-        label.className = 'street-label';
-        label.textContent = street.name;
+        label.className = 'street-label wave-text-target';
+        bindWaveEffectToElement(label, street.name);
 
         card.appendChild(tile);
         card.appendChild(label);
@@ -2603,7 +2698,7 @@
     }
 
     /* ======================================================
-       VISTA 4: DESGLOSE DINÁMICO Y SIMULADOR DE PASOS
+       VISTA 4: DESGLOSE DINÁMICO (ARMADO INICIAL FIJO) Y SIMULADOR DE PASOS
        ====================================================== */
     function stopWalkSimulation() {
       isWalking = false;
@@ -2620,18 +2715,6 @@
       }
     }
 
-    function replayTileAssembly() {
-      stopWalkSimulation();
-      focusedFactorIdx = null;
-      document.querySelectorAll('#bd-bars .factor-row').forEach((r) => r.classList.remove('is-focused'));
-
-      const street = STREETS_DATA[selectedStreetIdx];
-      const stage = document.getElementById('exploded-stage');
-      stage.classList.remove('is-exploded');
-      document.getElementById('toggle-explode-btn').textContent = 'Desglosar capas';
-      stage.innerHTML = buildParametricTileSVG(street, selectedStreetIdx, true, true);
-    }
-
     function toggleWalkSimulation() {
       if (isWalking) {
         stopWalkSimulation();
@@ -2639,9 +2722,6 @@
       }
 
       const stage = document.getElementById('exploded-stage');
-      stage.classList.remove('is-exploded');
-      document.getElementById('toggle-explode-btn').textContent = 'Desglosar capas';
-
       isWalking = true;
       stage.classList.add('is-walking');
       const btn = document.getElementById('toggle-walk-btn');
@@ -2733,10 +2813,16 @@
       updatePeopleHUD(streetIdx);
       updateAboutDrawerContent(4);
 
+      // Se arma una vez al cargar y luego queda fija
       const stage = document.getElementById('exploded-stage');
-      stage.classList.add('is-exploded');
-      stage.innerHTML = buildParametricTileSVG(street, streetIdx, false, true);
-      document.getElementById('toggle-explode-btn').textContent = 'Encajar capas';
+      stage.innerHTML = buildParametricTileSVG(street, streetIdx, true, true);
+      stage.onclick = () => {
+        if (focusedFactorIdx !== null) {
+          focusedFactorIdx = null;
+          document.querySelectorAll('#bd-bars .factor-row').forEach((r) => r.classList.remove('is-focused'));
+          clearHighlightLayer();
+        }
+      };
 
       const barsContainer = document.getElementById('bd-bars');
       barsContainer.innerHTML = '';
@@ -2744,7 +2830,7 @@
       street.factors.forEach((factor, idx) => {
         const row = document.createElement('div');
         row.className = 'factor-row';
-        row.title = 'Haz clic para aislar esta capa';
+        row.title = 'Haz clic para aislar esta capa en la baldosa';
 
         row.addEventListener('click', () => {
           selectFactorLayer(idx);
@@ -2764,13 +2850,16 @@
 
         track.appendChild(shape);
 
-        const score = document.createElement('div');
-        score.className = 'factor-score';
-        score.textContent = `${factor.score}/5`;
+        const rightMeta = document.createElement('div');
+        rightMeta.className = 'factor-right-meta';
+        rightMeta.innerHTML = `
+          <span class="factor-pill-cta">Ver</span>
+          <span class="factor-score">${factor.score}/5</span>
+        `;
 
         row.appendChild(name);
         row.appendChild(track);
-        row.appendChild(score);
+        row.appendChild(rightMeta);
         barsContainer.appendChild(row);
       });
 
@@ -2787,13 +2876,6 @@
       });
     }
 
-    function toggleExplode() {
-      const stage = document.getElementById('exploded-stage');
-      const btn = document.getElementById('toggle-explode-btn');
-      const exploded = stage.classList.toggle('is-exploded');
-      btn.textContent = exploded ? 'Encajar capas' : 'Desglosar capas';
-    }
-
     function highlightLayer(layerIdx) {
       document.querySelectorAll('#exploded-stage .layer-group').forEach((g, idx) => {
         g.style.opacity = idx === layerIdx ? '1' : '0.14';
@@ -2807,7 +2889,7 @@
     }
 
     /* ======================================================
-       VISTA 5: COMPARADOR LADO A LADO CHILE vs ARGENTINA
+       VISTA 5: COMPARADOR LADO A LADO CON ARMADO DE BALDOSAS
        ====================================================== */
     function renderComparison() {
       const idxCl = Number(document.getElementById('select-chile').value);
@@ -2829,7 +2911,8 @@
       const street = STREETS_DATA[streetIdx];
       const tileBox = document.getElementById(tileBoxId);
       tileBox.innerHTML = '';
-      tileBox.appendChild(createTileNode(streetIdx, null, false, true, paletteOverride));
+      // animateMode = true para que las baldosas comparadas se armen con el efecto
+      tileBox.appendChild(createTileNode(streetIdx, null, true, true, paletteOverride));
 
       document.getElementById(svLinkId).href = street.streetViewUrl;
 
@@ -2852,6 +2935,7 @@
 
     function applyViewState(num) {
       stopWalkSimulation();
+      stopIntroAssemblyLoop();
       closePeoplePopover();
       closeAboutDrawer();
       currentView = num;
@@ -2902,7 +2986,7 @@
       goToView(currentView - 1);
     }
 
-    initWaveTitle();
+    initAllStaticWaveTexts();
     initIntroMosaic();
     initCountriesAnimated();
     renderComparison();
