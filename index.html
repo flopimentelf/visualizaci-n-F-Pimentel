@@ -419,8 +419,10 @@
       display: block;
     }
 
-    .about-demo-shape {
-      transition: all 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    .about-demo-dot {
+      transition: cx 0.65s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  cy 0.65s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  opacity 0.45s ease;
     }
 
     .about-demo-caption {
@@ -1659,8 +1661,8 @@
       <div class="about-animated-demo" id="about-animated-demo">
         <div class="about-demo-tile" id="about-demo-tile"></div>
         <div class="about-demo-caption">
-          <span class="about-demo-badge" id="about-demo-badge">Puntaje 5/5 · Fluidez máxima</span>
-          <span class="about-demo-text" id="about-demo-text">Cruces y barras continuas que atraviesan la baldosa sin interrupciones al caminar.</span>
+          <span class="about-demo-badge" id="about-demo-badge">Puntaje 5/5 · 5 pelotillas en cruz</span>
+          <span class="about-demo-text" id="about-demo-text">Cada puntaje equivale exactamente al número de pelotillas que ocupan la retícula de la baldosa.</span>
         </div>
       </div>
 
@@ -1676,7 +1678,7 @@
       </a>
     </div>
     <div class="about-drawer-footer">
-      TRANSITABILIDAD · Escala normalizada 1 (peor) a 5 (mejor) · Valparaíso &amp; Buenos Aires.
+      TRANSITABILIDAD · Sistema de pelotillas modulares (1 peor a 5 mejor) · Valparaíso &amp; Buenos Aires.
     </div>
   </aside>
 
@@ -1696,7 +1698,7 @@
         </p>
 
         <p class="hero-lead reveal-after-tiles" style="animation-delay: 2.55s;">
-          Visualización comparada de <strong>dos rutas urbanas de 4 calles</strong> con datos reales de campo (escala <strong>1 peor a 5 mejor</strong>). Cada <strong>baldosa modular</strong> traduce en <strong>4 capas geométricas superpuestas</strong> la calidad de la calle: las barras continuas y los nodos dobles expresan fluidez y ritmo constante, mientras que los círculos aislados revelan cortes u obstáculos.
+          Visualización comparada de <strong>dos rutas urbanas de 4 calles</strong> con datos reales de campo (escala <strong>1 peor a 5 mejor</strong>). Cada <strong>baldosa modular</strong> traduce el puntaje en cantidad y forma de <strong>pelotillas</strong>: <strong>5/5</strong> dibuja una forma de 5 nodos, <strong>4/5</strong> articula otra geometría de 4 nodos aprovechando cada cuadrante de la baldosa, y <strong>1/5</strong> deja una pelotilla aislada.
         </p>
 
         <div class="palette-legend-bar reveal-after-tiles" style="animation-delay: 2.7s;">
@@ -1853,8 +1855,8 @@
         step: 'ACERCA DEL PROYECTO · TRAVESÍA COORDENADAS PORTUARIAS',
         title: '¿De dónde nace TRANSITABILIDAD y cómo se componen sus baldosas?',
         paragraphs: [
-          '<strong>Origen del proyecto:</strong> Nace en el <strong>Taller de Diseño de Servicios (e[ad] PUCV)</strong> durante la travesía comparada entre dos ciudades portuarias del Cono Sur: <strong>Valparaíso (Barrio Puerto)</strong> y <strong>Buenos Aires (eje Plaza Perón – Puerto Madero)</strong>. Cruzamos las <strong>fichas cuantitativas de suelo y tránsito</strong> con <strong>146 fichas de percepción ciudadana (73 personas encuestadas)</strong>.',
-          '<strong>Escala normalizada (1 peor a 5 mejor):</strong> Cada baldosa superpone <strong>4 capas de color</strong>. Un puntaje de <strong>1/5</strong> dibuja un nodo aislado (obstáculos o cortes); <strong>2/5</strong> y <strong>3/5</strong> generan tramos medios; <strong>4/5</strong> articula barras continuas (y en ritmo amarillo activa los <strong>dos nodos circulares</strong>); y <strong>5/5</strong> forma una cruz central de fluidez total.'
+          '<strong>Origen del proyecto:</strong> Nace en el <strong>Taller de Diseño de Servicios (e[ad] PUCV)</strong> durante la travesía comparada entre dos ciudades portuarias del Cono Sur: <strong>Valparaíso (Barrio Puerto)</strong> y <strong>Buenos Aires (eje Plaza Perón – Puerto Madero)</strong>, integrando las <strong>fichas cuantitativas de suelo</strong> con <strong>146 fichas de percepción (73 personas encuestadas)</strong>.',
+          '<strong>Gramática de pelotillas (1 peor a 5 mejor):</strong> Cada puntaje determina la cantidad exacta de <strong>pelotillas</strong> dentro de la retícula de 3×3 de la baldosa: <strong>5/5</strong> forma una figura completa de 5 pelotillas (como una cruz), <strong>4/5</strong> construye una figura de 4 pelotillas que aprovecha los espacios libres de la baldosa, <strong>3/5</strong> agrupa 3 pelotillas, <strong>2/5</strong> marca 2 pelotillas y <strong>1/5</strong> deja 1 pelotilla aislada.'
         ],
         box: 'Preferidas por los peatones: En Valparaíso gana Serrano (14/25 personas); en Buenos Aires gana Av. Alicia Moreau de Justo (15/25 personas).'
       },
@@ -1864,7 +1866,7 @@
         title: '¿Qué estoy viendo en esta pantalla?',
         paragraphs: [
           'Estás viendo frente a frente las <strong>dos rutas completas de 4 calles</strong> levantadas en terreno: a la izquierda las 4 baldosas de <strong>Valparaíso (Chile)</strong> y a la derecha las 4 baldosas de <strong>Buenos Aires (Argentina)</strong>.',
-          'Mientras más continuas son las barras y más presentes los dos nodos amarillos de ritmo constante, mejor evaluada fue la calle (escala <strong>1 peor a 5 mejor</strong>). <strong>Haz clic sobre Chile o Argentina</strong> para entrar a sus 4 calles.'
+          'Mientras más densa y articulada es la constelación de <strong>pelotillas</strong> en cada baldosa, mejor evaluada fue la calle (escala <strong>1 peor a 5 mejor</strong>). <strong>Haz clic sobre Chile o Argentina</strong> para entrar a sus 4 calles.'
         ],
         box: 'Puedes pasar el cursor sobre las baldosas para apreciar sus 4 capas en relieve.'
       },
@@ -1874,7 +1876,7 @@
         title: '¿Qué estoy viendo en esta pantalla?',
         paragraphs: [
           'Estás viendo las <strong>4 calles alternativas</strong> que forman parte de una misma ruta peatonal en la ciudad seleccionada.',
-          'Cada baldosa resume en sus 4 colores los puntajes reales de suelo y tránsito (donde <strong>5 es mejor y 1 es peor</strong>). <strong>Haz clic sobre cualquiera de las 4 baldosas</strong> para abrir su desglose detallado, simular los pasos y revisar su registro de campo.'
+          'Cada baldosa traduce en <strong>pelotillas de 4 colores</strong> los puntajes reales de suelo y tránsito (donde <strong>5 es mejor y 1 es peor</strong>). <strong>Haz clic sobre cualquiera de las 4 baldosas</strong> para abrir su desglose detallado, simular los pasos y revisar su registro de campo.'
         ],
         box: 'Usa el selector superior para cambiar rápidamente entre la ruta de Valparaíso y la de Buenos Aires.'
       },
@@ -1884,7 +1886,7 @@
         title: '¿Qué estoy viendo en este desglose?',
         paragraphs: [
           'Estás viendo la <strong>radiografía individual de una calle</strong> con los datos invertidos a escala positiva (<strong>1 = peor condición, 5 = mejor condición</strong>).',
-          'Puedes <strong>hacer clic sobre cualquier fila de color</strong> para aislar esa capa en la baldosa, activar <strong>«Caminar la baldosa»</strong> para sentir su ritmo de marcha, o abrir el contador superior derecho para ver cuántas personas eligieron esta calle.'
+          'Puedes <strong>hacer clic sobre cualquier fila de color</strong> para aislar esa capa de pelotillas en la baldosa, activar <strong>«Caminar la baldosa»</strong> para sentir su ritmo de marcha, o abrir el contador superior derecho para ver cuántas personas eligieron esta calle.'
         ],
         box: 'Usa «← Volver a las 4 calles» para regresar a la vista general de la ruta.'
       },
@@ -2499,7 +2501,7 @@
       if (!box) return;
 
       box.innerHTML = `
-        <svg viewBox="0 0 200 200" aria-label="Demostración de composición de baldosa">
+        <svg viewBox="0 0 200 200" aria-label="Demostración de composición por pelotillas">
           <defs>
             <clipPath id="aboutDemoClip">
               <rect x="6" y="6" width="188" height="188" rx="34" />
@@ -2507,21 +2509,18 @@
           </defs>
           <rect x="6" y="6" width="188" height="188" rx="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
           <g clip-path="url(#aboutDemoClip)">
-            <g opacity="0.88">
-              <rect id="ad-1a" class="about-demo-shape" x="73" y="21" width="54" height="158" rx="27" fill="#1E40AF" />
-              <rect id="ad-1b" class="about-demo-shape" x="21" y="73" width="158" height="54" rx="27" fill="#1E40AF" />
+            <g opacity="0.90">
+              <circle id="ad-dot-0" class="about-demo-dot" cx="100" cy="48" r="23" fill="#1E40AF" />
+              <circle id="ad-dot-1" class="about-demo-dot" cx="100" cy="100" r="23" fill="#1E40AF" />
+              <circle id="ad-dot-2" class="about-demo-dot" cx="100" cy="152" r="23" fill="#1E40AF" />
+              <circle id="ad-dot-3" class="about-demo-dot" cx="48" cy="100" r="23" fill="#1E40AF" />
+              <circle id="ad-dot-4" class="about-demo-dot" cx="152" cy="100" r="23" fill="#1E40AF" />
             </g>
             <g style="mix-blend-mode: multiply;" opacity="0.88">
-              <rect id="ad-2a" class="about-demo-shape" x="21" y="21" width="158" height="54" rx="27" fill="#0284C7" />
-              <rect id="ad-2b" class="about-demo-shape" x="125" y="21" width="54" height="106" rx="27" fill="#0284C7" />
-            </g>
-            <g opacity="0.88">
-              <rect id="ad-3a" class="about-demo-shape" x="21" y="125" width="158" height="54" rx="27" fill="#0D9488" />
-              <rect id="ad-3b" class="about-demo-shape" x="21" y="73" width="54" height="106" rx="27" fill="#0D9488" />
-            </g>
-            <g style="mix-blend-mode: multiply;" opacity="0.92">
-              <rect id="ad-4a" class="about-demo-shape" x="73" y="73" width="54" height="54" rx="27" fill="#F59E0B" />
-              <rect id="ad-4b" class="about-demo-shape" x="125" y="125" width="54" height="54" rx="27" fill="#F59E0B" />
+              <circle id="ad-sub-0" class="about-demo-dot" cx="48" cy="48" r="23" fill="#0284C7" />
+              <circle id="ad-sub-1" class="about-demo-dot" cx="152" cy="48" r="23" fill="#0D9488" />
+              <circle id="ad-sub-2" class="about-demo-dot" cx="48" cy="152" r="23" fill="#0D9488" />
+              <circle id="ad-sub-3" class="about-demo-dot" cx="152" cy="152" r="23" fill="#F59E0B" />
             </g>
           </g>
         </svg>
@@ -2529,57 +2528,60 @@
 
       const demoStates = [
         {
-          badge: 'Puntaje 5/5 y 4/5 · Fluidez y 2 nodos',
-          text: 'Cruces y barras continuas junto a los dos nodos amarillos de ritmo constante (Av. Alicia, Serrano).',
-          s: {
-            a1a: [73, 21, 54, 158], a1b: [21, 73, 158, 54],
-            a2a: [21, 21, 158, 54], a2b: [125, 21, 54, 106],
-            a3a: [21, 125, 158, 54], a3b: [21, 73, 54, 106],
-            a4a: [73, 73, 54, 54],  a4b: [125, 125, 54, 54]
-          }
+          badge: 'Puntaje 5/5 · 5 pelotillas en cruz',
+          text: '5/5 siempre dibuja 5 pelotillas articulando una forma central completa.',
+          dots: [
+            [100, 48, 1], [100, 100, 1], [100, 152, 1], [48, 100, 1], [152, 100, 1]
+          ],
+          subs: [
+            [48, 48, 1], [152, 48, 1], [48, 152, 1], [152, 152, 1]
+          ]
         },
         {
-          badge: 'Puntaje 3/5 · Tramos medios',
-          text: 'Barras acortadas que reflejan desvíos puntuales o cruces semaforizados (Blanco, Av. Huergo).',
-          s: {
-            a1a: [73, 21, 54, 106], a1b: [73, 21, 54, 54],
-            a2a: [21, 21, 158, 54], a2b: [21, 21, 54, 54],
-            a3a: [73, 125, 106, 54], a3b: [125, 125, 54, 54],
-            a4a: [73, 73, 54, 54],  a4b: [125, 125, 54, 54]
-          }
+          badge: 'Puntaje 4/5 · 4 pelotillas en escuadra / cuadrante',
+          text: '4/5 compone una forma distinta de 4 pelotillas que ocupa cada espacio disponible.',
+          dots: [
+            [48, 48, 1], [100, 48, 1], [152, 48, 1], [152, 100, 1], [152, 100, 0]
+          ],
+          subs: [
+            [48, 100, 1], [48, 152, 1], [100, 152, 1], [152, 152, 1]
+          ]
         },
         {
-          badge: 'Puntaje 1/5 · Obstáculos y cortes',
-          text: 'Nodos circulares aislados cuando el suelo está roto o con desniveles (Errázuriz, Azopardo).',
-          s: {
-            a1a: [21, 21, 54, 54],   a1b: [21, 21, 54, 54],
-            a2a: [125, 21, 54, 54],  a2b: [125, 21, 54, 54],
-            a3a: [21, 125, 54, 54],  a3b: [21, 125, 54, 54],
-            a4a: [73, 73, 106, 54],  a4b: [125, 125, 54, 54]
-          }
+          badge: 'Puntaje 1/5 · 1 pelotilla aislada',
+          text: 'Cuando el suelo presenta deterioro o desniveles, la capa se contrae a una sola pelotilla.',
+          dots: [
+            [48, 48, 1], [48, 48, 0], [48, 48, 0], [48, 48, 0], [48, 48, 0]
+          ],
+          subs: [
+            [152, 48, 1], [48, 152, 1], [152, 152, 1], [100, 100, 0]
+          ]
         }
       ];
 
       let idx = 0;
-      const setRect = (id, [x, y, w, h]) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.setAttribute('x', x);
-        el.setAttribute('y', y);
-        el.setAttribute('width', w);
-        el.setAttribute('height', h);
-      };
-
       aboutDemoInterval = setInterval(() => {
         idx = (idx + 1) % demoStates.length;
         const curr = demoStates[idx];
         badge.textContent = curr.badge;
         text.textContent = curr.text;
-        setRect('ad-1a', curr.s.a1a); setRect('ad-1b', curr.s.a1b);
-        setRect('ad-2a', curr.s.a2a); setRect('ad-2b', curr.s.a2b);
-        setRect('ad-3a', curr.s.a3a); setRect('ad-3b', curr.s.a3b);
-        setRect('ad-4a', curr.s.a4a); setRect('ad-4b', curr.s.a4b);
-      }, 1700);
+
+        curr.dots.forEach(([cx, cy, op], i) => {
+          const el = document.getElementById(`ad-dot-${i}`);
+          if (!el) return;
+          el.setAttribute('cx', cx);
+          el.setAttribute('cy', cy);
+          el.style.opacity = op;
+        });
+
+        curr.subs.forEach(([cx, cy, op], i) => {
+          const el = document.getElementById(`ad-sub-${i}`);
+          if (!el) return;
+          el.setAttribute('cx', cx);
+          el.setAttribute('cy', cy);
+          el.style.opacity = op;
+        });
+      }, 1750);
     }
 
     /* ======================================================
@@ -2666,7 +2668,12 @@
     }
 
     /* ======================================================
-       GENERADOR DE BALDOSAS CON VUELO DESDE TODAS LAS ESQUINAS LEJANAS
+       GENERADOR DE BALDOSAS CON SISTEMA DE PELOTILLAS EN RETÍCULA 3×3
+       - 5/5 -> Siempre 5 pelotillas articulando una figura completa
+       - 4/5 -> 4 pelotillas formando una geometría que aprovecha cada cuadrante
+       - 3/5 -> 3 pelotillas
+       - 2/5 -> 2 pelotillas
+       - 1/5 -> 1 pelotilla aislada
        ====================================================== */
     function getIndividualFlightVector(seedIndex, animateMode) {
       if (!animateMode) {
@@ -2689,11 +2696,49 @@
       };
     }
 
+    // Coordenadas de los 9 nodos de la retícula 3x3 dentro de la baldosa (200x200)
+    // Cols: 48 (izq), 100 (centro), 152 (der) | Rows: 48 (sup), 100 (centro), 152 (inf)
+    const LAYER_DOT_LAYOUTS = {
+      // Capa 0: Continuidad de paso (Azul Cobalto)
+      0: {
+        5: [[100, 48], [100, 100], [100, 152], [48, 100], [152, 100]], // 5 pelotillas en cruz central
+        4: [[100, 48], [100, 100], [100, 152], [48, 100]],             // 4 pelotillas en T izquierda
+        3: [[100, 48], [100, 100], [100, 152]],                        // 3 pelotillas en columna central
+        2: [[48, 152], [100, 152]],                                    // 2 pelotillas en base izquierda
+        1: [[48, 48]]                                                  // 1 pelotilla superior izquierda
+      },
+      // Capa 1: Estado del pavimento (Azul Cerúleo)
+      1: {
+        5: [[48, 48], [100, 48], [152, 48], [48, 100], [152, 100]],    // 5 pelotillas en arco superior
+        4: [[48, 48], [100, 48], [152, 48], [152, 100]],               // 4 pelotillas en escuadra superior derecha
+        3: [[48, 48], [100, 48], [152, 48]],                           // 3 pelotillas en fila superior
+        2: [[48, 48], [100, 48]],                                      // 2 pelotillas superiores izquierda-centro
+        1: [[152, 48]]                                                 // 1 pelotilla superior derecha
+      },
+      // Capa 2: Estabilidad y relieve (Verde Esmeralda)
+      2: {
+        5: [[48, 100], [48, 152], [100, 152], [152, 152], [152, 100]], // 5 pelotillas en U inferior
+        4: [[48, 100], [48, 152], [100, 152], [152, 152]],             // 4 pelotillas en escuadra inferior izquierda
+        3: [[48, 152], [100, 152], [152, 152]],                        // 3 pelotillas en fila inferior
+        2: [[100, 152], [152, 152]],                                   // 2 pelotillas inferiores centro-derecha
+        1: [[48, 152]]                                                 // 1 pelotilla inferior izquierda
+      },
+      // Capa 3: Ritmo de marcha (Ámbar Cálido)
+      3: {
+        5: [[48, 48], [100, 100], [152, 152], [152, 48], [48, 152]],   // 5 pelotillas en aspa (X)
+        4: [[100, 100], [152, 100], [100, 152], [152, 152]],           // 4 pelotillas en bloque cuadrante inferior derecho
+        3: [[48, 48], [100, 100], [152, 152]],                         // 3 pelotillas en diagonal
+        2: [[100, 100], [152, 152]],                                   // 2 pelotillas centro + esquina
+        1: [[152, 152]]                                                // 1 pelotilla inferior derecha
+      }
+    };
+
     function buildParametricTileSVG(street, streetIndex = 0, animateMode = false, walkDotId = null) {
       const f = street.factors;
       let shapeCounter = streetIndex * 7 + 1;
       clipCounter += 1;
       const clipId = `tile-clip-${street.id}-${clipCounter}`;
+      const dotRadius = 23.5;
 
       const wrapShape = (svgPrimitive) => {
         const v = getIndividualFlightVector(shapeCounter++, animateMode);
@@ -2701,81 +2746,21 @@
         return `<g class="svg-shape-fly" style="--fx:${v.fx}; --fy:${v.fy}; --frot:${v.frot}; animation-delay:${v.delay};">${svgPrimitive}</g>`;
       };
 
-      const renderLayerShape = (idx, score, color) => {
-        // Capa 0: Continuidad de paso (Azul Cobalto)
-        if (idx === 0) {
-          if (score === 5) {
-            return (
-              wrapShape(`<rect x="73" y="21" width="54" height="158" rx="27" fill="${color}" />`) +
-              wrapShape(`<rect x="21" y="73" width="158" height="54" rx="27" fill="${color}" />`)
-            );
-          }
-          if (score === 4) {
-            return wrapShape(`<rect x="73" y="21" width="54" height="158" rx="27" fill="${color}" />`);
-          }
-          if (score === 3) {
-            return wrapShape(`<rect x="73" y="21" width="54" height="106" rx="27" fill="${color}" />`);
-          }
-          if (score === 2) {
-            return wrapShape(`<rect x="21" y="125" width="106" height="54" rx="27" fill="${color}" />`);
-          }
-          return wrapShape(`<circle cx="48" cy="48" r="27" fill="${color}" />`);
-        }
-
-        // Capa 1: Estado del pavimento (Azul Cerúleo)
-        if (idx === 1) {
-          if (score >= 4) {
-            return (
-              wrapShape(`<rect x="21" y="21" width="158" height="54" rx="27" fill="${color}" />`) +
-              wrapShape(`<rect x="125" y="21" width="54" height="106" rx="27" fill="${color}" />`)
-            );
-          }
-          if (score === 3) {
-            return wrapShape(`<rect x="21" y="21" width="158" height="54" rx="27" fill="${color}" />`);
-          }
-          if (score === 2) {
-            return wrapShape(`<rect x="21" y="21" width="106" height="54" rx="27" fill="${color}" />`);
-          }
-          return wrapShape(`<circle cx="152" cy="48" r="27" fill="${color}" />`);
-        }
-
-        // Capa 2: Estabilidad y relieve (Verde Esmeralda)
-        if (idx === 2) {
-          if (score >= 4) {
-            return (
-              wrapShape(`<rect x="21" y="125" width="158" height="54" rx="27" fill="${color}" />`) +
-              wrapShape(`<rect x="21" y="73" width="54" height="106" rx="27" fill="${color}" />`)
-            );
-          }
-          if (score === 3) {
-            return wrapShape(`<rect x="21" y="125" width="158" height="54" rx="27" fill="${color}" />`);
-          }
-          if (score === 2) {
-            return wrapShape(`<rect x="73" y="125" width="106" height="54" rx="27" fill="${color}" />`);
-          }
-          return wrapShape(`<circle cx="48" cy="152" r="27" fill="${color}" />`);
-        }
-
-        // Capa 3: Ritmo de marcha (Ámbar Cálido — 2 nodos cuando score >= 3, incluyendo Alicia = 4)
-        if (score >= 3) {
-          return (
-            wrapShape(`<circle cx="100" cy="100" r="27" fill="${color}" />`) +
-            wrapShape(`<circle cx="152" cy="152" r="27" fill="${color}" />`)
-          );
-        }
-        if (score === 2) {
-          return wrapShape(`<rect x="73" y="73" width="106" height="54" rx="27" fill="${color}" />`);
-        }
-        return wrapShape(`<circle cx="152" cy="152" r="27" fill="${color}" />`);
+      const renderLayerDots = (idx, score, color) => {
+        const clampedScore = Math.max(1, Math.min(5, Math.round(score)));
+        const coords = LAYER_DOT_LAYOUTS[idx][clampedScore] || LAYER_DOT_LAYOUTS[idx][1];
+        return coords
+          .map(([cx, cy]) => wrapShape(`<circle cx="${cx}" cy="${cy}" r="${dotRadius}" fill="${color}" />`))
+          .join('');
       };
 
       const layersMarkup = f.map((factor, idx) => {
         const blend = idx % 2 === 1 ? 'style="mix-blend-mode: multiply;"' : '';
-        const opacity = factor.score === 1 ? '0.96' : '0.88';
+        const opacity = factor.score === 1 ? '0.96' : '0.90';
         return `
           <g class="layer-group layer-${idx}" ${blend} opacity="${opacity}">
             <g class="parallax-layer" style="transition: transform 0.14s ease-out;">
-              ${renderLayerShape(idx, factor.score, factor.color)}
+              ${renderLayerDots(idx, factor.score, factor.color)}
             </g>
           </g>
         `;
