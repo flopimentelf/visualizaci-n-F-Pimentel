@@ -601,11 +601,11 @@
     /* VISTA 1: PORTADA */
     .view.active.view-intro {
       display: grid !important;
-      grid-template-columns: minmax(420px, 46vh) minmax(0, 680px);
+      grid-template-columns: minmax(410px, 45vh) minmax(0, 760px);
       justify-content: start;
       align-items: center;
       padding-left: 3.5vw;
-      gap: 3.8vw;
+      gap: 3.5vw;
     }
 
     /* VISTA 2: CHILE | ARGENTINA */
@@ -714,12 +714,15 @@
       color: var(--c-continuity);
     }
 
+    /* TÍTULO PRINCIPAL EN UNA SOLA LÍNEA PARA QUE LA 'D' NO BAJE */
     .hero-title {
-      font-size: clamp(2.95rem, 5.4vw, 5.2rem);
+      font-size: clamp(2.45rem, 4.3vw, 4.45rem);
       font-weight: 900;
       letter-spacing: -0.04em;
-      line-height: 0.96;
+      line-height: 0.98;
       text-transform: uppercase;
+      flex-wrap: nowrap;
+      white-space: nowrap;
       justify-content: flex-start;
       padding: 0.15em 0;
     }
@@ -729,7 +732,7 @@
       line-height: 1.42;
       font-weight: 700;
       color: var(--c-continuity);
-      max-width: 600px;
+      max-width: 620px;
       letter-spacing: -0.01em;
     }
 
@@ -738,7 +741,7 @@
       line-height: 1.55;
       font-weight: 500;
       color: #334155;
-      max-width: 580px;
+      max-width: 600px;
     }
 
     .hero-lead strong {
@@ -754,7 +757,7 @@
       border: none;
       padding: 0.2rem 0;
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
     }
 
     .legend-item {
@@ -1116,7 +1119,6 @@
       gap: 0.55rem;
     }
 
-    /* Botones interactivos del desglose con feedback claro al pasar el cursor */
     .factor-row {
       display: grid;
       grid-template-columns: 205px 1fr 96px;
@@ -1419,6 +1421,9 @@
         grid-template-columns: 1fr;
         overflow-y: auto;
       }
+      .hero-title {
+        font-size: clamp(2.1rem, 7vw, 3.2rem);
+      }
       .unified-pillar {
         height: 48vh;
         width: 24vh;
@@ -1503,7 +1508,7 @@
   </aside>
 
   <main id="app">
-    <!-- PASO 1: PORTADA CON REARMADO CADA 3 SEGUNDOS Y TÍTULO CON OLA -->
+    <!-- PASO 1: PORTADA CON REARMADO CADA 3 SEGUNDOS Y TÍTULO EN UNA SOLA LÍNEA -->
     <section class="view view-intro active" id="view-1">
       <div class="unified-pillar-wrap">
         <div class="unified-pillar" id="unified-pillar"></div>
@@ -2611,7 +2616,6 @@
     function initIntroMosaic() {
       stopIntroAssemblyLoop();
       renderIntroTilesOnce();
-      // Después de terminar el armado (2.6s) + 3 segundos de pausa = cada 5.6s vuelve a armarse
       introAssemblyInterval = setInterval(() => {
         if (currentView !== 1) return;
         renderIntroTilesOnce();
@@ -2683,7 +2687,6 @@
           openStreetBreakdown(streetIdx);
         };
 
-        // animateMode = true para que las baldosas hagan el efecto de armado
         const tile = createTileNode(streetIdx, handleOpenStreet, true, true);
 
         const label = document.createElement('div');
@@ -2813,7 +2816,6 @@
       updatePeopleHUD(streetIdx);
       updateAboutDrawerContent(4);
 
-      // Se arma una vez al cargar y luego queda fija
       const stage = document.getElementById('exploded-stage');
       stage.innerHTML = buildParametricTileSVG(street, streetIdx, true, true);
       stage.onclick = () => {
@@ -2911,7 +2913,6 @@
       const street = STREETS_DATA[streetIdx];
       const tileBox = document.getElementById(tileBoxId);
       tileBox.innerHTML = '';
-      // animateMode = true para que las baldosas comparadas se armen con el efecto
       tileBox.appendChild(createTileNode(streetIdx, null, true, true, paletteOverride));
 
       document.getElementById(svLinkId).href = street.streetViewUrl;
