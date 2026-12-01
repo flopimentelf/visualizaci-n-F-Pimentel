@@ -237,13 +237,13 @@
     }
 
     /* ======================================================
-       PANEL DESPLEGABLE DE PERSONAS
+       PANEL DESPLEGABLE DE PERSONAS + FICHAS DE TRANSITABILIDAD
        ====================================================== */
     .people-popover-card {
       position: fixed;
       top: 64px;
       right: 24px;
-      width: min(340px, 90vw);
+      width: min(355px, 90vw);
       background: #ffffff;
       border-radius: 20px;
       padding: 1.25rem;
@@ -291,6 +291,21 @@
       line-height: 1.5;
       font-weight: 600;
       color: #334155;
+    }
+
+    .people-fichas-note {
+      font-size: 0.76rem;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--c-continuity);
+      background: #f1f5f9;
+      padding: 0.65rem 0.8rem;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .people-fichas-note.is-visible {
+      display: block;
     }
 
     /* ======================================================
@@ -1621,7 +1636,7 @@
 
   <!-- BARRA SUPERIOR DERECHA: CONTADOR DE PERSONAS (SOLO EN DESGLOSE) + ABOUT / ¿QUÉ ESTOY VIENDO? -->
   <div class="top-right-controls">
-    <button type="button" class="people-hud-pill" id="people-hud-pill" onclick="togglePeoplePopover()" title="Ver visualización de personas que eligieron esta calle">
+    <button type="button" class="people-hud-pill" id="people-hud-pill" onclick="togglePeoplePopover()" title="Ver visualización de personas y fichas de transitabilidad">
       <div class="people-hud-mini-grid" id="people-hud-mini-grid"></div>
       <div class="people-hud-text">
         <span class="people-hud-label" id="people-hud-street">Serrano</span>
@@ -1634,7 +1649,7 @@
     </button>
   </div>
 
-  <!-- TARJETA DESPLEGABLE CON RETÍCULA DE SILUETAS DE PERSONAS -->
+  <!-- TARJETA DESPLEGABLE CON RETÍCULA DE SILUETAS DE PERSONAS + FICHAS DE TRANSITABILIDAD -->
   <aside class="people-popover-card" id="people-popover-card">
     <div class="people-popover-header">
       <span class="people-popover-title" id="people-popover-title">Preferencia · 14 de 25 personas</span>
@@ -1642,6 +1657,7 @@
     </div>
     <div class="people-mosaic-box" id="people-mosaic-box"></div>
     <p class="people-popover-desc" id="people-popover-desc"></p>
+    <p class="people-fichas-note" id="people-fichas-note"></p>
   </aside>
 
   <!-- PESTAÑA LATERAL DESPLEGABLE "ABOUT" / "¿QUÉ ESTOY VIENDO?" -->
@@ -1659,8 +1675,8 @@
       <div class="about-animated-demo" id="about-animated-demo">
         <div class="about-demo-tile" id="about-demo-tile"></div>
         <div class="about-demo-caption">
-          <span class="about-demo-badge" id="about-demo-badge">Puntaje 5/5 · Fluidez máxima</span>
-          <span class="about-demo-text" id="about-demo-text">Cruces y barras continuas que atraviesan la baldosa sin interrupciones al caminar.</span>
+          <span class="about-demo-badge" id="about-demo-badge">Puntaje 5/5 · 5 módulos activos</span>
+          <span class="about-demo-text" id="about-demo-text">Cada punto de puntaje (1 a 5) corresponde exactamente a la extensión en módulos y círculos de cada capa.</span>
         </div>
       </div>
 
@@ -1696,7 +1712,7 @@
         </p>
 
         <p class="hero-lead reveal-after-tiles" style="animation-delay: 2.55s;">
-          Visualización comparada de <strong>dos rutas urbanas de 4 calles</strong> con datos reales de campo (escala <strong>1 peor a 5 mejor</strong>). Cada <strong>baldosa modular</strong> traduce en <strong>4 capas geométricas superpuestas</strong> la calidad de la calle: las barras continuas y los nodos dobles expresan fluidez y ritmo constante, mientras que los círculos aislados revelan cortes u obstáculos.
+          Visualización comparada de <strong>dos rutas urbanas de 4 calles</strong> con datos reales de campo (escala <strong>1 peor a 5 mejor</strong>). Cada <strong>baldosa modular</strong> traduce en <strong>4 capas geométricas superpuestas</strong> exactamente el puntaje de cada dimensión: de <strong>1 a 5 módulos de longitud</strong> en las barras y de <strong>1 a 5 nodos circulares</strong> en el ritmo de marcha.
         </p>
 
         <div class="palette-legend-bar reveal-after-tiles" style="animation-delay: 2.7s;">
@@ -1854,7 +1870,7 @@
         title: '¿De dónde nace TRANSITABILIDAD y cómo se componen sus baldosas?',
         paragraphs: [
           '<strong>Origen del proyecto:</strong> Nace en el <strong>Taller de Diseño de Servicios (e[ad] PUCV)</strong> durante la travesía comparada entre dos ciudades portuarias del Cono Sur: <strong>Valparaíso (Barrio Puerto)</strong> y <strong>Buenos Aires (eje Plaza Perón – Puerto Madero)</strong>. Cruzamos las <strong>fichas cuantitativas de suelo y tránsito</strong> con <strong>146 fichas de percepción ciudadana (73 personas encuestadas)</strong>.',
-          '<strong>Escala normalizada (1 peor a 5 mejor):</strong> Cada baldosa superpone <strong>4 capas de color</strong>. Un puntaje de <strong>1/5</strong> dibuja un nodo aislado (obstáculos o cortes); <strong>2/5</strong> y <strong>3/5</strong> generan tramos medios; <strong>4/5</strong> articula barras continuas (y en ritmo amarillo activa los <strong>dos nodos circulares</strong>); y <strong>5/5</strong> forma una cruz central de fluidez total.'
+          '<strong>Correspondencia exacta 1-a-1 (1 peor a 5 mejor):</strong> Cada baldosa se construye sobre una retícula de <strong>3×3 módulos</strong> donde el puntaje determina exactamente la cantidad de módulos ocupados: <strong>1/5</strong> = 1 módulo aislado; <strong>2/5</strong> = 2 módulos; <strong>3/5</strong> = 3 módulos; <strong>4/5</strong> = 4 módulos en L; y <strong>5/5</strong> = 5 módulos formando una cruz completa (y en ritmo amarillo se dibujan exactamente 1 a 5 círculos según el puntaje).'
         ],
         box: 'Preferidas por los peatones: En Valparaíso gana Serrano (14/25 personas); en Buenos Aires gana Av. Alicia Moreau de Justo (15/25 personas).'
       },
@@ -1864,7 +1880,7 @@
         title: '¿Qué estoy viendo en esta pantalla?',
         paragraphs: [
           'Estás viendo frente a frente las <strong>dos rutas completas de 4 calles</strong> levantadas en terreno: a la izquierda las 4 baldosas de <strong>Valparaíso (Chile)</strong> y a la derecha las 4 baldosas de <strong>Buenos Aires (Argentina)</strong>.',
-          'Mientras más continuas son las barras y más presentes los dos nodos amarillos de ritmo constante, mejor evaluada fue la calle (escala <strong>1 peor a 5 mejor</strong>). <strong>Haz clic sobre Chile o Argentina</strong> para entrar a sus 4 calles.'
+          'Mientras más extendidas están las barras en la retícula 3×3 y mayor cantidad de nodos amarillos aparecen, mejor evaluada fue la calle (escala <strong>1 peor a 5 mejor</strong>). <strong>Haz clic sobre Chile o Argentina</strong> para entrar a sus 4 calles.'
         ],
         box: 'Puedes pasar el cursor sobre las baldosas para apreciar sus 4 capas en relieve.'
       },
@@ -1874,7 +1890,7 @@
         title: '¿Qué estoy viendo en esta pantalla?',
         paragraphs: [
           'Estás viendo las <strong>4 calles alternativas</strong> que forman parte de una misma ruta peatonal en la ciudad seleccionada.',
-          'Cada baldosa resume en sus 4 colores los puntajes reales de suelo y tránsito (donde <strong>5 es mejor y 1 es peor</strong>). <strong>Haz clic sobre cualquiera de las 4 baldosas</strong> para abrir su desglose detallado, simular los pasos y revisar su registro de campo.'
+          'Cada baldosa traduce en sus 4 colores los puntajes reales de suelo y tránsito (donde <strong>5 es mejor y 1 es peor</strong>). <strong>Haz clic sobre cualquiera de las 4 baldosas</strong> para abrir su desglose detallado, simular los pasos y revisar su registro de campo.'
         ],
         box: 'Usa el selector superior para cambiar rápidamente entre la ruta de Valparaíso y la de Buenos Aires.'
       },
@@ -1884,7 +1900,7 @@
         title: '¿Qué estoy viendo en este desglose?',
         paragraphs: [
           'Estás viendo la <strong>radiografía individual de una calle</strong> con los datos invertidos a escala positiva (<strong>1 = peor condición, 5 = mejor condición</strong>).',
-          'Puedes <strong>hacer clic sobre cualquier fila de color</strong> para aislar esa capa en la baldosa, activar <strong>«Caminar la baldosa»</strong> para sentir su ritmo de marcha, o abrir el contador superior derecho para ver cuántas personas eligieron esta calle.'
+          'Puedes <strong>hacer clic sobre cualquier fila de color</strong> para aislar esa capa en la baldosa, activar <strong>«Caminar la baldosa»</strong> para sentir su ritmo de marcha, o abrir el contador superior derecho para ver cuántas personas eligieron esta calle y el detalle de fichas de transitabilidad.'
         ],
         box: 'Usa «← Volver a las 4 calles» para regresar a la vista general de la ruta.'
       },
@@ -1913,6 +1929,7 @@
         preferenceRank: 1,
         peopleCount: 14,
         peopleTotal: 25,
+        fichasInfo: null,
         streetViewUrl: 'https://maps.app.goo.gl/vSzpVuQyuwgfuHzK9',
         factors: [
           {
@@ -1953,6 +1970,7 @@
         preferenceRank: 2,
         peopleCount: 6,
         peopleTotal: 25,
+        fichasInfo: null,
         streetViewUrl: 'https://www.google.com/maps/@-33.0382893,-71.6291424,19a,75y,333.63h,85.46t/data=!3m7!1e1!3m5!1sKBn5wIEJew9FWjwTO8Gy-w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.544017172031033%26panoid%3DKBn5wIEJew9FWjwTO8Gy-w%26yaw%3D333.6307433972303!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
         factors: [
           {
@@ -1993,6 +2011,7 @@
         preferenceRank: 3,
         peopleCount: 3,
         peopleTotal: 25,
+        fichasInfo: null,
         streetViewUrl: 'https://maps.app.goo.gl/L8JzcuAHc1BGYaSA8',
         factors: [
           {
@@ -2033,6 +2052,7 @@
         preferenceRank: 4,
         peopleCount: 2,
         peopleTotal: 25,
+        fichasInfo: null,
         streetViewUrl: 'https://maps.app.goo.gl/U87nyfJHxN9G3NZC8',
         factors: [
           {
@@ -2073,6 +2093,7 @@
         preferenceRank: 2,
         peopleCount: 6,
         peopleTotal: 25,
+        fichasInfo: 'Fichas de transitabilidad: 9 positivas / 5 negativas (44 total).',
         streetViewUrl: 'https://www.google.com/maps/@-34.6168944,-58.366474,10a,75y,278.67h,84.3t/data=!3m7!1e1!3m5!1sRAr0x-3k_VvzdH2rSOaALg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D5.704979736478705%26panoid%3DRAr0x-3k_VvzdH2rSOaALg%26yaw%3D278.6682256998755!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
         factors: [
           {
@@ -2097,9 +2118,9 @@
           }
         ],
         soilMetrics: [
-          { label: 'Fichas transitabilidad', value: '9 positivas / 5 negativas (44 total)' },
           { label: 'Materialidad', value: 'Baldosa modular + Táctil amarillo' },
-          { label: 'Ancho / Desniveles', value: '4–5 personas · Bajadas marcadas' }
+          { label: 'Ancho / Desniveles', value: '4–5 personas · Bajadas marcadas' },
+          { label: 'Observación terreno', value: 'Cruces amplios con rebaje peatonal' }
         ]
       },
       {
@@ -2113,6 +2134,7 @@
         preferenceRank: 4,
         peopleCount: 1,
         peopleTotal: 25,
+        fichasInfo: 'Fichas de transitabilidad: 5 positivas / 4 negativas (30 total).',
         streetViewUrl: 'https://maps.app.goo.gl/GSs3KmWzmgueamsD8',
         factors: [
           {
@@ -2137,9 +2159,9 @@
           }
         ],
         soilMetrics: [
-          { label: 'Fichas transitabilidad', value: '5 positivas / 4 negativas (30 total)' },
           { label: 'Materialidad', value: 'Hormigón + Adoquín + Baldosas sueltas' },
-          { label: 'Observación terreno', value: '5 cambios de material y bicis en vereda' }
+          { label: 'Desniveles / Cambios', value: '5 cambios de material · Baldosas flojas' },
+          { label: 'Observación terreno', value: 'Bicis y obstáculos sobre la vereda' }
         ]
       },
       {
@@ -2153,6 +2175,7 @@
         preferenceRank: 3,
         peopleCount: 3,
         peopleTotal: 25,
+        fichasInfo: 'Fichas de transitabilidad: 7 positivas / 7 negativas (32 total).',
         streetViewUrl: 'https://maps.app.goo.gl/hzt56btUDyiiGrUJ9',
         factors: [
           {
@@ -2177,8 +2200,8 @@
           }
         ],
         soilMetrics: [
-          { label: 'Fichas transitabilidad', value: '7 positivas / 7 negativas (32 total)' },
           { label: 'Materialidad', value: 'Baldosa modular + Rejillas + Táctil' },
+          { label: 'Desniveles / Cambios', value: 'Rejillas metálicas y parches de obra' },
           { label: 'Observación terreno', value: 'Reparaciones angostan la vereda' }
         ]
       },
@@ -2193,6 +2216,7 @@
         preferenceRank: 1,
         peopleCount: 15,
         peopleTotal: 25,
+        fichasInfo: 'Fichas de transitabilidad: 4 positivas / 2 negativas (40 total).',
         streetViewUrl: 'https://maps.app.goo.gl/8ZX9aE74kmjgPMVn9',
         factors: [
           {
@@ -2217,9 +2241,9 @@
           }
         ],
         soilMetrics: [
-          { label: 'Fichas transitabilidad', value: '4 positivas / 2 negativas (40 total)' },
           { label: 'Materialidad', value: 'Baldosa modular + Losas niveladas' },
-          { label: 'Ancho / Flujo', value: '5 personas lado a lado · Paseo arbolado' }
+          { label: 'Ancho / Flujo', value: '5 personas lado a lado · Paseo arbolado' },
+          { label: 'Observación terreno', value: 'Superficie continua y sin interrupciones' }
         ]
       }
     ];
@@ -2412,7 +2436,7 @@
     }
 
     /* ======================================================
-       VISUALIZACIÓN DE PERSONAS (SOLO EN VISTA DE DESGLOSE)
+       VISUALIZACIÓN DE PERSONAS + FICHAS DE TRANSITABILIDAD
        ====================================================== */
     function buildPeopleMosaicSVG(activeCount, totalCount = 25, isMini = false) {
       const cols = 5;
@@ -2467,8 +2491,19 @@
 
       document.getElementById('people-popover-title').textContent = `${street.name} · ${street.peopleCount} de ${street.peopleTotal} personas`;
       document.getElementById('people-mosaic-box').innerHTML = buildPeopleMosaicSVG(street.peopleCount, street.peopleTotal, false);
+
+      const verb = street.peopleCount === 1 ? 'eligió' : 'eligieron';
       document.getElementById('people-popover-desc').textContent =
-        `De las ${street.peopleTotal} personas encuestadas en la ruta de ${street.city}, ${street.peopleCount} eligieron caminar por ${street.name} (${Math.round((street.peopleCount / street.peopleTotal) * 100)}% de preferencia en la ruta).`;
+        `De las ${street.peopleTotal} personas encuestadas en la ruta de ${street.city}, ${street.peopleCount} ${verb} caminar por ${street.name} (${Math.round((street.peopleCount / street.peopleTotal) * 100)}% de preferencia en la ruta).`;
+
+      const fichasEl = document.getElementById('people-fichas-note');
+      if (street.fichasInfo) {
+        fichasEl.textContent = street.fichasInfo;
+        fichasEl.classList.add('is-visible');
+      } else {
+        fichasEl.textContent = '';
+        fichasEl.classList.remove('is-visible');
+      }
     }
 
     function togglePeoplePopover() {
@@ -2520,8 +2555,11 @@
               <rect id="ad-3b" class="about-demo-shape" x="21" y="73" width="54" height="106" rx="27" fill="#0D9488" />
             </g>
             <g style="mix-blend-mode: multiply;" opacity="0.92">
-              <rect id="ad-4a" class="about-demo-shape" x="73" y="73" width="54" height="54" rx="27" fill="#F59E0B" />
-              <rect id="ad-4b" class="about-demo-shape" x="125" y="125" width="54" height="54" rx="27" fill="#F59E0B" />
+              <circle id="ad-4-1" cx="48" cy="48" r="24" fill="#F59E0B" />
+              <circle id="ad-4-2" cx="152" cy="48" r="24" fill="#F59E0B" />
+              <circle id="ad-4-3" cx="100" cy="100" r="24" fill="#F59E0B" />
+              <circle id="ad-4-4" cx="48" cy="152" r="24" fill="#F59E0B" />
+              <circle id="ad-4-5" cx="152" cy="152" r="24" fill="#F59E0B" />
             </g>
           </g>
         </svg>
@@ -2529,33 +2567,33 @@
 
       const demoStates = [
         {
-          badge: 'Puntaje 5/5 y 4/5 · Fluidez y 2 nodos',
-          text: 'Cruces y barras continuas junto a los dos nodos amarillos de ritmo constante (Av. Alicia, Serrano).',
+          badge: 'Puntaje 5/5 · 5 módulos / 5 nodos',
+          text: 'Cada punto de puntaje (1 a 5) corresponde exactamente a la longitud en módulos y cantidad de nodos amarillos.',
+          dots: [1, 1, 1, 1, 1],
           s: {
             a1a: [73, 21, 54, 158], a1b: [21, 73, 158, 54],
             a2a: [21, 21, 158, 54], a2b: [125, 21, 54, 106],
-            a3a: [21, 125, 158, 54], a3b: [21, 73, 54, 106],
-            a4a: [73, 73, 54, 54],  a4b: [125, 125, 54, 54]
+            a3a: [21, 125, 158, 54], a3b: [21, 73, 54, 106]
           }
         },
         {
-          badge: 'Puntaje 3/5 · Tramos medios',
-          text: 'Barras acortadas que reflejan desvíos puntuales o cruces semaforizados (Blanco, Av. Huergo).',
+          badge: 'Puntaje 3/5 · 3 módulos / 3 nodos',
+          text: 'Cuando el puntaje es 3/5, la continuidad abarca 3 módulos de longitud y aparecen exactamente 3 círculos amarillos.',
+          dots: [0, 0, 1, 1, 1],
           s: {
-            a1a: [73, 21, 54, 106], a1b: [73, 21, 54, 54],
+            a1a: [73, 21, 54, 158], a1b: [73, 21, 54, 54],
             a2a: [21, 21, 158, 54], a2b: [21, 21, 54, 54],
-            a3a: [73, 125, 106, 54], a3b: [125, 125, 54, 54],
-            a4a: [73, 73, 54, 54],  a4b: [125, 125, 54, 54]
+            a3a: [21, 125, 158, 54], a3b: [21, 125, 54, 54]
           }
         },
         {
-          badge: 'Puntaje 1/5 · Obstáculos y cortes',
-          text: 'Nodos circulares aislados cuando el suelo está roto o con desniveles (Errázuriz, Azopardo).',
+          badge: 'Puntaje 1/5 · 1 módulo / 1 nodo',
+          text: 'Un puntaje de 1/5 dibuja 1 único módulo aislado por capa cuando el pavimento tiene cortes o obstáculos.',
+          dots: [0, 0, 0, 0, 1],
           s: {
             a1a: [21, 21, 54, 54],   a1b: [21, 21, 54, 54],
             a2a: [125, 21, 54, 54],  a2b: [125, 21, 54, 54],
-            a3a: [21, 125, 54, 54],  a3b: [21, 125, 54, 54],
-            a4a: [73, 73, 106, 54],  a4b: [125, 125, 54, 54]
+            a3a: [21, 125, 54, 54],  a3b: [21, 125, 54, 54]
           }
         }
       ];
@@ -2578,8 +2616,11 @@
         setRect('ad-1a', curr.s.a1a); setRect('ad-1b', curr.s.a1b);
         setRect('ad-2a', curr.s.a2a); setRect('ad-2b', curr.s.a2b);
         setRect('ad-3a', curr.s.a3a); setRect('ad-3b', curr.s.a3b);
-        setRect('ad-4a', curr.s.a4a); setRect('ad-4b', curr.s.a4b);
-      }, 1700);
+        curr.dots.forEach((vis, dIdx) => {
+          const dotEl = document.getElementById(`ad-4-${dIdx + 1}`);
+          if (dotEl) dotEl.setAttribute('opacity', vis ? '1' : '0');
+        });
+      }, 1750);
     }
 
     /* ======================================================
@@ -2666,7 +2707,14 @@
     }
 
     /* ======================================================
-       GENERADOR DE BALDOSAS CON VUELO DESDE TODAS LAS ESQUINAS LEJANAS
+       GENERADOR DE BALDOSAS CON CORRESPONDENCIA EXACTA 1-A-1 EN MÓDULOS
+       Retícula 3×3: centros en 48, 100, 152 (paso = 52px, grosor = 54px, rx = 27)
+       - 1 módulo  = 54px
+       - 2 módulos = 106px
+       - 3 módulos = 158px
+       - 4 módulos = barra de 3 módulos + brazo perpendicular de 1 módulo (4 módulos en L)
+       - 5 módulos = barra vertical de 3 módulos + barra horizontal de 3 módulos (5 módulos en cruz)
+       - Ritmo de marcha (capa 3): exactamente `score` círculos (1 a 5)
        ====================================================== */
     function getIndividualFlightVector(seedIndex, animateMode) {
       if (!animateMode) {
@@ -2702,71 +2750,107 @@
       };
 
       const renderLayerShape = (idx, score, color) => {
-        // Capa 0: Continuidad de paso (Azul Cobalto)
+        const s = Math.max(1, Math.min(5, Math.round(score)));
+
+        // Capa 0: Continuidad de paso (Azul Cobalto) — exacto 1 a 5 módulos
         if (idx === 0) {
-          if (score === 5) {
+          if (s === 5) {
+            // 5 módulos en cruz central (3 vertical + 2 laterales)
             return (
               wrapShape(`<rect x="73" y="21" width="54" height="158" rx="27" fill="${color}" />`) +
               wrapShape(`<rect x="21" y="73" width="158" height="54" rx="27" fill="${color}" />`)
             );
           }
-          if (score === 4) {
+          if (s === 4) {
+            // 4 módulos en T/L central (3 vertical + 1 brazo lateral)
+            return (
+              wrapShape(`<rect x="73" y="21" width="54" height="158" rx="27" fill="${color}" />`) +
+              wrapShape(`<rect x="73" y="73" width="106" height="54" rx="27" fill="${color}" />`)
+            );
+          }
+          if (s === 3) {
+            // 3 módulos completos atravesando toda la altura de la baldosa
             return wrapShape(`<rect x="73" y="21" width="54" height="158" rx="27" fill="${color}" />`);
           }
-          if (score === 3) {
+          if (s === 2) {
+            // 2 módulos continuos
             return wrapShape(`<rect x="73" y="21" width="54" height="106" rx="27" fill="${color}" />`);
           }
-          if (score === 2) {
-            return wrapShape(`<rect x="21" y="125" width="106" height="54" rx="27" fill="${color}" />`);
-          }
+          // 1 módulo
           return wrapShape(`<circle cx="48" cy="48" r="27" fill="${color}" />`);
         }
 
-        // Capa 1: Estado del pavimento (Azul Cerúleo)
+        // Capa 1: Estado del pavimento (Azul Cerúleo) — exacto 1 a 5 módulos
         if (idx === 1) {
-          if (score >= 4) {
+          if (s === 5) {
+            // 5 módulos en U superior (3 arriba + 1 izq + 1 der)
+            return (
+              wrapShape(`<rect x="21" y="21" width="158" height="54" rx="27" fill="${color}" />`) +
+              wrapShape(`<rect x="21" y="21" width="54" height="106" rx="27" fill="${color}" />`) +
+              wrapShape(`<rect x="125" y="21" width="54" height="106" rx="27" fill="${color}" />`)
+            );
+          }
+          if (s === 4) {
+            // 4 módulos en L superior (3 arriba + 1 bajando a la derecha)
             return (
               wrapShape(`<rect x="21" y="21" width="158" height="54" rx="27" fill="${color}" />`) +
               wrapShape(`<rect x="125" y="21" width="54" height="106" rx="27" fill="${color}" />`)
             );
           }
-          if (score === 3) {
+          if (s === 3) {
+            // 3 módulos horizontales superiores
             return wrapShape(`<rect x="21" y="21" width="158" height="54" rx="27" fill="${color}" />`);
           }
-          if (score === 2) {
+          if (s === 2) {
+            // 2 módulos horizontales superiores
             return wrapShape(`<rect x="21" y="21" width="106" height="54" rx="27" fill="${color}" />`);
           }
+          // 1 módulo
           return wrapShape(`<circle cx="152" cy="48" r="27" fill="${color}" />`);
         }
 
-        // Capa 2: Estabilidad y relieve (Verde Esmeralda)
+        // Capa 2: Estabilidad y relieve (Verde Esmeralda) — exacto 1 a 5 módulos
         if (idx === 2) {
-          if (score >= 4) {
+          if (s === 5) {
+            // 5 módulos en U inferior
+            return (
+              wrapShape(`<rect x="21" y="125" width="158" height="54" rx="27" fill="${color}" />`) +
+              wrapShape(`<rect x="21" y="73" width="54" height="106" rx="27" fill="${color}" />`) +
+              wrapShape(`<rect x="125" y="73" width="54" height="106" rx="27" fill="${color}" />`)
+            );
+          }
+          if (s === 4) {
+            // 4 módulos en L inferior (3 abajo + 1 subiendo a la izquierda)
             return (
               wrapShape(`<rect x="21" y="125" width="158" height="54" rx="27" fill="${color}" />`) +
               wrapShape(`<rect x="21" y="73" width="54" height="106" rx="27" fill="${color}" />`)
             );
           }
-          if (score === 3) {
+          if (s === 3) {
+            // 3 módulos horizontales inferiores
             return wrapShape(`<rect x="21" y="125" width="158" height="54" rx="27" fill="${color}" />`);
           }
-          if (score === 2) {
+          if (s === 2) {
+            // 2 módulos horizontales inferiores
             return wrapShape(`<rect x="73" y="125" width="106" height="54" rx="27" fill="${color}" />`);
           }
+          // 1 módulo
           return wrapShape(`<circle cx="48" cy="152" r="27" fill="${color}" />`);
         }
 
-        // Capa 3: Ritmo de marcha (Ámbar Cálido — 2 nodos cuando score >= 3, incluyendo Alicia = 4)
-        if (score >= 3) {
-          return (
-            wrapShape(`<circle cx="100" cy="100" r="27" fill="${color}" />`) +
-            wrapShape(`<circle cx="152" cy="152" r="27" fill="${color}" />`)
-          );
-        }
-        if (score === 2) {
-          return wrapShape(`<rect x="73" y="73" width="106" height="54" rx="27" fill="${color}" />`);
-        }
-        return wrapShape(`<circle cx="152" cy="152" r="27" fill="${color}" />`);
+        // Capa 3: Ritmo de marcha (Ámbar Cálido) — exactamente `s` círculos amarillos (1 a 5)
+        const rhythmNodes = [
+          [152, 152], // 1
+          [100, 100], // 2
+          [48, 48],   // 3
+          [152, 48],  // 4
+          [48, 152]   // 5
+        ];
+
+        return rhythmNodes
+          .slice(0, s)
+          .map(([cx, cy]) => wrapShape(`<circle cx="${cx}" cy="${cy}" r="25" fill="${color}" />`))
+          .join('');
       };
 
       const layersMarkup = f.map((factor, idx) => {
