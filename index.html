@@ -419,8 +419,8 @@
       display: block;
     }
 
-    .about-demo-layer {
-      transition: opacity 0.45s ease;
+    .about-demo-shape {
+      transition: all 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .about-demo-caption {
@@ -600,7 +600,7 @@
 
     @keyframes baseTileMaterialize {
       0%, 58% { opacity: 0; transform: scale(0.9); }
-      100% { opacity: var(--base-op, 0.92); transform: scale(1); }
+      100% { opacity: var(--base-op, 0.88); transform: scale(1); }
     }
 
     .tile-base-rect {
@@ -1659,8 +1659,8 @@
       <div class="about-animated-demo" id="about-animated-demo">
         <div class="about-demo-tile" id="about-demo-tile"></div>
         <div class="about-demo-caption">
-          <span class="about-demo-badge" id="about-demo-badge">Puntaje 5/5 · Trama hidráulica completa</span>
-          <span class="about-demo-text" id="about-demo-text">Cada baldosa está partida en 9 paños con geometría hidráulica: en 5/5 los arcos, bandas y núcleo completan toda la trama; al bajar el puntaje se retraen hacia los bordes y esquinas.</span>
+          <span class="about-demo-badge" id="about-demo-badge">Puntaje 5/5 · Fluidez máxima</span>
+          <span class="about-demo-text" id="about-demo-text">Cruces y barras continuas que atraviesan la baldosa sin interrupciones al caminar.</span>
         </div>
       </div>
 
@@ -1676,7 +1676,7 @@
       </a>
     </div>
     <div class="about-drawer-footer">
-      TRANSITABILIDAD · Baldosa hidráulica partida en 9 paños (1 peor a 5 mejor) · Valparaíso &amp; Buenos Aires.
+      TRANSITABILIDAD · Escala normalizada 1 (peor) a 5 (mejor) · Valparaíso &amp; Buenos Aires.
     </div>
   </aside>
 
@@ -1696,7 +1696,7 @@
         </p>
 
         <p class="hero-lead reveal-after-tiles" style="animation-delay: 2.55s;">
-          Visualización comparada de <strong>dos rutas urbanas de 4 calles</strong> con datos reales de campo (escala <strong>1 peor a 5 mejor</strong>). Cada baldosa está partida en <strong>9 paños hidráulicos</strong>: en <strong>5/5</strong> las formas curvas y bandas completan la trama de referencia, mientras que en puntajes menores se despliegan parcialmente ocupando distintos sectores de la baldosa.
+          Visualización comparada de <strong>dos rutas urbanas de 4 calles</strong> con datos reales de campo (escala <strong>1 peor a 5 mejor</strong>). Cada <strong>baldosa modular</strong> traduce en <strong>4 capas geométricas superpuestas</strong> la calidad de la calle: las barras continuas y los nodos dobles expresan fluidez y ritmo constante, mientras que los círculos aislados revelan cortes u obstáculos.
         </p>
 
         <div class="palette-legend-bar reveal-after-tiles" style="animation-delay: 2.7s;">
@@ -1853,8 +1853,8 @@
         step: 'ACERCA DEL PROYECTO · TRAVESÍA COORDENADAS PORTUARIAS',
         title: '¿De dónde nace TRANSITABILIDAD y cómo se componen sus baldosas?',
         paragraphs: [
-          '<strong>Origen del proyecto:</strong> Nace en el <strong>Taller de Diseño de Servicios (e[ad] PUCV)</strong> durante la travesía comparada entre dos ciudades portuarias del Cono Sur: <strong>Valparaíso (Barrio Puerto)</strong> y <strong>Buenos Aires (eje Plaza Perón – Puerto Madero)</strong>, integrando las <strong>fichas cuantitativas de suelo</strong> con <strong>146 fichas de percepción (73 personas encuestadas)</strong>.',
-          '<strong>Baldosa hidráulica partida en 9 paños (1 peor a 5 mejor):</strong> Cada baldosa reproduce la estructura geométrica de una baldosa tradicional subdividida en 9 sectores: <strong>bandas cruzadas</strong> para la continuidad de paso, <strong>arcos de esquina</strong> para el estado del pavimento, <strong>pétalos de apoyo</strong> para la estabilidad y <strong>núcleo/diagonales</strong> para el ritmo de marcha.'
+          '<strong>Origen del proyecto:</strong> Nace en el <strong>Taller de Diseño de Servicios (e[ad] PUCV)</strong> durante la travesía comparada entre dos ciudades portuarias del Cono Sur: <strong>Valparaíso (Barrio Puerto)</strong> y <strong>Buenos Aires (eje Plaza Perón – Puerto Madero)</strong>. Cruzamos las <strong>fichas cuantitativas de suelo y tránsito</strong> con <strong>146 fichas de percepción ciudadana (73 personas encuestadas)</strong>.',
+          '<strong>Escala normalizada (1 peor a 5 mejor):</strong> Cada baldosa superpone <strong>4 capas de color</strong>. Un puntaje de <strong>1/5</strong> dibuja un nodo aislado (obstáculos o cortes); <strong>2/5</strong> y <strong>3/5</strong> generan tramos medios; <strong>4/5</strong> articula barras continuas (y en ritmo amarillo activa los <strong>dos nodos circulares</strong>); y <strong>5/5</strong> forma una cruz central de fluidez total.'
         ],
         box: 'Preferidas por los peatones: En Valparaíso gana Serrano (14/25 personas); en Buenos Aires gana Av. Alicia Moreau de Justo (15/25 personas).'
       },
@@ -1864,7 +1864,7 @@
         title: '¿Qué estoy viendo en esta pantalla?',
         paragraphs: [
           'Estás viendo frente a frente las <strong>dos rutas completas de 4 calles</strong> levantadas en terreno: a la izquierda las 4 baldosas de <strong>Valparaíso (Chile)</strong> y a la derecha las 4 baldosas de <strong>Buenos Aires (Argentina)</strong>.',
-          'Mientras más continua y completa es la trama geométrica dentro de los 9 paños de la baldosa, mejor evaluada fue la calle (escala <strong>1 peor a 5 mejor</strong>). <strong>Haz clic sobre Chile o Argentina</strong> para entrar a sus 4 calles.'
+          'Mientras más continuas son las barras y más presentes los dos nodos amarillos de ritmo constante, mejor evaluada fue la calle (escala <strong>1 peor a 5 mejor</strong>). <strong>Haz clic sobre Chile o Argentina</strong> para entrar a sus 4 calles.'
         ],
         box: 'Puedes pasar el cursor sobre las baldosas para apreciar sus 4 capas en relieve.'
       },
@@ -1874,7 +1874,7 @@
         title: '¿Qué estoy viendo en esta pantalla?',
         paragraphs: [
           'Estás viendo las <strong>4 calles alternativas</strong> que forman parte de una misma ruta peatonal en la ciudad seleccionada.',
-          'Cada baldosa partida en <strong>9 paños</strong> traduce en 4 colores los puntajes reales de suelo y tránsito (donde <strong>5 es mejor y 1 es peor</strong>). <strong>Haz clic sobre cualquiera de las 4 baldosas</strong> para abrir su desglose detallado, simular los pasos y revisar su registro de campo.'
+          'Cada baldosa resume en sus 4 colores los puntajes reales de suelo y tránsito (donde <strong>5 es mejor y 1 es peor</strong>). <strong>Haz clic sobre cualquiera de las 4 baldosas</strong> para abrir su desglose detallado, simular los pasos y revisar su registro de campo.'
         ],
         box: 'Usa el selector superior para cambiar rápidamente entre la ruta de Valparaíso y la de Buenos Aires.'
       },
@@ -1884,7 +1884,7 @@
         title: '¿Qué estoy viendo en este desglose?',
         paragraphs: [
           'Estás viendo la <strong>radiografía individual de una calle</strong> con los datos invertidos a escala positiva (<strong>1 = peor condición, 5 = mejor condición</strong>).',
-          'Puedes <strong>hacer clic sobre cualquier fila de color</strong> para aislar esa capa geométrica dentro de la baldosa, activar <strong>«Caminar la baldosa»</strong> para sentir su ritmo de marcha, o abrir el contador superior derecho para ver cuántas personas eligieron esta calle.'
+          'Puedes <strong>hacer clic sobre cualquier fila de color</strong> para aislar esa capa en la baldosa, activar <strong>«Caminar la baldosa»</strong> para sentir su ritmo de marcha, o abrir el contador superior derecho para ver cuántas personas eligieron esta calle.'
         ],
         box: 'Usa «← Volver a las 4 calles» para regresar a la vista general de la ruta.'
       },
@@ -2482,7 +2482,7 @@
     }
 
     /* ======================================================
-       DEMO ANIMADA DE BALDOSA HIDRÁULICA PARTIDA EN 9 DENTRO DEL ABOUT INICIAL
+       DEMO ANIMADA DE COMPOSICIÓN DENTRO DEL ABOUT INICIAL
        ====================================================== */
     function stopAboutDemoAnimation() {
       if (aboutDemoInterval) {
@@ -2499,48 +2499,29 @@
       if (!box) return;
 
       box.innerHTML = `
-        <svg viewBox="0 0 200 200" aria-label="Demostración de baldosa hidráulica partida en 9">
+        <svg viewBox="0 0 200 200" aria-label="Demostración de composición de baldosa">
           <defs>
             <clipPath id="aboutDemoClip">
               <rect x="6" y="6" width="188" height="188" rx="34" />
             </clipPath>
           </defs>
-          <rect x="6" y="6" width="188" height="188" rx="34" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
+          <rect x="6" y="6" width="188" height="188" rx="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
           <g clip-path="url(#aboutDemoClip)">
-            <g stroke="#e2e8f0" stroke-width="1.2">
-              <line x1="69" y1="6" x2="69" y2="194" />
-              <line x1="131" y1="6" x2="131" y2="194" />
-              <line x1="6" y1="69" x2="194" y2="69" />
-              <line x1="6" y1="131" x2="194" y2="131" />
+            <g opacity="0.88">
+              <rect id="ad-1a" class="about-demo-shape" x="73" y="21" width="54" height="158" rx="27" fill="#1E40AF" />
+              <rect id="ad-1b" class="about-demo-shape" x="21" y="73" width="158" height="54" rx="27" fill="#1E40AF" />
             </g>
-
-            <!-- ESTADO 5/5: Trama hidráulica completa en los 9 paños -->
-            <g id="ad-state-5" class="about-demo-layer" opacity="1">
-              <rect x="81" y="6" width="38" height="188" fill="#1E40AF" opacity="0.88" />
-              <rect x="6" y="81" width="188" height="38" fill="#1E40AF" opacity="0.88" />
-              <path d="M 6 6 L 69 6 A 63 63 0 0 1 6 69 Z" fill="#0284C7" style="mix-blend-mode:multiply;" opacity="0.85" />
-              <path d="M 194 6 L 131 6 A 63 63 0 0 0 194 69 Z" fill="#0284C7" style="mix-blend-mode:multiply;" opacity="0.85" />
-              <path d="M 6 194 L 69 194 A 63 63 0 0 0 6 131 Z" fill="#0D9488" opacity="0.85" />
-              <path d="M 194 194 L 131 194 A 63 63 0 0 1 194 131 Z" fill="#0D9488" opacity="0.85" />
-              <circle cx="100" cy="100" r="32" fill="#F59E0B" style="mix-blend-mode:multiply;" opacity="0.9" />
+            <g style="mix-blend-mode: multiply;" opacity="0.88">
+              <rect id="ad-2a" class="about-demo-shape" x="21" y="21" width="158" height="54" rx="27" fill="#0284C7" />
+              <rect id="ad-2b" class="about-demo-shape" x="125" y="21" width="54" height="106" rx="27" fill="#0284C7" />
             </g>
-
-            <!-- ESTADO 4/5: Despliegue parcial en cada cuadrante libre -->
-            <g id="ad-state-4" class="about-demo-layer" opacity="0">
-              <rect x="81" y="6" width="38" height="188" fill="#1E40AF" opacity="0.88" />
-              <rect x="6" y="81" width="113" height="38" rx="19" fill="#1E40AF" opacity="0.88" />
-              <path d="M 194 6 L 131 6 A 63 63 0 0 0 194 69 Z" fill="#0284C7" style="mix-blend-mode:multiply;" opacity="0.85" />
-              <path d="M 194 194 L 131 194 A 63 63 0 0 1 194 131 Z" fill="#0284C7" style="mix-blend-mode:multiply;" opacity="0.85" />
-              <path d="M 6 194 L 69 194 A 63 63 0 0 0 6 131 Z" fill="#0D9488" opacity="0.85" />
-              <path d="M 131 131 L 194 131 L 194 194 L 131 194 Z" fill="#F59E0B" style="mix-blend-mode:multiply;" opacity="0.82" />
+            <g opacity="0.88">
+              <rect id="ad-3a" class="about-demo-shape" x="21" y="125" width="158" height="54" rx="27" fill="#0D9488" />
+              <rect id="ad-3b" class="about-demo-shape" x="21" y="73" width="54" height="106" rx="27" fill="#0D9488" />
             </g>
-
-            <!-- ESTADO 1/5: Fragmento mínimo -->
-            <g id="ad-state-1" class="about-demo-layer" opacity="0">
-              <circle cx="38" cy="38" r="18" fill="#1E40AF" opacity="0.95" />
-              <path d="M 194 6 L 154 6 A 40 40 0 0 0 194 46 Z" fill="#0284C7" opacity="0.95" />
-              <path d="M 6 194 L 46 194 A 40 40 0 0 0 6 154 Z" fill="#0D9488" opacity="0.95" />
-              <circle cx="162" cy="162" r="18" fill="#F59E0B" opacity="0.95" />
+            <g style="mix-blend-mode: multiply;" opacity="0.92">
+              <rect id="ad-4a" class="about-demo-shape" x="73" y="73" width="54" height="54" rx="27" fill="#F59E0B" />
+              <rect id="ad-4b" class="about-demo-shape" x="125" y="125" width="54" height="54" rx="27" fill="#F59E0B" />
             </g>
           </g>
         </svg>
@@ -2548,34 +2529,57 @@
 
       const demoStates = [
         {
-          id: 'ad-state-5',
-          badge: 'Puntaje 5/5 · Trama hidráulica completa',
-          text: 'En 5/5 los ejes, arcos de esquina y núcleo central completan la geometría de los 9 paños.'
+          badge: 'Puntaje 5/5 y 4/5 · Fluidez y 2 nodos',
+          text: 'Cruces y barras continuas junto a los dos nodos amarillos de ritmo constante (Av. Alicia, Serrano).',
+          s: {
+            a1a: [73, 21, 54, 158], a1b: [21, 73, 158, 54],
+            a2a: [21, 21, 158, 54], a2b: [125, 21, 54, 106],
+            a3a: [21, 125, 158, 54], a3b: [21, 73, 54, 106],
+            a4a: [73, 73, 54, 54],  a4b: [125, 125, 54, 54]
+          }
         },
         {
-          id: 'ad-state-4',
-          badge: 'Puntaje 4/5 · Ocupación por sectores libres',
-          text: 'En 4/5 las curvas y bandas se articulan en distintos paños sin superponerse siempre en el mismo sitio.'
+          badge: 'Puntaje 3/5 · Tramos medios',
+          text: 'Barras acortadas que reflejan desvíos puntuales o cruces semaforizados (Blanco, Av. Huergo).',
+          s: {
+            a1a: [73, 21, 54, 106], a1b: [73, 21, 54, 54],
+            a2a: [21, 21, 158, 54], a2b: [21, 21, 54, 54],
+            a3a: [73, 125, 106, 54], a3b: [125, 125, 54, 54],
+            a4a: [73, 73, 54, 54],  a4b: [125, 125, 54, 54]
+          }
         },
         {
-          id: 'ad-state-1',
-          badge: 'Puntaje 1/5 · Remates aislados de esquina',
-          text: 'Cuando el pavimento está deteriorado, la geometría se retrae a pequeños remates en los bordes.'
+          badge: 'Puntaje 1/5 · Obstáculos y cortes',
+          text: 'Nodos circulares aislados cuando el suelo está roto o con desniveles (Errázuriz, Azopardo).',
+          s: {
+            a1a: [21, 21, 54, 54],   a1b: [21, 21, 54, 54],
+            a2a: [125, 21, 54, 54],  a2b: [125, 21, 54, 54],
+            a3a: [21, 125, 54, 54],  a3b: [21, 125, 54, 54],
+            a4a: [73, 73, 106, 54],  a4b: [125, 125, 54, 54]
+          }
         }
       ];
 
       let idx = 0;
+      const setRect = (id, [x, y, w, h]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.setAttribute('x', x);
+        el.setAttribute('y', y);
+        el.setAttribute('width', w);
+        el.setAttribute('height', h);
+      };
+
       aboutDemoInterval = setInterval(() => {
         idx = (idx + 1) % demoStates.length;
         const curr = demoStates[idx];
         badge.textContent = curr.badge;
         text.textContent = curr.text;
-
-        demoStates.forEach((st) => {
-          const el = document.getElementById(st.id);
-          if (el) el.style.opacity = st.id === curr.id ? '1' : '0';
-        });
-      }, 1950);
+        setRect('ad-1a', curr.s.a1a); setRect('ad-1b', curr.s.a1b);
+        setRect('ad-2a', curr.s.a2a); setRect('ad-2b', curr.s.a2b);
+        setRect('ad-3a', curr.s.a3a); setRect('ad-3b', curr.s.a3b);
+        setRect('ad-4a', curr.s.a4a); setRect('ad-4b', curr.s.a4b);
+      }, 1700);
     }
 
     /* ======================================================
@@ -2662,12 +2666,7 @@
     }
 
     /* ======================================================
-       GENERADOR DE BALDOSAS HIDRÁULICAS PARTIDAS EN 9 PAÑOS (3x3)
-       - Geometría orgánica y continua de baldosa tradicional:
-         * Capa 0 (Azul Cobalto): Bandas cruzadas centrales
-         * Capa 1 (Azul Cerúleo): Arcos de cuarto de círculo en esquinas
-         * Capa 2 (Verde Esmeralda): Pétalos / cuartos de círculo interiores en 9 paños
-         * Capa 3 (Ámbar Cálido): Anillo / núcleo central y diagonales de cuadrante
+       GENERADOR DE BALDOSAS CON VUELO DESDE TODAS LAS ESQUINAS LEJANAS
        ====================================================== */
     function getIndividualFlightVector(seedIndex, animateMode) {
       if (!animateMode) {
@@ -2690,77 +2689,6 @@
       };
     }
 
-    function buildHydraulicTileLayer(idx, score, color, wrapShape) {
-      const s = Math.max(1, Math.min(5, Math.round(score)));
-
-      // CAPA 0: CONTINUIDAD DE PASO — Bandas centrales en la retícula 3x3
-      if (idx === 0) {
-        if (s === 5) {
-          return [
-            wrapShape(`<rect x="81" y="6" width="38" height="188" fill="${color}" />`),
-            wrapShape(`<rect x="6" y="81" width="188" height="38" fill="${color}" />`)
-          ].join('');
-        }
-        if (s === 4) {
-          return [
-            wrapShape(`<rect x="81" y="6" width="38" height="188" fill="${color}" />`),
-            wrapShape(`<rect x="6" y="81" width="113" height="38" rx="19" fill="${color}" />`)
-          ].join('');
-        }
-        if (s === 3) {
-          return wrapShape(`<rect x="81" y="6" width="38" height="188" fill="${color}" />`);
-        }
-        if (s === 2) {
-          return wrapShape(`<rect x="81" y="69" width="38" height="125" rx="19" fill="${color}" />`);
-        }
-        return wrapShape(`<path d="M 6 69 L 69 69 L 69 119 L 6 119 Z" fill="${color}" />`);
-      }
-
-      // CAPA 1: ESTADO DEL PAVIMENTO — Arcos de esquina (cuartos de círculo en paños exteriores)
-      if (idx === 1) {
-        const tl = wrapShape(`<path d="M 6 6 L 69 6 A 63 63 0 0 1 6 69 Z" fill="${color}" />`);
-        const tr = wrapShape(`<path d="M 194 6 L 131 6 A 63 63 0 0 0 194 69 Z" fill="${color}" />`);
-        const br = wrapShape(`<path d="M 194 194 L 131 194 A 63 63 0 0 1 194 131 Z" fill="${color}" />`);
-        const bl = wrapShape(`<path d="M 6 194 L 69 194 A 63 63 0 0 0 6 131 Z" fill="${color}" />`);
-
-        if (s === 5) return [tl, tr, br, bl].join('');
-        if (s === 4) return [tl, tr, br].join('');
-        if (s === 3) return [tl, tr].join('');
-        if (s === 2) return [tr, bl].join('');
-        return tr;
-      }
-
-      // CAPA 2: ESTABILIDAD Y RELIEVE — Pétalos / semicírculos de apoyo en los bordes medios de la grilla 3x3
-      if (idx === 2) {
-        const bottomArch = wrapShape(`<path d="M 69 194 A 31 31 0 0 1 131 194 Z" fill="${color}" />`);
-        const leftArch   = wrapShape(`<path d="M 6 69 A 31 31 0 0 1 6 131 Z" fill="${color}" />`);
-        const rightArch  = wrapShape(`<path d="M 194 69 A 31 31 0 0 0 194 131 Z" fill="${color}" />`);
-        const topArch    = wrapShape(`<path d="M 69 6 A 31 31 0 0 0 131 6 Z" fill="${color}" />`);
-        const innerPetals = wrapShape(`
-          <path d="M 69 69 Q 100 42 131 69 Q 158 100 131 131 Q 100 158 69 131 Q 42 100 69 69 Z" fill="${color}" />
-        `);
-
-        if (s === 5) return [innerPetals, topArch, rightArch, bottomArch, leftArch].join('');
-        if (s === 4) return [innerPetals, bottomArch, leftArch].join('');
-        if (s === 3) return [bottomArch, leftArch, rightArch].join('');
-        if (s === 2) return [bottomArch, leftArch].join('');
-        return wrapShape(`<path d="M 6 194 L 46 194 A 40 40 0 0 0 6 154 Z" fill="${color}" />`);
-      }
-
-      // CAPA 3: RITMO DE MARCHA — Núcleo central y pétalos diagonales de cuadrante
-      const centerDisc = wrapShape(`<circle cx="100" cy="100" r="29" fill="${color}" />`);
-      const diagSE = wrapShape(`<path d="M 131 131 L 194 131 A 63 63 0 0 1 131 194 Z" fill="${color}" />`);
-      const diagNW = wrapShape(`<path d="M 69 69 L 6 69 A 63 63 0 0 1 69 6 Z" fill="${color}" />`);
-      const diagNE = wrapShape(`<path d="M 131 69 L 131 6 A 63 63 0 0 1 194 69 Z" fill="${color}" />`);
-      const diagSW = wrapShape(`<path d="M 69 131 L 69 194 A 63 63 0 0 1 6 131 Z" fill="${color}" />`);
-
-      if (s === 5) return [diagNW, diagNE, diagSE, diagSW, centerDisc].join('');
-      if (s === 4) return [diagSE, diagNW, centerDisc].join('');
-      if (s === 3) return [diagSE, centerDisc].join('');
-      if (s === 2) return centerDisc;
-      return wrapShape(`<circle cx="162" cy="162" r="19" fill="${color}" />`);
-    }
-
     function buildParametricTileSVG(street, streetIndex = 0, animateMode = false, walkDotId = null) {
       const f = street.factors;
       let shapeCounter = streetIndex * 7 + 1;
@@ -2773,15 +2701,73 @@
         return `<g class="svg-shape-fly" style="--fx:${v.fx}; --fy:${v.fy}; --frot:${v.frot}; animation-delay:${v.delay};">${svgPrimitive}</g>`;
       };
 
-      // Subdivisión sutil de la baldosa en 9 paños (3x3)
-      const grid9Subdivision = `
-        <g stroke="#e2e8f0" stroke-width="1.25">
-          <line x1="69" y1="6" x2="69" y2="194" />
-          <line x1="131" y1="6" x2="131" y2="194" />
-          <line x1="6" y1="69" x2="194" y2="69" />
-          <line x1="6" y1="131" x2="194" y2="131" />
-        </g>
-      `;
+      const renderLayerShape = (idx, score, color) => {
+        // Capa 0: Continuidad de paso (Azul Cobalto)
+        if (idx === 0) {
+          if (score === 5) {
+            return (
+              wrapShape(`<rect x="73" y="21" width="54" height="158" rx="27" fill="${color}" />`) +
+              wrapShape(`<rect x="21" y="73" width="158" height="54" rx="27" fill="${color}" />`)
+            );
+          }
+          if (score === 4) {
+            return wrapShape(`<rect x="73" y="21" width="54" height="158" rx="27" fill="${color}" />`);
+          }
+          if (score === 3) {
+            return wrapShape(`<rect x="73" y="21" width="54" height="106" rx="27" fill="${color}" />`);
+          }
+          if (score === 2) {
+            return wrapShape(`<rect x="21" y="125" width="106" height="54" rx="27" fill="${color}" />`);
+          }
+          return wrapShape(`<circle cx="48" cy="48" r="27" fill="${color}" />`);
+        }
+
+        // Capa 1: Estado del pavimento (Azul Cerúleo)
+        if (idx === 1) {
+          if (score >= 4) {
+            return (
+              wrapShape(`<rect x="21" y="21" width="158" height="54" rx="27" fill="${color}" />`) +
+              wrapShape(`<rect x="125" y="21" width="54" height="106" rx="27" fill="${color}" />`)
+            );
+          }
+          if (score === 3) {
+            return wrapShape(`<rect x="21" y="21" width="158" height="54" rx="27" fill="${color}" />`);
+          }
+          if (score === 2) {
+            return wrapShape(`<rect x="21" y="21" width="106" height="54" rx="27" fill="${color}" />`);
+          }
+          return wrapShape(`<circle cx="152" cy="48" r="27" fill="${color}" />`);
+        }
+
+        // Capa 2: Estabilidad y relieve (Verde Esmeralda)
+        if (idx === 2) {
+          if (score >= 4) {
+            return (
+              wrapShape(`<rect x="21" y="125" width="158" height="54" rx="27" fill="${color}" />`) +
+              wrapShape(`<rect x="21" y="73" width="54" height="106" rx="27" fill="${color}" />`)
+            );
+          }
+          if (score === 3) {
+            return wrapShape(`<rect x="21" y="125" width="158" height="54" rx="27" fill="${color}" />`);
+          }
+          if (score === 2) {
+            return wrapShape(`<rect x="73" y="125" width="106" height="54" rx="27" fill="${color}" />`);
+          }
+          return wrapShape(`<circle cx="48" cy="152" r="27" fill="${color}" />`);
+        }
+
+        // Capa 3: Ritmo de marcha (Ámbar Cálido — 2 nodos cuando score >= 3, incluyendo Alicia = 4)
+        if (score >= 3) {
+          return (
+            wrapShape(`<circle cx="100" cy="100" r="27" fill="${color}" />`) +
+            wrapShape(`<circle cx="152" cy="152" r="27" fill="${color}" />`)
+          );
+        }
+        if (score === 2) {
+          return wrapShape(`<rect x="73" y="73" width="106" height="54" rx="27" fill="${color}" />`);
+        }
+        return wrapShape(`<circle cx="152" cy="152" r="27" fill="${color}" />`);
+      };
 
       const layersMarkup = f.map((factor, idx) => {
         const blend = idx % 2 === 1 ? 'style="mix-blend-mode: multiply;"' : '';
@@ -2789,14 +2775,14 @@
         return `
           <g class="layer-group layer-${idx}" ${blend} opacity="${opacity}">
             <g class="parallax-layer" style="transition: transform 0.14s ease-out;">
-              ${buildHydraulicTileLayer(idx, factor.score, factor.color, wrapShape)}
+              ${renderLayerShape(idx, factor.score, factor.color)}
             </g>
           </g>
         `;
       }).join('');
 
       const walkDotMarkup = walkDotId ? `
-        <g class="walk-pulse-dot" id="${walkDotId}" transform="translate(38, 38)">
+        <g class="walk-pulse-dot" id="${walkDotId}" transform="translate(48, 48)">
           <circle class="walk-ripple-ring" r="14" fill="none" stroke="#F59E0B" stroke-width="2.5" />
           <circle r="15" fill="#ffffff" opacity="0.95" />
           <circle r="9.5" fill="#0f172a" />
@@ -2804,7 +2790,7 @@
         </g>
       ` : '';
 
-      const baseOpacity = street.tier === 'low' ? '0.98' : '0.92';
+      const baseOpacity = street.tier === 'low' ? '0.98' : '0.88';
       const baseClass = animateMode ? 'tile-base-rect' : '';
       const clipAttr = animateMode ? '' : `clip-path="url(#${clipId})"`;
 
@@ -2815,9 +2801,8 @@
               <rect x="6" y="6" width="188" height="188" rx="34" />
             </clipPath>
           </defs>
-          <rect class="${baseClass}" x="6" y="6" width="188" height="188" rx="34" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" opacity="${baseOpacity}" style="--base-op:${baseOpacity};" />
+          <rect class="${baseClass}" x="6" y="6" width="188" height="188" rx="34" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.8" opacity="${baseOpacity}" style="--base-op:${baseOpacity};" />
           <g ${clipAttr}>
-            ${grid9Subdivision}
             ${layersMarkup}
           </g>
           ${walkDotMarkup}
@@ -2988,8 +2973,8 @@
       const continuityScore = street.factors.find((f) => f.label === 'Continuidad de paso')?.score || 2;
 
       const waypoints = continuityScore >= 4
-        ? [[38, 38], [100, 38], [162, 38], [162, 100], [100, 100], [100, 162], [162, 162], [38, 162], [38, 100], [38, 38]]
-        : [[38, 38], [100, 38], [100, 100], [38, 162], [162, 162], [38, 38]];
+        ? [[48, 48], [100, 48], [152, 48], [152, 100], [100, 100], [100, 152], [152, 152], [48, 152], [48, 100], [48, 48]]
+        : [[48, 48], [100, 48], [100, 100], [48, 152], [152, 152], [48, 48]];
 
       const baseSpeed = rhythmScore >= 4 ? 0.0019 : rhythmScore === 3 ? 0.0012 : 0.00075;
       const stepIntervalMs = rhythmScore >= 4 ? 460 : rhythmScore === 3 ? 640 : 920;
@@ -3135,7 +3120,7 @@
 
     function clearHighlightLayer() {
       document.querySelectorAll('#exploded-stage .layer-group').forEach((g) => {
-        g.style.opacity = '0.88';
+        g.style.opacity = '0.90';
       });
     }
 
@@ -3184,8 +3169,8 @@
         const rhythmScore = st.factors.find((f) => f.label === 'Ritmo de marcha')?.score || 2;
         const continuityScore = st.factors.find((f) => f.label === 'Continuidad de paso')?.score || 2;
         const waypoints = continuityScore >= 4
-          ? [[38, 38], [100, 38], [162, 38], [162, 100], [100, 100], [100, 162], [162, 162], [38, 162], [38, 100], [38, 38]]
-          : [[38, 38], [100, 38], [100, 100], [38, 162], [162, 162], [38, 38]];
+          ? [[48, 48], [100, 48], [152, 48], [152, 100], [100, 100], [100, 152], [152, 152], [48, 152], [48, 100], [48, 48]]
+          : [[48, 48], [100, 48], [100, 100], [48, 152], [152, 152], [48, 48]];
         const baseSpeed = rhythmScore >= 4 ? 0.0019 : rhythmScore === 3 ? 0.0012 : 0.00075;
         return { rhythmScore, waypoints, baseSpeed, progress: 0 };
       };
