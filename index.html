@@ -14,10 +14,10 @@
       --muted: #64748b;
       --border-soft: #e2e8f0;
 
-      /* PALETA PRINCIPAL */
-      --c-continuity: #1E40AF; /* Azul Cobalto — Continuidad de paso */
+      /* PALETA INVARIABLE DE LAS 4 DIMENSIONES */
+      --c-continuity: #1E40AF; /* Azul Cobalto Profundo — Continuidad de paso */
       --c-pavement:   #0284C7; /* Azul Cerúleo — Estado del pavimento */
-      --c-stability:  #0D9488; /* Verde Esmeralda / Teal — Estabilidad y relieve */
+      --c-stability:  #0D9488; /* Verde Esmeralda — Estabilidad y relieve */
       --c-rhythm:     #F59E0B; /* Ámbar Cálido — Ritmo de marcha */
     }
 
@@ -144,7 +144,7 @@
     }
 
     /* ======================================================
-       BARRA SUPERIOR DERECHA: FICHAS DE TRANSITABILIDAD + ABOUT
+       BARRA SUPERIOR DERECHA: PERCEPCIÓN PEATONAL + ABOUT
        ====================================================== */
     .top-right-controls {
       position: fixed;
@@ -161,11 +161,11 @@
     .people-hud-pill {
       display: none;
       align-items: center;
-      gap: 0.6rem;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #e2e8f0;
+      gap: 0.65rem;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #cbd5e1;
       border-radius: 999px;
-      padding: 0.32rem 0.85rem 0.32rem 0.42rem;
+      padding: 0.32rem 0.9rem 0.32rem 0.42rem;
       cursor: pointer;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
@@ -180,11 +180,12 @@
     }
 
     .people-hud-mini-grid {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
+      border: 1px solid #e2e8f0;
     }
 
     .people-hud-mini-grid svg {
@@ -239,21 +240,22 @@
     }
 
     /* ======================================================
-       PANEL DESPLEGABLE DE FICHAS DE TRANSITABILIDAD EN TERRENO
+       TARJETA DESPLEGABLE DE PERCEPCIÓN PEATONAL (POSITIVO VS NEGATIVO)
        ====================================================== */
     .people-popover-card {
       position: fixed;
       top: 64px;
       right: 24px;
-      width: min(355px, 90vw);
+      width: min(390px, 92vw);
       background: #ffffff;
-      border-radius: 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
       padding: 1.25rem;
       z-index: 94;
       display: none;
       flex-direction: column;
       gap: 0.85rem;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.14);
     }
 
     .people-popover-card.is-open {
@@ -264,14 +266,56 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.5rem;
     }
 
     .people-popover-title {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .people-split-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .split-badge {
+      display: flex;
+      flex-direction: column;
+      padding: 0.55rem 0.75rem;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .split-badge.is-positive {
+      border-left: 4px solid var(--c-continuity);
+    }
+
+    .split-badge.is-negative {
+      border-left: 4px solid #94a3b8;
+    }
+
+    .split-badge-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .split-badge.is-positive .split-badge-tag {
       color: var(--c-continuity);
+    }
+
+    .split-badge-val {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-top: 0.12rem;
     }
 
     .people-mosaic-box {
@@ -280,6 +324,7 @@
       border-radius: 16px;
       overflow: hidden;
       background: #f8fafc;
+      border: 1px solid #e2e8f0;
     }
 
     .people-mosaic-box svg {
@@ -289,18 +334,18 @@
     }
 
     .people-popover-desc {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       line-height: 1.5;
       font-weight: 600;
       color: #334155;
     }
 
     .people-fichas-note {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       line-height: 1.45;
       font-weight: 700;
       color: var(--c-continuity);
-      background: #f1f5f9;
+      background: #eff6ff;
       padding: 0.65rem 0.8rem;
       border-radius: 12px;
     }
@@ -328,7 +373,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(510px, 94vw);
+      width: min(515px, 94vw);
       background: #ffffff;
       z-index: 100;
       padding: 2rem 1.85rem;
@@ -397,7 +442,7 @@
     }
 
     .about-drawer-body {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       line-height: 1.62;
       font-weight: 500;
       color: #334155;
@@ -484,6 +529,12 @@
       line-height: 1.55;
       color: #1e3a8a;
       font-weight: 600;
+    }
+
+    .about-links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
     }
 
     .about-repo-link {
@@ -744,7 +795,7 @@
       align-items: flex-start;
       justify-content: center;
       width: 100%;
-      gap: 1.15rem;
+      gap: 0.95rem;
     }
 
     .kicker {
@@ -764,24 +815,34 @@
       flex-wrap: nowrap;
       white-space: nowrap;
       justify-content: flex-start;
-      padding: 0.1em 0;
+      padding: 0.08em 0;
     }
 
     .research-question {
-      font-size: clamp(1.06rem, 1.42vw, 1.34rem);
-      line-height: 1.42;
-      font-weight: 700;
+      font-size: clamp(1.04rem, 1.38vw, 1.28rem);
+      line-height: 1.38;
+      font-weight: 800;
       color: var(--c-continuity);
-      max-width: 680px;
+      max-width: 660px;
       letter-spacing: -0.01em;
     }
 
+    .research-answer {
+      font-size: clamp(0.95rem, 1.18vw, 1.12rem);
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--ink);
+      max-width: 660px;
+      padding-left: 0.9rem;
+      border-left: 3px solid var(--c-stability);
+    }
+
     .hero-lead {
-      font-size: clamp(0.98rem, 1.22vw, 1.16rem);
-      line-height: 1.56;
+      font-size: clamp(0.9rem, 1.08vw, 1.04rem);
+      line-height: 1.5;
       font-weight: 500;
-      color: #334155;
-      max-width: 680px;
+      color: #475569;
+      max-width: 660px;
     }
 
     .hero-lead strong {
@@ -792,19 +853,19 @@
     .palette-legend-bar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem 1.6rem;
+      gap: 0.65rem 1.5rem;
       background: transparent;
       border: none;
-      padding: 0.25rem 0;
+      padding: 0.2rem 0;
       width: 100%;
-      max-width: 640px;
+      max-width: 620px;
     }
 
     .legend-item {
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--ink);
     }
@@ -1291,7 +1352,7 @@
 
     .compare-select {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 800;
       padding: 0.32rem 0.6rem;
       border: none;
@@ -1378,7 +1439,7 @@
     }
 
     .compare-summary-pill {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 800;
       background: transparent;
       border: none;
@@ -1632,13 +1693,13 @@
     <div class="curtain-shape curtain-shape-4"></div>
   </div>
 
-  <!-- BARRA SUPERIOR DERECHA: FICHAS DE TRANSITABILIDAD + ABOUT / ¿QUÉ ESTOY VIENDO? -->
+  <!-- BARRA SUPERIOR DERECHA: PERCEPCIÓN PEATONAL + ABOUT / ¿QUÉ ESTOY VIENDO? -->
   <div class="top-right-controls">
-    <button type="button" class="people-hud-pill" id="people-hud-pill" onclick="togglePeoplePopover()" title="Ver fichas de transitabilidad levantadas en terreno">
+    <button type="button" class="people-hud-pill" id="people-hud-pill" onclick="togglePeoplePopover()" title="Ver percepción peatonal: positivo vs. negativo">
       <div class="people-hud-mini-grid" id="people-hud-mini-grid"></div>
       <div class="people-hud-text">
-        <span class="people-hud-label" id="people-hud-street">Serrano</span>
-        <span class="people-hud-count" id="people-hud-count">47+ / 7− fichas</span>
+        <span class="people-hud-label" id="people-hud-street">Percepción · Serrano</span>
+        <span class="people-hud-count" id="people-hud-count">14 pos · 11 neg (56%)</span>
       </div>
     </button>
 
@@ -1647,12 +1708,24 @@
     </button>
   </div>
 
-  <!-- TARJETA DESPLEGABLE CON FICHAS DE TRANSITABILIDAD EN TERRENO -->
+  <!-- TARJETA DESPLEGABLE CON PERCEPCIÓN PEATONAL (POSITIVO VS NEGATIVO) Y REGISTRO DE TRANSITABILIDAD -->
   <aside class="people-popover-card" id="people-popover-card">
     <div class="people-popover-header">
-      <span class="people-popover-title" id="people-popover-title">Serrano · Fichas de transitabilidad</span>
+      <span class="people-popover-title" id="people-popover-title">Serrano · Percepción peatonal (n=25)</span>
       <button type="button" class="about-close-btn" onclick="closePeoplePopover()" aria-label="Cerrar">✕</button>
     </div>
+
+    <div class="people-split-legend">
+      <div class="split-badge is-positive">
+        <span class="split-badge-tag">Positivo · La eligen</span>
+        <span class="split-badge-val" id="people-pos-val">14 personas (56%)</span>
+      </div>
+      <div class="split-badge is-negative">
+        <span class="split-badge-tag">Negativo · Otras calles</span>
+        <span class="split-badge-val" id="people-neg-val">11 personas (44%)</span>
+      </div>
+    </div>
+
     <div class="people-mosaic-box" id="people-mosaic-box"></div>
     <p class="people-popover-desc" id="people-popover-desc"></p>
     <p class="people-fichas-note" id="people-fichas-note"></p>
@@ -1685,12 +1758,17 @@
         <div class="palette-chip"><span class="palette-swatch" style="background:var(--c-rhythm);"></span>Ritmo de marcha</div>
       </div>
       <div class="about-drawer-note" id="about-box"></div>
-      <a class="about-repo-link" href="https://flopimentelf.github.io/Tramas-de-elecci-n/" target="_blank" rel="noopener noreferrer">
-        Ver resultados completos de las fichas de transitabilidad ↗
-      </a>
+      <div class="about-links-stack">
+        <a class="about-repo-link" href="https://wiki.ead.pucv.cl/Visualizaci%C3%B3n_de_Datos_Interactiva_TDS_2026_-_Florencia_Pimentel" target="_blank" rel="noopener noreferrer">
+          Ver documentación en Wiki Casiopea e[ad] PUCV ↗
+        </a>
+        <a class="about-repo-link" href="https://flopimentelf.github.io/Tramas-de-elecci-n/" target="_blank" rel="noopener noreferrer">
+          Ver repositorio del proyecto ↗
+        </a>
+      </div>
     </div>
     <div class="about-drawer-footer">
-      TRANSITABILIDAD · Escala normalizada 1 (peor) a 5 (mejor) · Valparaíso &amp; Buenos Aires.
+      TRANSITABILIDAD · Escala estandarizada 1 (peor) a 5 (mejor) · Valparaíso &amp; Buenos Aires.
     </div>
   </aside>
 
@@ -1706,11 +1784,15 @@
         <h1 class="hero-title wave-text-target reveal-after-tiles" id="hero-wave-title" data-wave-text="TRANSITABILIDAD" style="animation-delay: 2.35s;" aria-label="TRANSITABILIDAD"></h1>
 
         <p class="research-question reveal-after-tiles" style="animation-delay: 2.45s;">
-          ¿Cómo y por qué las condiciones físicas de una calle frente a otra definen la ruta que eligen las personas al caminar?
+          ¿Cómo y por qué las condiciones físicas del suelo urbano definen la ruta que eligen las personas al caminar?
         </p>
 
-        <p class="hero-lead reveal-after-tiles" style="animation-delay: 2.55s;">
-          Visualización comparada de <strong>dos rutas urbanas de 4 calles</strong> con datos reales de campo (escala <strong>1 peor a 5 mejor</strong>) levantados desde la <strong>percepción peatonal y el estado de las veredas</strong>. Cada <strong>baldosa modular</strong> traduce en <strong>4 capas superpuestas</strong> la calidad de la calle: una baldosa más llena y continua expresa una <strong>ruta fluida y favorable</strong>, mientras que una baldosa fragmentada con espacios en blanco revela un <strong>recorrido interrumpido u obstaculizado</strong>.
+        <p class="research-answer reveal-after-tiles" style="animation-delay: 2.52s;">
+          Las personas eligen caminar por donde el suelo les permite avanzar sin interrupciones. En terreno lo observamos y corroboramos: las veredas continuas y parejas concentran hasta un 60 % de las preferencias, porque evitan frenadas y reducen la atención constante al piso.
+        </p>
+
+        <p class="hero-lead reveal-after-tiles" style="animation-delay: 2.6s;">
+          Cada <strong>baldosa modular</strong> traduce en <strong>4 capas superpuestas</strong> (escala <strong>1 peor a 5 mejor</strong>) la calidad de la calle: una baldosa llena y continua expresa una <strong>ruta fluida y favorable</strong>, mientras que una baldosa fragmentada revela un <strong>recorrido interrumpido</strong>.
         </p>
 
         <div class="palette-legend-bar reveal-after-tiles" style="animation-delay: 2.7s;">
@@ -1730,7 +1812,7 @@
         <div class="country-panel" onclick="openCountryStreets('CHILE')">
           <div class="country-grid-4" id="country-grid-chile"></div>
           <h2 class="country-title wave-text-target" data-wave-text="CHILE" aria-label="CHILE"></h2>
-          <p class="country-sub">Ruta Valparaíso · Serrano, Cochrane, Blanco y Errázuriz</p>
+          <p class="country-sub">Ruta Valparaíso · Serrano, Cochrane, Blanco y Av. Errázuriz</p>
         </div>
 
         <div class="divider-line"></div>
@@ -1738,7 +1820,7 @@
         <div class="country-panel" onclick="openCountryStreets('ARGENTINA')">
           <div class="country-grid-4" id="country-grid-argentina"></div>
           <h2 class="country-title wave-text-target" data-wave-text="ARGENTINA" aria-label="ARGENTINA"></h2>
-          <p class="country-sub">Ruta Buenos Aires · Av. Colón, Azopardo, Av. Huergo y Av. Alicia</p>
+          <p class="country-sub">Ruta Buenos Aires · Av. Paseo Colón, Azopardo, Av. Ing. Huergo y Av. Alicia</p>
         </div>
       </div>
     </section>
@@ -1774,14 +1856,14 @@
       <div class="breakdown-info">
         <div class="street-meta-top">
           <span class="street-rank-badge" id="bd-country-badge">VALPARAÍSO, CHILE</span>
-          <span class="street-rank-badge" id="bd-rank-badge">★ Ruta favorita de los peatones</span>
+          <span class="street-rank-badge" id="bd-rank-badge">★ Preferida (1ª) · 14/25 personas (56%)</span>
         </div>
         <h2 class="breakdown-title" id="bd-street-name">Baldosa · Serrano</h2>
 
-        <div class="section-sublabel">Desglose por característica · Escala 1 (peor) a 5 (mejor)</div>
+        <div class="section-sublabel">Desglose por dimensión · Escala 1 (peor) a 5 (mejor)</div>
         <div class="decomposed-bars" id="bd-bars"></div>
 
-        <div class="section-sublabel">Registro de campo de la vereda</div>
+        <div class="section-sublabel">Registro material del suelo y experiencia peatonal</div>
         <div class="transit-soil-box" id="bd-soil-box"></div>
 
         <div class="breakdown-actions">
@@ -1804,10 +1886,10 @@
         <div class="compare-card">
           <h3 class="compare-country-heading wave-text-target" data-wave-text="CHILE" aria-label="CHILE"></h3>
           <select class="compare-select" id="select-chile" onchange="renderComparison()">
-            <option value="0">Baldosa Serrano (Valparaíso — Favorita · 47+ / 7−)</option>
-            <option value="3">Baldosa Errázuriz (Valparaíso · 36+ / 8−)</option>
-            <option value="2">Baldosa Blanco (Valparaíso · 15+ / 24−)</option>
-            <option value="1">Baldosa Cochrane (Valparaíso — Más compleja · 10+ / 34−)</option>
+            <option value="0">Baldosa Serrano (Valparaíso — ★ Preferida · 17/20 pts · 56%)</option>
+            <option value="1">Baldosa Cochrane (Valparaíso — 2ª · 14/20 pts · 24%)</option>
+            <option value="2">Baldosa Blanco (Valparaíso — 3ª · 9/20 pts · 12%)</option>
+            <option value="3">Baldosa Av. Errázuriz (Valparaíso — 4ª · 5/20 pts · 8%)</option>
           </select>
           <div class="compare-tile-box" id="compare-tile-cl"></div>
           <div class="compare-bars" id="compare-bars-cl"></div>
@@ -1824,10 +1906,10 @@
         <div class="compare-card">
           <h3 class="compare-country-heading wave-text-target" data-wave-text="ARGENTINA" aria-label="ARGENTINA"></h3>
           <select class="compare-select is-secondary-color" id="select-arg" onchange="renderComparison()">
-            <option value="7">Baldosa Av. Alicia Moreau de Justo (Buenos Aires — Favorita · 4+ / 2−)</option>
-            <option value="4">Baldosa Av. Colón (Buenos Aires · 9+ / 5−)</option>
-            <option value="6">Baldosa Av. Huergo (Buenos Aires · 7+ / 7−)</option>
-            <option value="5">Baldosa Azopardo (Buenos Aires — Más compleja · 5+ / 4−)</option>
+            <option value="7">Baldosa Av. Alicia Moreau de Justo (Buenos Aires — ★ Preferida · 17/20 pts · 60%)</option>
+            <option value="4">Baldosa Av. Paseo Colón (Buenos Aires — 2ª · 13/20 pts · 24%)</option>
+            <option value="6">Baldosa Av. Ing. Huergo (Buenos Aires — 3ª · 8/20 pts · 12%)</option>
+            <option value="5">Baldosa Azopardo (Buenos Aires — 4ª · 5/20 pts · 4%)</option>
           </select>
           <div class="compare-tile-box" id="compare-tile-ar"></div>
           <div class="compare-bars" id="compare-bars-ar"></div>
@@ -1839,7 +1921,7 @@
     </section>
   </main>
 
-  <!-- BARRA INFERIOR DE NAVEGACIÓN (SIN LA PÁGINA 4 EN EL LAYOUT) -->
+  <!-- BARRA INFERIOR DE NAVEGACIÓN (SIN PÁGINA 4 EN LAYOUT) -->
   <footer class="wizard-nav">
     <button type="button" class="nav-btn" id="btn-prev" onclick="prevView()" disabled>← Anterior</button>
     <div class="step-indicator">
@@ -1856,9 +1938,9 @@
 
   <script>
     const PALETTE = {
-      continuity: '#1E40AF', // Azul Cobalto — Continuidad de paso
+      continuity: '#1E40AF', // Azul Cobalto Profundo — Continuidad de paso
       pavement:   '#0284C7', // Azul Cerúleo — Estado del pavimento
-      stability:  '#0D9488', // Verde Esmeralda / Teal — Estabilidad y relieve
+      stability:  '#0D9488', // Verde Esmeralda — Estabilidad y relieve
       rhythm:     '#F59E0B'  // Ámbar Cálido — Ritmo de marcha
     };
 
@@ -1868,18 +1950,18 @@
         step: 'ACERCA DEL PROYECTO · TRAVESÍA COORDENADAS PORTUARIAS',
         title: '¿De dónde nace TRANSITABILIDAD y cómo funciona cada baldosa?',
         paragraphs: [
-          '<strong>Cruce de levantamientos:</strong> Nace en el <strong>Taller de Diseño de Servicios (e[ad] PUCV)</strong> comparando dos ciudades portuarias: <strong>Valparaíso</strong> y <strong>Buenos Aires</strong>. El proyecto contrasta las <strong>fichas de percepción personal levantadas en terreno</strong> (sobre el estado físico de las veredas) con la <strong>elección de transitabilidad favorita</strong> declarada por los peatones encuestados en ambos países, mostrando cómo la calidad real del suelo define la ruta preferida.',
-          '<strong>Estructura modular (9 espacios):</strong> Cada baldosa está constituida por una retícula de <strong>9 espacios (3×3)</strong> donde se superponen 4 capas de color. Según su evaluación del <strong>1 (peor) al 5 (mejor)</strong>, cada característica ocupa exactamente esa proporción de espacio dentro de la baldosa.'
+          '<strong>Cruce de levantamientos:</strong> Nace en el <strong>Taller de Diseño de Servicios (e[ad] PUCV)</strong> comparando dos circuitos urbanos de 4 calles en <strong>Valparaíso</strong> y <strong>Buenos Aires</strong>. El estudio cruza la <strong>observación física de transitabilidad en terreno</strong> con una <strong>encuesta de preferencia peatonal</strong> aplicada a <strong>25 personas por ruta</strong> (50 en total).',
+          '<strong>Estructura modular (9 espacios):</strong> Cada baldosa está constituida por una retícula interna de <strong>3×3 (9 espacios)</strong> sobre la cual se superponen 4 capas de color. Según su puntaje del <strong>1 (peor) al 5 (mejor)</strong>, cada dimensión ocupa exactamente esa proporción de espacio dentro de la baldosa.'
         ],
-        box: 'Rutas favoritas de los peatones: en Valparaíso destaca Serrano (47 fichas positivas de transitabilidad) y en Buenos Aires destaca Av. Alicia Moreau de Justo.'
+        box: 'Simetría estructural hallada: tanto en Valparaíso (Serrano, 56 %) como en Buenos Aires (Av. Alicia Moreau de Justo, 60 %), la calle preferida alcanza exactamente 17 de 20 puntos.'
       },
       2: {
         buttonLabel: '¿Qué estoy viendo?',
         step: 'GUÍA VISUAL · CHILE VS. ARGENTINA',
         title: '¿Qué estoy viendo en esta pantalla?',
         paragraphs: [
-          'Estás viendo frente a frente las <strong>dos rutas completas de 4 calles</strong> levantadas desde la percepción peatonal: a la izquierda las 4 baldosas de <strong>Valparaíso (Chile)</strong> y a la derecha las 4 baldosas de <strong>Buenos Aires (Argentina)</strong>.',
-          'Cada baldosa está constituida por <strong>9 espacios modulares</strong>: cuanto más completa y continua se ve la composición, más fluida es la vereda; cuanto más fragmentada o con espacios en blanco, más interrumpida resulta. <strong>Haz clic sobre Chile o Argentina</strong> para explorar sus 4 calles.'
+          'Estás viendo frente a frente las <strong>dos rutas urbanas de 4 calles</strong> levantadas desde la percepción peatonal: a la izquierda las 4 baldosas de <strong>Valparaíso (Chile)</strong> y a la derecha las 4 baldosas de <strong>Buenos Aires (Argentina)</strong>.',
+          'Cada baldosa está constituida por <strong>9 espacios modulares</strong>: cuanto más densa y continua se ve la composición, más fluida es la vereda; cuanto más fragmentada con espacios en blanco, más interrumpida resulta. <strong>Haz clic sobre Chile o Argentina</strong> para explorar sus 4 calles.'
         ],
         box: 'Pasa el cursor sobre las baldosas para observar sus 4 capas en relieve.'
       },
@@ -1901,7 +1983,7 @@
           'Estás viendo la <strong>radiografía individual de una calle</strong> evaluada desde las veredas en escala positiva (<strong>1 = peor condición, 5 = mejor condición</strong>). Cada baldosa está constituida por <strong>9 espacios modulares</strong> y cada característica del <strong>1/5 al 5/5</strong> ocupa exactamente esa cantidad de espacios dentro de ella.',
           'Además, puedes activar <strong>«Caminar la baldosa»</strong> para visualizar una caminata y su fluidez, viendo en tiempo real cómo una persona recorrería esa calle según la continuidad y el ritmo de su vereda. También puedes hacer clic sobre cualquier barra de color para aislar su capa.'
         ],
-        box: 'En la esquina superior derecha puedes revisar el conteo de fichas positivas y negativas de transitabilidad levantadas en esa calle.'
+        box: 'En la esquina superior derecha puedes revisar la percepción peatonal dividida entre quienes eligen la calle por su transitabilidad (positivo) y quienes prefieren otras rutas (negativo).'
       },
       5: {
         buttonLabel: '¿Qué estoy viendo?',
@@ -1911,32 +1993,33 @@
           'Estás viendo un <strong>contraste directo cara a cara</strong> entre cualquier calle de <strong>Valparaíso (izquierda)</strong> y cualquier calle de <strong>Buenos Aires (derecha)</strong>.',
           'Cada baldosa está constituida por <strong>9 espacios modulares</strong> donde cada puntaje (del <strong>1/5 al 5/5</strong>) ocupa su proporción exacta de espacio. Presiona <strong>«Caminar ambas»</strong> para comparar simultáneamente el avance peatonal sobre cada vereda.'
         ],
-        box: 'Abajo se resume el puntaje acumulado sobre 20 puntos y el balance de fichas de transitabilidad.'
+        box: 'Abajo se resume el puntaje acumulado sobre 20 puntos y el porcentaje de preferencia ciudadana (n=25 por ruta).'
       }
     };
 
-    // DATOS REALES DE TERRENO (CHILE: CAPTURA DE 4 COLUMNAS DE FICHAS; ARGENTINA: FICHAS DE TRAMO)
+    // DATOS EXACTOS DE LA SÍNTESIS COMPARATIVA Y LEVANTAMIENTO DE TRANSITABILIDAD EN TERRENO
     const STREETS_DATA = [
       {
         id: 'serrano',
         name: 'Serrano',
         country: 'CHILE',
         city: 'Valparaíso',
-        rankLabel: '★ Ruta favorita de los peatones en Valparaíso',
+        rankLabel: '★ Preferida (1ª) · 14 de 25 personas (56%)',
         tier: 'favorite',
-        fichasPos: 47,
-        fichasNeg: 7,
-        fichasTotal: 229,
+        preferredBy: 14,
+        totalSurveyed: 25,
+        prefPct: 56,
+        transitSummary: '47 registros positivos · 7 negativos de transitabilidad en terreno',
         streetViewUrl: 'https://maps.app.goo.gl/vSzpVuQyuwgfuHzK9',
         factors: [
-          { label: 'Continuidad de paso', score: 4, color: PALETTE.continuity },
+          { label: 'Continuidad de paso', score: 5, color: PALETTE.continuity },
           { label: 'Estado del pavimento', score: 4, color: PALETTE.pavement },
           { label: 'Estabilidad y relieve', score: 4, color: PALETTE.stability },
           { label: 'Ritmo de marcha', score: 4, color: PALETTE.rhythm }
         ],
         soilMetrics: [
-          { label: 'Materialidad de vereda', value: 'Baldosas modulares + Adoquín' },
-          { label: 'Percepción peatonal', value: 'Recorrido fluido y elegido como ruta favorita' }
+          { label: 'Materialidad del suelo', value: 'Baldosas modulares y adoquines conservados' },
+          { label: 'Experiencia peatonal', value: 'Desplazamiento fluido y baja atención visual al suelo (2/5)' }
         ]
       },
       {
@@ -1944,21 +2027,22 @@
         name: 'Cochrane',
         country: 'CHILE',
         city: 'Valparaíso',
-        rankLabel: 'Ruta más obstaculizada en Valparaíso',
-        tier: 'low',
-        fichasPos: 10,
-        fichasNeg: 34,
-        fichasTotal: 128,
+        rankLabel: '2ª preferencia · 6 de 25 personas (24%)',
+        tier: 'high',
+        preferredBy: 6,
+        totalSurveyed: 25,
+        prefPct: 24,
+        transitSummary: '10 registros positivos · 34 negativos de transitabilidad en terreno',
         streetViewUrl: 'https://www.google.com/maps/@-33.0382893,-71.6291424,19a,75y,333.63h,85.46t/data=!3m7!1e1!3m5!1sKBn5wIEJew9FWjwTO8Gy-w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.544017172031033%26panoid%3DKBn5wIEJew9FWjwTO8Gy-w%26yaw%3D333.6307433972303!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
         factors: [
-          { label: 'Continuidad de paso', score: 2, color: PALETTE.continuity },
-          { label: 'Estado del pavimento', score: 1, color: PALETTE.pavement },
-          { label: 'Estabilidad y relieve', score: 1, color: PALETTE.stability },
-          { label: 'Ritmo de marcha', score: 2, color: PALETTE.rhythm }
+          { label: 'Continuidad de paso', score: 4, color: PALETTE.continuity },
+          { label: 'Estado del pavimento', score: 4, color: PALETTE.pavement },
+          { label: 'Estabilidad y relieve', score: 3, color: PALETTE.stability },
+          { label: 'Ritmo de marcha', score: 3, color: PALETTE.rhythm }
         ],
         soilMetrics: [
-          { label: 'Materialidad de vereda', value: 'Vereda estrecha con hoyos y reparaciones' },
-          { label: 'Percepción peatonal', value: 'Obliga a bajar a la calzada por obras en la vereda' }
+          { label: 'Materialidad del suelo', value: 'Baldosa y hormigón (ancho para 3 personas)' },
+          { label: 'Experiencia peatonal', value: '5 desvíos por carteles, reparaciones y bordes irregulares' }
         ]
       },
       {
@@ -1966,65 +2050,68 @@
         name: 'Blanco',
         country: 'CHILE',
         city: 'Valparaíso',
-        rankLabel: 'Tramo intermedio con desvíos en la ruta',
+        rankLabel: '3ª preferencia · 3 de 25 personas (12%)',
         tier: 'medium',
-        fichasPos: 15,
-        fichasNeg: 24,
-        fichasTotal: 113,
+        preferredBy: 3,
+        totalSurveyed: 25,
+        prefPct: 12,
+        transitSummary: '15 registros positivos · 24 negativos de transitabilidad en terreno',
         streetViewUrl: 'https://maps.app.goo.gl/L8JzcuAHc1BGYaSA8',
         factors: [
           { label: 'Continuidad de paso', score: 3, color: PALETTE.continuity },
           { label: 'Estado del pavimento', score: 3, color: PALETTE.pavement },
           { label: 'Estabilidad y relieve', score: 2, color: PALETTE.stability },
-          { label: 'Ritmo de marcha', score: 2, color: PALETTE.rhythm }
+          { label: 'Ritmo de marcha', score: 1, color: PALETTE.rhythm }
         ],
         soilMetrics: [
-          { label: 'Materialidad de vereda', value: 'Baldosa + Hormigón + Asfalto' },
-          { label: 'Percepción peatonal', value: 'Cruces sin paso cebra visible y cambios de nivel' }
+          { label: 'Materialidad del suelo', value: '4 cambios bruscos (baldosa, adoquín y asfalto)' },
+          { label: 'Experiencia peatonal', value: 'Detenciones en cruces vehiculares y vigilancia al piso (4/5)' }
         ]
       },
       {
         id: 'errazuriz',
-        name: 'Errázuriz',
+        name: 'Av. Errázuriz',
         country: 'CHILE',
         city: 'Valparaíso',
-        rankLabel: '2ª calle mejor evaluada en la ruta',
-        tier: 'high',
-        fichasPos: 36,
-        fichasNeg: 8,
-        fichasTotal: 147,
+        rankLabel: 'Menos preferida (4ª) · 2 de 25 personas (8%)',
+        tier: 'low',
+        preferredBy: 2,
+        totalSurveyed: 25,
+        prefPct: 8,
+        transitSummary: '5 a 7 desniveles u hoyos por tramo · 30 registros negativos de transitabilidad',
         streetViewUrl: 'https://maps.app.goo.gl/U87nyfJHxN9G3NZC8',
         factors: [
-          { label: 'Continuidad de paso', score: 4, color: PALETTE.continuity },
-          { label: 'Estado del pavimento', score: 4, color: PALETTE.pavement },
-          { label: 'Estabilidad y relieve', score: 3, color: PALETTE.stability },
-          { label: 'Ritmo de marcha', score: 4, color: PALETTE.rhythm }
+          { label: 'Continuidad de paso', score: 1, color: PALETTE.continuity },
+          { label: 'Estado del pavimento', score: 1, color: PALETTE.pavement },
+          { label: 'Estabilidad y relieve', score: 1, color: PALETTE.stability },
+          { label: 'Ritmo de marcha', score: 2, color: PALETTE.rhythm }
         ],
         soilMetrics: [
-          { label: 'Materialidad de vereda', value: 'Baldosa modular + Franja táctil' },
-          { label: 'Percepción peatonal', value: 'Vereda amplia con flujo continuo y tapas puntuales' }
+          { label: 'Materialidad del suelo', value: 'Baldosas rotas, parches y podotáctil interrumpido' },
+          { label: 'Experiencia peatonal', value: 'Tapas en desnivel y bicicletas exigen mirar el suelo (5/5)' }
         ]
       },
       {
         id: 'av-colon',
-        name: 'Av. Colón',
+        name: 'Av. Paseo Colón',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: '2ª calle mejor evaluada en Buenos Aires',
+        rankLabel: '2ª preferencia · 6 de 25 personas (24%)',
         tier: 'high',
-        fichasPos: 9,
-        fichasNeg: 5,
-        fichasTotal: 44,
+        preferredBy: 6,
+        totalSurveyed: 25,
+        prefPct: 24,
+        transitSummary: '9 registros positivos · 5 negativos de transitabilidad en terreno',
         streetViewUrl: 'https://www.google.com/maps/@-34.6168944,-58.366474,10a,75y,278.67h,84.3t/data=!3m7!1e1!3m5!1sRAr0x-3k_VvzdH2rSOaALg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D5.704979736478705%26panoid%3DRAr0x-3k_VvzdH2rSOaALg%26yaw%3D278.6682256998755!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
         factors: [
           { label: 'Continuidad de paso', score: 4, color: PALETTE.continuity },
-          { label: 'Estado del pavimento', score: 3, color: PALETTE.pavement },
+          { label: 'Estado del pavimento', score: 4, color: PALETTE.pavement },
           { label: 'Estabilidad y relieve', score: 2, color: PALETTE.stability },
-          { label: 'Ritmo de marcha', score: 4, color: PALETTE.rhythm }
+          { label: 'Ritmo de marcha', score: 3, color: PALETTE.rhythm }
         ],
         soilMetrics: [
-          { label: 'Materialidad de vereda', value: 'Baldosa modular + Táctil amarillo' },
-          { label: 'Percepción peatonal', value: 'Vereda ancha con bajadas marcadas en cruces' }
+          { label: 'Materialidad del suelo', value: 'Veredas amplias de baldosa urbana regular' },
+          { label: 'Experiencia peatonal', value: 'Traza lineal clara con detenciones en cruces semaforizados' }
         ]
       },
       {
@@ -2032,43 +2119,45 @@
         name: 'Azopardo',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: 'Ruta más interrumpida en Buenos Aires',
+        rankLabel: 'Menos preferida (4ª) · 1 de 25 persona (4%)',
         tier: 'low',
-        fichasPos: 5,
-        fichasNeg: 4,
-        fichasTotal: 30,
+        preferredBy: 1,
+        totalSurveyed: 25,
+        prefPct: 4,
+        transitSummary: 'Entradas frecuentes de camiones y rebajes vehiculares continuos',
         streetViewUrl: 'https://maps.app.goo.gl/GSs3KmWzmgueamsD8',
         factors: [
-          { label: 'Continuidad de paso', score: 3, color: PALETTE.continuity },
+          { label: 'Continuidad de paso', score: 1, color: PALETTE.continuity },
           { label: 'Estado del pavimento', score: 2, color: PALETTE.pavement },
           { label: 'Estabilidad y relieve', score: 1, color: PALETTE.stability },
-          { label: 'Ritmo de marcha', score: 3, color: PALETTE.rhythm }
+          { label: 'Ritmo de marcha', score: 1, color: PALETTE.rhythm }
         ],
         soilMetrics: [
-          { label: 'Materialidad de vereda', value: 'Hormigón + Adoquín + Baldosas sueltas' },
-          { label: 'Percepción peatonal', value: '5 cambios de material y obstáculos sobre la vereda' }
+          { label: 'Materialidad del suelo', value: 'Hormigón desgastado con parches y rebajes de carga' },
+          { label: 'Experiencia peatonal', value: 'Cortes logísticos constantes obligan a detener el paso' }
         ]
       },
       {
         id: 'av-huergo',
-        name: 'Av. Huergo',
+        name: 'Av. Ing. Huergo',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: 'Tramo intermedio en Buenos Aires',
+        rankLabel: '3ª preferencia · 3 de 25 personas (12%)',
         tier: 'medium',
-        fichasPos: 7,
-        fichasNeg: 7,
-        fichasTotal: 32,
+        preferredBy: 3,
+        totalSurveyed: 25,
+        prefPct: 12,
+        transitSummary: '7 registros positivos · 7 negativos de transitabilidad en terreno',
         streetViewUrl: 'https://maps.app.goo.gl/hzt56btUDyiiGrUJ9',
         factors: [
-          { label: 'Continuidad de paso', score: 3, color: PALETTE.continuity },
-          { label: 'Estado del pavimento', score: 3, color: PALETTE.pavement },
-          { label: 'Estabilidad y relieve', score: 2, color: PALETTE.stability },
-          { label: 'Ritmo de marcha', score: 3, color: PALETTE.rhythm }
+          { label: 'Continuidad de paso', score: 4, color: PALETTE.continuity },
+          { label: 'Estado del pavimento', score: 2, color: PALETTE.pavement },
+          { label: 'Estabilidad y relieve', score: 1, color: PALETTE.stability },
+          { label: 'Ritmo de marcha', score: 1, color: PALETTE.rhythm }
         ],
         soilMetrics: [
-          { label: 'Materialidad de vereda', value: 'Baldosa modular + Rejillas + Táctil' },
-          { label: 'Percepción peatonal', value: 'Reparaciones y rejillas angostan el paso peatonal' }
+          { label: 'Materialidad del suelo', value: 'Alternancia de baldosa, hormigón y reparaciones' },
+          { label: 'Experiencia peatonal', value: 'Pendientes hacia el bajo y esperas largas en cruces' }
         ]
       },
       {
@@ -2076,11 +2165,12 @@
         name: 'Av. Alicia Moreau de Justo',
         country: 'ARGENTINA',
         city: 'Buenos Aires',
-        rankLabel: '★ Ruta favorita de los peatones en Buenos Aires',
+        rankLabel: '★ Preferida (1ª) · 15 de 25 personas (60%)',
         tier: 'favorite',
-        fichasPos: 4,
-        fichasNeg: 2,
-        fichasTotal: 40,
+        preferredBy: 15,
+        totalSurveyed: 25,
+        prefPct: 60,
+        transitSummary: 'Paseo peatonal junto a los diques sin hoyos ni cortes estructurales',
         streetViewUrl: 'https://maps.app.goo.gl/8ZX9aE74kmjgPMVn9',
         factors: [
           { label: 'Continuidad de paso', score: 5, color: PALETTE.continuity },
@@ -2089,8 +2179,8 @@
           { label: 'Ritmo de marcha', score: 4, color: PALETTE.rhythm }
         ],
         soilMetrics: [
-          { label: 'Materialidad de vereda', value: 'Baldosa modular + Losas niveladas' },
-          { label: 'Percepción peatonal', value: 'Paseo continuo, nivelado y sin interrupciones' }
+          { label: 'Materialidad del suelo', value: 'Baldosas modulares niveladas y parejas' },
+          { label: 'Experiencia peatonal', value: 'Gran ancho peatonal y caminata continua sin fricciones' }
         ]
       }
     ];
@@ -2250,34 +2340,73 @@
     }
 
     /* ======================================================
-       VISUALIZACIÓN DE FICHAS DE TRANSITABILIDAD EN TERRENO
+       MOSAICO GEOMÉTRICO DE 25 SILUETAS (ESTILO IMAGEN ADJUNTA)
        ====================================================== */
-    function buildFichasRatioSVG(posCount, negCount, isMini = false) {
-      const totalRelevant = Math.max(1, posCount + negCount);
+    function buildPeople25SVG(preferredCount, totalCount = 25) {
       const cols = 5;
       const rows = 5;
-      const totalCells = cols * rows;
-      const cell = 40;
-      const posCells = Math.round((posCount / totalRelevant) * totalCells);
+      const cellW = 40;
+      const cellH = 40;
+
+      const positiveColors = [
+        ['#1E40AF', '#0284C7'],
+        ['#0D9488', '#1E40AF'],
+        ['#0284C7', '#0D9488'],
+        ['#F59E0B', '#1E40AF']
+      ];
+
+      const negativeColors = [
+        ['#94a3b8', '#e2e8f0'],
+        ['#cbd5e1', '#f1f5f9'],
+        ['#64748b', '#cbd5e1']
+      ];
+
       let shapes = '';
+      let idx = 0;
 
-      for (let idx = 0; idx < totalCells; idx++) {
-        const c = idx % cols;
-        const r = Math.floor(idx / cols);
-        const cx = c * cell + cell / 2;
-        const cy = r * cell + cell / 2;
-        const isPos = idx < posCells;
+      // Recorrido columna por columna (de izquierda a derecha) para separar visualmente
+      // el bando positivo (izquierda) del bando negativo (derecha)
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const colMajorIndex = c * rows + r;
+          const isPositive = colMajorIndex < preferredCount;
+          const x = c * cellW;
+          const y = r * cellH;
+          const cx = x + cellW / 2;
 
-        const fillCol = isPos ? PALETTE.stability : '#cbd5e1';
-        const cellBg = r % 2 === c % 2 ? '#f8fafc' : '#f1f5f9';
+          const pair = isPositive
+            ? positiveColors[(r + c) % positiveColors.length]
+            : negativeColors[(r + c) % negativeColors.length];
 
-        shapes += `
-          <rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="${cellBg}" />
-          <circle cx="${cx}" cy="${cy}" r="${isMini ? 13 : 12}" fill="${fillCol}" opacity="${isPos ? '0.95' : '0.6'}" />
-        `;
+          const [headCol, bodyCol] = pair;
+          const bgCol = isPositive
+            ? (c % 2 === 0 ? '#eff6ff' : '#f0f9ff')
+            : (c % 2 === 0 ? '#f8fafc' : '#f1f5f9');
+
+          shapes += `
+            <g>
+              <rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="${bgCol}" />
+              <path d="M ${x - 2} ${y + cellH} A 22 21 0 0 1 ${x + cellW + 2} ${y + cellH} Z" fill="${bodyCol}" />
+              <circle cx="${cx}" cy="${y + 13.5}" r="10.2" fill="${headCol}" />
+            </g>
+          `;
+          idx += 1;
+        }
       }
 
-      return `<svg viewBox="0 0 200 200" aria-label="${posCount} fichas positivas y ${negCount} negativas">${shapes}</svg>`;
+      // Línea sutil divisoria entre el grupo positivo (izquierda) y negativo (derecha)
+      const splitCol = Math.min(5, Math.max(0, preferredCount / 5));
+      const splitX = (splitCol * cellW).toFixed(1);
+      const dividerMarkup = (preferredCount > 0 && preferredCount < totalCount)
+        ? `<line x1="${splitX}" y1="0" x2="${splitX}" y2="200" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.55" />`
+        : '';
+
+      return `
+        <svg viewBox="0 0 200 200" aria-label="${preferredCount} percepciones positivas y ${totalCount - preferredCount} negativas">
+          ${shapes}
+          ${dividerMarkup}
+        </svg>
+      `;
     }
 
     function updatePeopleHUD(streetIdx) {
@@ -2290,21 +2419,23 @@
         closePeoplePopover();
       }
 
-      const relevantTotal = street.fichasPos + street.fichasNeg;
-      const pctPos = Math.round((street.fichasPos / Math.max(1, relevantTotal)) * 100);
+      const negCount = street.totalSurveyed - street.preferredBy;
+      const negPct = 100 - street.prefPct;
 
-      document.getElementById('people-hud-street').textContent = street.name;
-      document.getElementById('people-hud-count').textContent = `${street.fichasPos}+ / ${street.fichasNeg}− fichas`;
-      document.getElementById('people-hud-mini-grid').innerHTML = buildFichasRatioSVG(street.fichasPos, street.fichasNeg, true);
+      document.getElementById('people-hud-street').textContent = `Percepción · ${street.name}`;
+      document.getElementById('people-hud-count').textContent = `${street.preferredBy} pos · ${negCount} neg (${street.prefPct}%)`;
+      document.getElementById('people-hud-mini-grid').innerHTML = buildPeople25SVG(street.preferredBy, street.totalSurveyed);
 
-      document.getElementById('people-popover-title').textContent = `${street.name} · Fichas de transitabilidad`;
-      document.getElementById('people-mosaic-box').innerHTML = buildFichasRatioSVG(street.fichasPos, street.fichasNeg, false);
+      document.getElementById('people-popover-title').textContent = `${street.name} · Percepción peatonal (n=${street.totalSurveyed})`;
+      document.getElementById('people-pos-val').textContent = `${street.preferredBy} personas (${street.prefPct}%)`;
+      document.getElementById('people-neg-val').textContent = `${negCount} personas (${negPct}%)`;
+      document.getElementById('people-mosaic-box').innerHTML = buildPeople25SVG(street.preferredBy, street.totalSurveyed);
 
       document.getElementById('people-popover-desc').textContent =
-        `De las ${street.fichasTotal} fichas de percepción personal levantadas en ${street.name} (${street.city}), se registraron ${street.fichasPos} menciones positivas de transitabilidad y ${street.fichasNeg} menciones negativas (${pctPos}% de valoración favorable sobre el suelo).`;
+        `A la izquierda (color) se agrupan las ${street.preferredBy} personas (${street.prefPct}%) que eligieron ${street.name} por su buena transitabilidad; a la derecha (gris) las ${negCount} personas (${negPct}%) que prefirieron otras calles de la ruta.`;
 
       document.getElementById('people-fichas-note').textContent =
-        `Balance de transitabilidad en terreno: ${street.fichasPos} positivas · ${street.fichasNeg} negativas (Total levantado en calle: ${street.fichasTotal} fichas).`;
+        `Observación de transitabilidad en terreno: ${street.transitSummary}.`;
     }
 
     function togglePeoplePopover() {
@@ -2343,7 +2474,6 @@
           </defs>
           <rect x="6" y="6" width="188" height="188" rx="34" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
           <g clip-path="url(#aboutDemoClip)">
-            <!-- Guías sutiles de los 9 espacios modulares -->
             <g stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3" opacity="0.65">
               <line x1="74" y1="12" x2="74" y2="188" />
               <line x1="126" y1="12" x2="126" y2="188" />
@@ -2548,7 +2678,7 @@
       const renderLayerShape = (idx, score, color) => {
         const s = Math.max(1, Math.min(5, Math.round(score)));
 
-        // Capa 0: Continuidad de paso (Azul Cobalto) — exacto 1 a 5 espacios
+        // Capa 1: Continuidad de paso (Azul Cobalto)
         if (idx === 0) {
           if (s === 5) {
             return (
@@ -2571,7 +2701,7 @@
           return wrapShape(`<circle cx="48" cy="48" r="27" fill="${color}" />`);
         }
 
-        // Capa 1: Estado del pavimento (Azul Cerúleo) — exacto 1 a 5 espacios
+        // Capa 2: Estado del pavimento (Azul Cerúleo)
         if (idx === 1) {
           if (s === 5) {
             return (
@@ -2595,7 +2725,7 @@
           return wrapShape(`<circle cx="152" cy="48" r="27" fill="${color}" />`);
         }
 
-        // Capa 2: Estabilidad y relieve (Verde Esmeralda) — exacto 1 a 5 espacios
+        // Capa 3: Estabilidad y relieve (Verde Esmeralda)
         if (idx === 2) {
           if (s === 5) {
             return (
@@ -2619,7 +2749,7 @@
           return wrapShape(`<circle cx="48" cy="152" r="27" fill="${color}" />`);
         }
 
-        // Capa 3: Ritmo de marcha (Ámbar Cálido) — exactamente `s` espacios (1 a 5)
+        // Capa 4: Ritmo de marcha (Ámbar Cálido) — exactamente `s` espacios (1 a 5)
         const rhythmNodes = [
           [152, 152],
           [100, 100],
@@ -2909,8 +3039,9 @@
       const street = STREETS_DATA[streetIdx];
       selectedCountry = street.country;
 
+      const totalScore = street.factors.reduce((acc, f) => acc + f.score, 0);
       document.getElementById('bd-country-badge').textContent = `RUTA ${street.city.toUpperCase()}, ${street.country}`;
-      document.getElementById('bd-rank-badge').textContent = street.rankLabel;
+      document.getElementById('bd-rank-badge').textContent = `${street.rankLabel} · ${totalScore}/20 pts`;
       document.getElementById('bd-street-name').textContent = `Baldosa · ${street.name}`;
       document.getElementById('bd-streetview-link').href = street.streetViewUrl;
 
@@ -3099,7 +3230,7 @@
       const sumAr = streetAr.factors.reduce((acc, f) => acc + f.score, 0);
 
       const summaryEl = document.getElementById('compare-diff-summary');
-      summaryEl.textContent = `${streetCl.name} (${sumCl}/20 pts · ${streetCl.fichasPos}+ / ${streetCl.fichasNeg}− fichas) vs. ${streetAr.name} (${sumAr}/20 pts · ${streetAr.fichasPos}+ / ${streetAr.fichasNeg}− fichas)`;
+      summaryEl.textContent = `${streetCl.name} (${sumCl}/20 pts · ${streetCl.preferredBy}/25 personas [${streetCl.prefPct}%]) vs. ${streetAr.name} (${sumAr}/20 pts · ${streetAr.preferredBy}/25 personas [${streetAr.prefPct}%])`;
     }
 
     function renderCompareSide(streetIdx, tileBoxId, barsBoxId, svLinkId, walkDotId) {
